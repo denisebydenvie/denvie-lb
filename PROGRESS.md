@@ -56,13 +56,13 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
 - Max media resolution is 720×1280 video / 1320×2347 covers, all vertical. Not enough
   for a full-screen desktop hero, so it'll need a placeholder until new footage arrives.
 - No prices, sizes or stock anywhere. Every catalog field is [confirm].
-- Site language (English / Arabic / both) is undecided, and it affects Stage 2 and 3.
-  See open question 1 in the brief.
+- Decided after review (2026-11-25): **English only** for now (no RTL and no CMS
+  localisation), and the display name is **"Denvie LB"**.
 - Network setup: Instagram CDN and Google Maps hosts were added to the Default
   environment for this stage.
 
-**Next step:** you review `brand-brief.md` and `client-assets/MANIFEST.md`, and answer
-open question 1 (language) and question 2 (display name) before Stage 2.
+**Next step:** Stage 2 (app scaffold, design tokens, site config), using English only
+and the display name "Denvie LB".
 
 ## Stage 2: App scaffold, design tokens, site config
 **Status:** not started
@@ -112,4 +112,5 @@ open question 1 (language) and question 2 (display name) before Stage 2.
 ---
 
 ## Hardcoded values that should become configurable
-_None yet._
+_None yet._ Note for later: the single language (English) should become a config option
+when the starter is made multi-client.

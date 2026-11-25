@@ -15,10 +15,9 @@ confirmation. Design decisions are deliberately left for later stages.
 
 ## 2. Brand summary
 
-- **Name as used by the client:** **Dénvie**. The logo reads "Dénvie boutique", the
-  Instagram display name is "Dénvie by Denise" and the handle is `@denvie_lb`. The brief
-  calls it "Denvie LB". **[confirm]** which name the site should show; "Dénvie" with
-  the accent is what the logo uses.
+- **Display name on the site: Denvie LB** (decided 2026-11-25). The logo artwork reads
+  "Dénvie boutique", the Instagram display name is "Dénvie by Denise" and the handle is
+  `@denvie_lb`. The logo image stays as is; text uses "Denvie LB".
 - **What it is:** a women's fashion boutique selling online and in store, with delivery
   available. Run by its owner, Denise (`@denise.joee`), who presents every Reel herself.
 - **Story signals:** a caption on the new-shop photo (19 Nov 2026) thanks followers for
@@ -93,8 +92,8 @@ confirmation. Design decisions are deliberately left for later stages.
   - Body / UI: **Manrope** or **DM Sans**, clean and friendly.
   - Script accent, if ever needed: something light like **Sacramento**, used sparingly.
     The logo itself already carries the script.
-  - Arabic, if Arabic content is added: **IBM Plex Sans Arabic** or **Readex Pro**.
-    See open question 1.
+  - Arabic is not needed for now (the site is English only). If Arabic is added later:
+    **IBM Plex Sans Arabic** or **Readex Pro**.
 
 ## 7. Tone of voice (derived)
 
@@ -219,10 +218,9 @@ Facts from discovery that affect motion:
 
 ## 13. Open questions for the client
 
-1. **Language:** should the site be English only, Arabic + English, or Arabic first?
-   The captions are mostly Arabic. This affects fonts, RTL layout and the CMS
-   (localisation).
-2. **Display name:** "Dénvie", "Dénvie Boutique", "Dénvie by Denise" or "Denvie LB"?
+1. ~~Language~~: **decided: English only for now** (2026-11-25). No RTL and no CMS
+   localisation. Arabic may come later.
+2. ~~Display name~~: **decided: "Denvie LB"** (2026-11-25).
 3. **Vector logo** and font names from the designer.
 4. **Prices, sizes, materials and stock** for every catalog item (none are published).
    Should the site show prices at all, or "DM / WhatsApp for price"?
