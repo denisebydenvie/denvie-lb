@@ -1,0 +1,61 @@
+{
+  "_readme": "Site content for the Stage 3 config and the Stage 4 SiteSettings seed. `mock` lists placeholder values to replace. See docs/MOCK-DATA.md.",
+  "brand": {
+    "name": "Denvie LB",
+    "tagline": "Pieces you'll love, from our little shop in Koura.",
+    "description": "Denvie LB is a women's fashion boutique in Bsarma, El Koura, with coats, tweed sets, dresses, knitwear and denim. Shop in store or order on WhatsApp, with delivery across Lebanon.",
+    "logo": {
+      "onLight": "client-assets/logo/denvie-logo-wordmark-on-light-traced.svg",
+      "onDark": "client-assets/logo/denvie-logo-wordmark-on-dark-traced.svg",
+      "onCoral": "client-assets/logo/denvie-logo-wordmark-on-coral-traced.svg",
+      "square": "client-assets/logo/denvie-logo-square-traced.svg"
+    }
+  },
+  "story": {
+    "beats": [
+      { "title": "It started online", "text": "Two years ago, Denvie LB began as an Instagram boutique: a few hangers, a phone camera and a community of women who loved getting dressed." },
+      { "title": "Our little shop in Bsarma", "text": "Today you can walk in. Our shop on the Bsarma main road is small and cute, and full of love: peach walls, velvet and plenty of mirrors." },
+      { "title": "Made for you", "text": "From XS to big sizes, from everyday denim to statement coats. Come try it on, or just send us a message and we'll deliver." }
+    ],
+    "counters": [
+      { "value": 75, "suffix": "K+", "label": "women in our community" },
+      { "value": 2, "suffix": "", "label": "years of Denvie LB" },
+      { "value": 1, "suffix": "", "label": "little shop, full of love" }
+    ]
+  },
+  "contact": {
+    "whatsapp": "+96171713236",
+    "phone": "+96171713236",
+    "email": "hello@example.com",
+    "delivery": "Delivery available across Lebanon"
+  },
+  "address": {
+    "lines": ["Hazim Center, Main Road", "Bsarma, El Koura", "Lebanon"],
+    "geo": { "lat": 34.326194, "lng": 35.845083 },
+    "plusCode": "8RGW+F2G Bsarma",
+    "mapsUrl": "https://maps.app.goo.gl/H9Bx5yuFUM8UyumF9"
+  },
+  "hours": [
+    { "days": "Monday – Saturday", "open": "10:00", "close": "19:00" },
+    { "days": "Sunday", "open": null, "close": null }
+  ],
+  "socials": [
+    { "platform": "instagram", "url": "https://www.instagram.com/denvie_lb" },
+    { "platform": "whatsapp", "url": "https://wa.me/96171713236" }
+  ],
+  "vip": {
+    "title": "Join the VIP list",
+    "text": "New arrivals, private sale days and restocks, before anyone else."
+  },
+  "seo": { "ogImage": "client-assets/photos/store/storefront-daylight-4-landscape-crop.jpg" },
+  "mock": [
+    "brand.tagline",
+    "brand.description (based on Instagram facts, but the wording is a draft)",
+    "story.beats (based on Instagram captions, but the wording is a draft)",
+    "story.counters[1] ('2 years' comes from a caption, the founding year isn't confirmed)",
+    "contact.email (placeholder)",
+    "contact.delivery ('across Lebanon' is a guess; the bio only says 'Delivery available')",
+    "hours (10:00–19:00 is from the bio; the days, and Sunday being closed, are guesses)",
+    "vip.title / vip.text"
+  ]
+}

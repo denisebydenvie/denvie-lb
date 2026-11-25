@@ -81,8 +81,24 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
     none). No checkout.
   - Each product gets a light `/shop/[slug]` page for shareable links.
   - Stage numbering: this stage was inserted, so the later stages moved up one number.
-- **Known issues:** the tagline is a placeholder. Currency is assumed USD [confirm].
-- **Next step:** Stage 3, once you approve this stage.
+- **Follow-up (your feedback: extract the missing items from Instagram, mock the rest):**
+  - Scraped the latest 80 posts (about $0.22). That found a daylight 3072×4096
+    storefront carousel, and real prices and sizes ($35 sets, S–XL; jeans XS–XL), which
+    confirms USD.
+  - Auto-traced SVG logo in 4 versions, and a landscape hero triptych (2160×1280).
+  - 2 more fabric clips and 3 more fabric stills.
+  - 9 starter products, 2 photos each, in `content/products.json`.
+  - Site content in `content/site.json`.
+  - All mock and inferred values are listed in `docs/MOCK-DATA.md` and flagged per field
+    in the JSON. The MANIFEST has 35 new rows.
+- **Files (follow-up):** `content/products.json`, `content/site.json`,
+  `docs/MOCK-DATA.md`, `docs/DESIGN-DIRECTION.md` (sections 6–7, hero row),
+  `client-assets/**`, `brand-brief.md`
+- **Known issues:**
+  - The tagline, story copy, email, opening days and most prices and sizes are mock.
+  - Every product photo except the plaid dress is a 720p Reel frame showing a person.
+- **Next step:** Stage 3, once you approve this stage. The Stage 4 seed reads
+  `content/*.json` and flags products that have mock fields.
 
 ## Stage 3: App scaffold, design tokens, site config
 **Status:** not started

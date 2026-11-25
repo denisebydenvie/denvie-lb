@@ -56,12 +56,54 @@ Instagram media URLs are signed and expire, so they are not listed. The permanen
 | `video/fabric-blue-tweed-DgAUzS7svnK.mp4` | https://www.instagram.com/p/DgAUzS7svnK/ (cut 0:22–0:27, audio removed) | Blue tweed jacket + skirt texture close-up | Partial face (owner) | No, phone Reel | 720×1280 H.264 CRF 26, silent (music rights avoided) | from Instagram: client must confirm rights |
 | `video/store-walk-Df96Mh6so7e.mp4` | https://www.instagram.com/p/Df96Mh6so7e/ (cut 0:00–0:06, audio removed) | Wide interior, woman in cream sweater posing | Yes: owner (appears to be Denise) | No, phone Reel | 720×1280 H.264 CRF 26, silent (music rights avoided) | from Instagram: client must confirm rights |
 
+## Added in Stage 2 (second scrape: latest 80 posts, about $0.22)
+
+| File | Source | Shows | Person? | Pro-shot? | Notes | Status |
+|---|---|---|---|---|---|---|
+| `logo/denvie-logo-square-traced.svg` | Traced from `logo/denvie-logo-instagram.jpg` | Square logo on coral, vector (auto-traced with VTracer) | No | Derived from a designed logo | Stand-in for the designer's vector file | from Instagram: client must confirm rights |
+| `logo/denvie-logo-wordmark-on-coral-traced.svg` | Traced from the Instagram logo | Transparent wordmark, original colours (for coral backgrounds) | No | Derived from a designed logo | Stand-in | from Instagram: client must confirm rights |
+| `logo/denvie-logo-wordmark-on-light-traced.svg` | Traced from the Instagram logo | Transparent wordmark, “vie” recoloured coral (for light backgrounds) | No | Derived from a designed logo | Colour variant made by us; client should approve | from Instagram: client must confirm rights |
+| `logo/denvie-logo-wordmark-on-dark-traced.svg` | Traced from the Instagram logo | Transparent wordmark, all cream (for dark backgrounds) | No | Derived from a designed logo | Colour variant made by us; client should approve | from Instagram: client must confirm rights |
+| `photos/store/storefront-daylight-1-DeB0aS-DCj1.jpg` | https://www.instagram.com/p/DeB0aS-DCj1/ (carousel image 1) | Storefront in daylight, Dénvie sign, no seasonal decals, woman in plaid dress | Yes: woman (owner or model?) | Possibly. Posed carousel, sharp 3072×4096; may be shot by a photographer | Best-quality storefront set | from Instagram: client must confirm rights |
+| `photos/store/storefront-daylight-2-DeB0aS-DCj1.jpg` | https://www.instagram.com/p/DeB0aS-DCj1/ (carousel image 2) | Storefront in daylight, Dénvie sign, no seasonal decals, woman in plaid dress | Yes: woman (owner or model?) | Possibly. Posed carousel, sharp 3072×4096; may be shot by a photographer | Best-quality storefront set | from Instagram: client must confirm rights |
+| `photos/store/storefront-daylight-3-DeB0aS-DCj1.jpg` | https://www.instagram.com/p/DeB0aS-DCj1/ (carousel image 3) | Storefront in daylight, Dénvie sign, no seasonal decals, woman in plaid dress | Yes: woman (owner or model?) | Possibly. Posed carousel, sharp 3072×4096; may be shot by a photographer | Best-quality storefront set | from Instagram: client must confirm rights |
+| `photos/store/storefront-daylight-4-DeB0aS-DCj1.jpg` | https://www.instagram.com/p/DeB0aS-DCj1/ (carousel image 4) | Storefront in daylight, Dénvie sign, no seasonal decals, woman in plaid dress | Yes: woman (owner or model?) | Possibly. Posed carousel, sharp 3072×4096; may be shot by a photographer | Best-quality storefront set | from Instagram: client must confirm rights |
+| `photos/store/storefront-daylight-1-landscape-crop.jpg` | Crop of storefront-daylight-1 | Landscape 3072×1728 crop: sign and window top | Partial | Possibly (see source) | Hero / OG image candidate | from Instagram: client must confirm rights |
+| `photos/store/storefront-daylight-4-landscape-crop.jpg` | Crop of storefront-daylight-4 | Landscape 3072×1728 crop: sign and window top | No (person cropped out) | Possibly (see source) | Hero / OG image candidate | from Instagram: client must confirm rights |
+| `photos/details/frame-shearling-lining.jpg` | https://www.instagram.com/p/DfrWP0xMQZQ/ (video frame ~0:28) | Crop: cream shearling lining against black faux leather | Partial body (owner) | No, phone Reel frame | Small crop (≤400px wide), texture use only | from Instagram: client must confirm rights |
+| `photos/details/frame-red-coat-buttons.jpg` | https://www.instagram.com/p/Df96qh-MNNv/ (video frame ~0:18) | Crop: red coat with gold buttons | Partial body (owner) | No, phone Reel frame | Small crop (≤400px wide), texture use only | from Instagram: client must confirm rights |
+| `photos/details/frame-black-satin.jpg` | https://www.instagram.com/p/Dd8r-VEMOVr/ (video frame ~0:10) | Crop: black satin fabric | Partial body (model) | No, phone Reel frame | Small crop (≤400px wide), texture use only | from Instagram: client must confirm rights |
+| `products/plaid-shirt-dress/1.jpg` | https://www.instagram.com/p/DeB0aS-DCj1/ (carousel images 3 and 2) | Product photo 1 of 2: plaid shirt dress | Yes: woman (owner or model?) | Possibly (posed carousel) | 3072×4096; starter product image | from Instagram: client must confirm rights |
+| `products/plaid-shirt-dress/2.jpg` | https://www.instagram.com/p/DeB0aS-DCj1/ (carousel images 3 and 2) | Product photo 2 of 2: plaid shirt dress | Yes: woman (owner or model?) | Possibly (posed carousel) | 3072×4096; starter product image | from Instagram: client must confirm rights |
+| `products/ribbed-knit-mini-dress/1.jpg` | https://www.instagram.com/p/DfC7axlMIpf/ (frames ~0:05, ~0:23) | Product photo 1 of 2: ribbed knit mini dress | Yes: owner + **another young woman (model)** | No | 720×1280; starter product image | from Instagram: client must confirm rights |
+| `products/ribbed-knit-mini-dress/2.jpg` | https://www.instagram.com/p/DfC7axlMIpf/ (frames ~0:05, ~0:23) | Product photo 2 of 2: ribbed knit mini dress | Yes: owner + **another young woman (model)** | No | 720×1280; starter product image | from Instagram: client must confirm rights |
+| `products/black-satin-maxi-dress/1.jpg` | https://www.instagram.com/p/Dd8r-VEMOVr/ (frames ~0:10, ~0:13) | Product photo 1 of 2: black satin maxi dress | Yes: owner + **another young woman (model)** | No | 720×1280; starter product image | from Instagram: client must confirm rights |
+| `products/black-satin-maxi-dress/2.jpg` | https://www.instagram.com/p/Dd8r-VEMOVr/ (frames ~0:10, ~0:13) | Product photo 2 of 2: black satin maxi dress | Yes: owner + **another young woman (model)** | No | 720×1280; starter product image | from Instagram: client must confirm rights |
+| `products/sparkle-tweed-set/1.jpg` | https://www.instagram.com/p/DgAUzS7svnK/ (copies of frame-tweed-a/b) | Product photo 1 of 2: sparkle tweed set | Hand only | No | 720×1280; starter product image | from Instagram: client must confirm rights |
+| `products/sparkle-tweed-set/2.jpg` | https://www.instagram.com/p/DgAUzS7svnK/ (copies of frame-tweed-a/b) | Product photo 2 of 2: sparkle tweed set | Hand only | No | 720×1280; starter product image | from Instagram: client must confirm rights |
+| `products/zip-hoodie-tracksuit-set/1.jpg` | https://www.instagram.com/p/DeeS88ssWyg/ (frames ~0:05, ~0:09) | Product photo 1 of 2: zip hoodie tracksuit set | Yes: owner (appears to be Denise) | No | 720×1280; starter product image | from Instagram: client must confirm rights |
+| `products/zip-hoodie-tracksuit-set/2.jpg` | https://www.instagram.com/p/DeeS88ssWyg/ (frames ~0:05, ~0:09) | Product photo 2 of 2: zip hoodie tracksuit set | Yes: owner (appears to be Denise) | No | 720×1280; starter product image | from Instagram: client must confirm rights |
+| `products/leaf-print-sweatshirt-set/1.jpg` | https://www.instagram.com/p/DeeS6axsd-r/ (frames ~0:10, ~0:34) | Product photo 1 of 2: leaf print sweatshirt set | Yes: owner (appears to be Denise) | No | 720×1280; starter product image | from Instagram: client must confirm rights |
+| `products/leaf-print-sweatshirt-set/2.jpg` | https://www.instagram.com/p/DeeS6axsd-r/ (frames ~0:10, ~0:34) | Product photo 2 of 2: leaf print sweatshirt set | Yes: owner (appears to be Denise) | No | 720×1280; starter product image | from Instagram: client must confirm rights |
+| `products/red-double-breasted-coat/1.jpg` | https://www.instagram.com/p/Df96qh-MNNv/ (frames ~0:04, ~0:18) | Product photo 1 of 2: red double breasted coat | Yes: owner (appears to be Denise) | No | 720×1280; starter product image | from Instagram: client must confirm rights |
+| `products/red-double-breasted-coat/2.jpg` | https://www.instagram.com/p/Df96qh-MNNv/ (frames ~0:04, ~0:18) | Product photo 2 of 2: red double breasted coat | Yes: owner (appears to be Denise) | No | 720×1280; starter product image | from Instagram: client must confirm rights |
+| `products/shearling-collar-leather-jacket/1.jpg` | https://www.instagram.com/p/DfrWP0xMQZQ/ (frames ~0:06, ~0:28) | Product photo 1 of 2: shearling collar leather jacket | Yes: owner (appears to be Denise) | No | 720×1280; starter product image | from Instagram: client must confirm rights |
+| `products/shearling-collar-leather-jacket/2.jpg` | https://www.instagram.com/p/DfrWP0xMQZQ/ (frames ~0:06, ~0:28) | Product photo 2 of 2: shearling collar leather jacket | Yes: owner (appears to be Denise) | No | 720×1280; starter product image | from Instagram: client must confirm rights |
+| `products/wide-leg-jeans/1.jpg` | https://www.instagram.com/p/DecNECsM7ZC/ (frames ~0:06, ~0:15) | Product photo 1 of 2: wide leg jeans | Yes: **young women (models or customers?)** | No | 720×1280; starter product image | from Instagram: client must confirm rights |
+| `products/wide-leg-jeans/2.jpg` | https://www.instagram.com/p/DecNECsM7ZC/ (frames ~0:06, ~0:15) | Product photo 2 of 2: wide leg jeans | Yes: **young women (models or customers?)** | No | 720×1280; starter product image | from Instagram: client must confirm rights |
+| `video/fabric-black-satin-Dd8r-VEMOVr.mp4` | https://www.instagram.com/p/Dd8r-VEMOVr/ (cut 0:08–0:14, audio removed) | Black satin dress moving | Yes: model (body; face may appear) | No, phone Reel | 720×1280 H.264, silent | from Instagram: client must confirm rights |
+| `video/fabric-shearling-DfrWP0xMQZQ.mp4` | https://www.instagram.com/p/DfrWP0xMQZQ/ (cut 0:26–0:31, audio removed) | Jacket opened to show the shearling lining | Yes: owner (appears to be Denise) | No, phone Reel | 720×1280 H.264, silent | from Instagram: client must confirm rights |
+| `video/hero-triptych-landscape.mp4` | https://www.instagram.com/p/DgAUzS7svnK/ 0:11–0:17 + https://www.instagram.com/p/Df44DLdsmJz/ 1:40–1:46 + https://www.instagram.com/p/Df96Mh6so7e/ 0:00–0:06 | Landscape hero made by us: tweed close-up | storefront window | shop interior, side by side | Yes: owner (appears to be Denise) | No, phone Reels | 2160×1280, 6 s, silent; stand-in for real landscape footage | from Instagram: client must confirm rights |
+| `video/hero-triptych-landscape-poster.jpg` | Frame at 0:03 of hero-triptych-landscape.mp4 | Poster image for the triptych | Yes: owner (appears to be Denise) | No | 2160×1280 | from Instagram: client must confirm rights |
+
+Also reviewed and **not saved** from the new posts: a third-party charity profile screenshot (DfXD8IqsDXa), a sponsored ad (DfSSXDYqNOs), a TV presenter's own post (DehW2SFOznt, rights sit with her), and a relative in a sale clip (Dfmn2XFs09g).
+
 ## Data files
 
 | File | Source | Status |
 |---|---|---|
 | `data/instagram-profile.json` | Apify `apify/instagram-profile-scraper`, @denvie_lb | Public profile data (bio, links, counts) |
-| `data/instagram-posts.json` | Apify `apify/instagram-post-scraper`, latest 30 posts | Captions, hashtags, alt text, metrics. Third-party comments and tagged users removed. Media URLs inside have expired/will expire |
+| `data/instagram-posts.json` | Apify `apify/instagram-post-scraper`, latest 80 posts (re-scraped in Stage 2) | Captions, hashtags, alt text, metrics. Third-party comments and tagged users removed. Media URLs inside have expired/will expire |
 
 ## Reviewed but NOT saved
 
@@ -75,7 +117,5 @@ Instagram media URLs are signed and expire, so they are not listed. The permanen
 
 ## Missing / needed from the client
 
-- Vector logo (SVG/PDF) and any brand guide or font names
-- High-res hero footage or photos (current max 720p video / 1320px covers, all vertical)
-- Clean product photos (flat-lay or on-model, neutral background), ideally 2 angles per item
+- Stand-ins now exist for the vector logo, landscape hero and product photos (see `docs/MOCK-DATA.md`). The originals or better versions are still welcome.
 - Written consent from anyone shown, or approval to use owner-only shots

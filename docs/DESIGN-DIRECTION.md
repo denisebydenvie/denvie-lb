@@ -69,7 +69,7 @@ Order is set in config. Each section is a generic component fed by props.
 | # | Section | Layout | Motion |
 |---|---|---|---|
 | — | **Nav** | Slim top bar: logo, links, "Enquire" pill. Mobile: full-screen menu. | Hides on scroll down, returns on scroll up. Menu links stagger in. Magnetic "Enquire" pill. |
-| 1 | **Hero** (pinned, ~250vh) | An arched portrait "window" frame in the centre, with the huge words "Denvie" / "LB" split either side. Tagline and "Shop the collection" below. | **Scroll-scrubbed canvas image sequence** of the walk up to the storefront and through the door (from the 12 s clip). The frame widens as you scroll, the split words drift apart, and the headline animates in **word by word**. The frame suits our vertical 720p footage. Switch to full-bleed once landscape footage exists. |
+| 1 | **Hero** (pinned, ~250vh) | An arched portrait "window" frame in the centre, with the huge words "Denvie" / "LB" split either side. Tagline and "Shop the collection" below. | **Scroll-scrubbed canvas image sequence** of the walk up to the storefront and through the door (from the 12 s clip). The frame widens as you scroll, the split words drift apart, and the headline animates in **word by word**. The frame suits our vertical 720p footage. On desktop it runs full-bleed using the landscape triptych (section 6). |
 | 2 | **Marquee band** | Full-width coral strip with category names in wine Fraunces italic. | Slow, endless marquee that speeds up slightly with scroll velocity and pauses on hover. |
 | 3 | **About / story** (pinned #1) | Sticky text on the left, image stack on the right (stacked on mobile). Three beats: "Online, 2 years ago" → "Our little shop in Bsarma" → "Made for you". | As you scroll, the text lines reveal with a mask and the images swap (storefront → interior → owner) through an arch-shaped clip mask. Ends on **number counters** (community 75K+, years, pieces). |
 | 4 | **Featured pieces** (pinned #2) | Horizontal row of large product images, each with name and category. | Vertical scroll drives the **horizontal track**. Each image does a slow 1.08 → 1 zoom, and a progress line in brass runs underneath. |
@@ -129,7 +129,7 @@ SiteSettings global (Stage 4), seeded from the brief.
 
 **Config file (`site.config`)**
 - `brand`: name ("Denvie LB"), logo { src, alt }, tagline, SEO description, OG image
-- `locale`: "en". `currency`: "USD" **[confirm]**
+- `locale`: "en". `currency`: "USD" (confirmed by captions such as "35$")
 - `nav`: list of { label, href }
 - `sections`: ordered list of { id, type, enabled, props }, which sets the section order
 - `enquiry`: defaultAction, messageTemplate, button labels
@@ -144,27 +144,25 @@ SiteSettings global (Stage 4), seeded from the brief.
 
 ## 6. Images and footage per slot
 
-| Slot | Using now | Ideal |
+Starter content now exists for every slot: real where Instagram had it, mock otherwise.
+The full list is in `docs/MOCK-DATA.md`.
+
+| Slot | Using now | Ideal upgrade |
 |---|---|---|
-| Hero sequence | `video/storefront-window` (12 s, 720p, vertical), **marked as placeholder** on desktop | Steady landscape 4K walk-through: street → door → interior |
-| Hero poster / reduced motion | `photos/store/storefront-Df6-n2ssho-.jpg` (3072×4096) | Same, plus a non-seasonal version |
-| About image stack | Storefront photo, interior frame, an owner Reel cover | Owner portrait in the shop, a pro shot of the interior |
-| Featured / shop cards | Reel covers (owner wearing the piece), **marked as placeholder** | 2 photos per product: front on model or flat-lay, plus back or detail |
-| Hover alternate image | Detail frames for a few items only | Second angle for every product |
-| Fabric moment | `video/fabric-black-tweed` (5 s) | Tripod macro, 1080p+, 8–10 s |
-| Lookbook | Reel covers + detail frames | 8–12 editorial outfit shots |
-| Map card | Stylised placeholder card | Optional Maps embed later |
+| Logo | `logo/denvie-logo-wordmark-on-{light,dark,coral}-traced.svg` (auto-traced) | Designer's original vector |
+| Hero (desktop) | `video/hero-triptych-landscape.mp4`: three vertical clips side by side, 2160×1280. This runs the hero in **full-bleed** mode on desktop. | Real 4K landscape walk-through |
+| Hero (mobile) | `video/storefront-window` (vertical) in the **framed** arch | Same footage, vertical crop |
+| Hero poster / OG / reduced motion | `photos/store/storefront-daylight-4-landscape-crop.jpg` (3072×1728) | — |
+| About image stack | Daylight storefront (3072×4096), interior frame, owner Reel cover | Owner portrait, pro interior shot |
+| Featured / shop cards + hover swap | `products/<slug>/1.jpg` and `2.jpg` (9 products, 2 angles each) | Clean on-model or flat-lay photos |
+| Fabric moment | `video/fabric-black-tweed` (alternatives: satin, shearling, blue tweed) | Tripod macro, 1080p+ |
+| Lookbook | Reel covers, plaid-dress carousel, detail stills | 8–12 editorial outfit shots |
+| Map card | Stylised placeholder card linking to the pin | Optional Maps embed |
 
-## 7. Needs from the client (not available yet)
+## 7. Still needed from the client
 
-1. **Vector logo** (SVG/PDF), and a favicon made from it.
-2. **Landscape hero footage** (4K walk-through) and **tripod fabric macros**.
-3. **Product photos:** 2 angles per item, for the hover swap and quick view.
-4. **Prices, sizes, materials, stock**, and whether to show prices or "Price on request".
-   Currency (USD?).
-5. **Tagline and story copy:** placeholder tagline "Pieces you'll love, from our little
-   shop in Koura". Also the founding year and shop opening date for the counters.
-6. **Rights and consent** for the Instagram media and the people in them, especially the
-   4 images with other women.
-7. **Opening days** and an **email address**.
-8. A **non-seasonal storefront** photo (the current one has Christmas decals).
+Everything else has a stand-in, listed in `docs/MOCK-DATA.md`. These can't be mocked:
+1. **Rights and consent** for the Instagram media and for every person shown (models in
+   the red dress, satin dress and jeans photos).
+2. **Confirmation of the mock values** before launch: prices, sizes, stock, opening days,
+   email and copy. The client can edit all of these in `/admin`.

@@ -111,7 +111,7 @@ confirmation. Design decisions are deliberately left for later stages.
 
 No prices, sizes, materials or stock levels appear in the captions or the shop. Every
 item below is identified visually from Reels. **Prices, sizes, colours, materials and
-availability are all [confirm].** Names are descriptive placeholders. Items show
+availability are all [confirm].** A later scrape (Stage 2) found real prices and sizes for a few items: see `content/products.json` and `docs/MOCK-DATA.md`. Names are descriptive placeholders. Items show
 season Autumn/Winter 2026.
 
 | # | Suggested category | Item | Colours seen | Source Reel |
