@@ -5,7 +5,7 @@ export const settings: SiteSettings = {
   contact: {
     whatsapp: "+96171713236",
     phone: "+96171713236",
-    email: "hello@example.com",
+    email: "", // not known yet: hidden on the site until the client gives one
     delivery: "Delivery available across Lebanon",
   },
   instagramHandle: "denvie_lb",
@@ -25,7 +25,7 @@ export const settings: SiteSettings = {
     { platform: "whatsapp", label: "WhatsApp", url: "https://wa.me/96171713236" },
   ],
   mock: [
-    "contact.email (placeholder)",
+    "contact.email (unknown, hidden until supplied)",
     "contact.delivery ('across Lebanon' is a guess)",
     "hours (10:00–19:00 is real; the days are guesses)",
   ],

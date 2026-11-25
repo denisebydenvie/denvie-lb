@@ -60,10 +60,14 @@ export function Visit({ eyebrow, title, whatsappLabel, mapLabel, mapNote, settin
                 <a href={`tel:${contact.phone}`} className="font-semibold underline-offset-4 hover:text-wine hover:underline">
                   {contact.phone.replace(/^\+961(\d{2})(\d{3})(\d{3})$/, "+961 $1 $2 $3")}
                 </a>
-                <span className="mx-2 text-muted">·</span>
-                <a href={`mailto:${contact.email}`} className="underline-offset-4 hover:text-wine hover:underline">
-                  {contact.email}
-                </a>
+                {contact.email && (
+                  <>
+                    <span className="mx-2 text-muted">·</span>
+                    <a href={`mailto:${contact.email}`} className="underline-offset-4 hover:text-wine hover:underline">
+                      {contact.email}
+                    </a>
+                  </>
+                )}
               </p>
               <p className="text-small text-muted">{contact.delivery}</p>
             </div>

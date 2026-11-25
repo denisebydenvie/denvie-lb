@@ -30,7 +30,7 @@ export function HorizontalScroll({ header, children, label, className = "" }: { 
   );
 
   return (
-    <div ref={root} className={`group/h flex flex-col justify-center group-data-pinned/h:min-h-svh ${className}`}>
+    <div ref={root} className={`group/h flex flex-col justify-center overflow-x-clip group-data-pinned/h:min-h-svh ${className}`}>
       {header}
       <ul
         data-track

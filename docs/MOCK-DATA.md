@@ -49,7 +49,7 @@ Legend:
 | Counter "2 years" | Inferred (caption "two years", founding year not confirmed) |
 | Hours 10:00–19:00 | Real (bio). **Days are mock** (Mon–Sat open, Sunday closed) |
 | Delivery "across Lebanon" | Mock (bio only says "Delivery available") |
-| Email `hello@example.com` | **Mock** |
+| Email | **Unknown**: hidden on the site until the client gives one (`content/settings.ts`) |
 | Tagline | **Mock** draft |
 | Brand description, story beats | **Mock** draft copy based on real captions |
 | VIP list title and text | **Mock** draft |

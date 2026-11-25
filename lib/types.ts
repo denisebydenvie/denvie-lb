@@ -36,7 +36,8 @@ export type HoursEntry = {
 };
 
 export type SiteSettings = {
-  contact: { whatsapp: string; phone: string; email: string; delivery: string };
+  /** email: leave empty until the client gives a real one; it is then shown in Visit. */
+  contact: { whatsapp: string; phone: string; email?: string; delivery: string };
   instagramHandle: string;
   address: {
     lines: string[];

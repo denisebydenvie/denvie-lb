@@ -370,6 +370,42 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
 - **Needs a real-device check** on your Mac (Chrome) and iPhone (Safari). These are headless
   Chromium measurements.
 
+**Skills pass (gsap-framer-scroll-animation, design-taste-frontend)**
+- **Scroll:**
+  - The GSAP global setup is guarded for the server.
+  - ScrollTrigger refreshes after the web fonts load.
+  - Scroll position is kept per page across client navigation: new pages start at the top,
+    and Back/Forward restore exactly. Lenis is resized before restoring; it used to clamp to
+    the previous page's height (Back landed at 1,058 px instead of 12,790 px).
+- **Hero video:** the playback rate is now clamped to at least 0.1 (Chrome rejected 0.05, which
+  threw an error every frame during very slow scrolling).
+- **Overflow:** the pinned featured track overflowed the page (1,976 px wide at 1440,
+  1,311 px at 768). It's now clipped with `overflow-x: clip` on its wrapper. Every width is
+  exact again, and the track still slides.
+- **Taste checker** (consistency.mjs, copy-lint; run as a place page):
+  - Fixed:
+    - Redundant section eyebrows (copy-lint warned 35 labels); only the hero's fact line
+      remains.
+    - The placeholder email printed in Visit is now hidden until a real one exists.
+    - Photo hover is 1.03 over 0.6 s (`--dur-image`).
+  - Kept, with reasons:
+    - `phone-number`: the real client WhatsApp.
+    - `off-viewport` / `cut-text`: the featured track by design.
+    - `empty-visual`: lazy images measured before they loaded.
+    - `text-contrast`: story panels caught mid-fade.
+    - `photo-upscale`: the known 720p Reel frames.
+  - Flagged: the VIP form confirms "You're on the list" without storing anything (the
+    front-end stub from the brief). Wire it in Stage 5 so the message becomes true.
+- **Open decision for you:** the taste skill forbids, for a shop page:
+  - Lenis smooth scroll
+  - scroll reveals, stagger, parallax, the marquee, counters and magnetic buttons
+  - words on photographs (the lookbook captions) and dimming photos on hover
+  - an arch-shaped (rounded) photograph
+
+  It also wants the Visit block on screen 2, directly after the hero. Your brief asks for
+  most of these, so they're unchanged until you decide.
+- **`/review-animations`** can only be started by you (it's user-invoked only).
+
 **Next step:** Stage 5, Payload CMS + Neon + UploadThing. Read their current docs first.
 
 ## Stage 5: Payload CMS backend
