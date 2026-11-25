@@ -6,7 +6,7 @@ import { useRef, type ReactNode } from "react";
 import { useMotion } from "./useMotion";
 
 export type FrameSet = {
-  /** e.g. "/media/sequence/portrait/{i}.webp" ({i} = 1-based, zero-padded to 3) */
+  /** e.g. "/media/sequence/flow-9x16/{i}.webp" ({i} = 1-based, zero-padded to 3) */
   pattern: string;
   count: number;
 };
@@ -32,7 +32,7 @@ const ARCH = "999px 999px 0px 0px";
  * Pinned, scroll-scrubbed image sequence drawn to a canvas. The poster (frame 1) is rendered on
  * the server inside the same clip shape, so there is no layout shift and a static fallback for
  * reduced motion / no JS. Frames load after first paint (decoded, spread-out order), only for the
- * current orientation, and neighbouring frames crossfade.
+ * current orientation.
  */
 export function ScrollSequence({ portrait, landscape, alt, insetPortrait, insetLandscape, length = 220, className = "", children }: Props) {
   const root = useRef<HTMLDivElement>(null);
@@ -50,35 +50,20 @@ export function ScrollSequence({ portrait, landscape, alt, insetPortrait, insetL
     const state = { frame: 0 };
     let drawn = -1;
     let cancelled = false;
-    let blend = true; // switched off for the session if drawing turns out to be slow on this device
-    let slowDraws = 0;
 
-    const paint = (img: HTMLImageElement, alpha: number) => {
+    // Draw only when the frame actually changes (one canvas upload per new frame, not per tick).
+    // Falls back to the nearest decoded frame while others are still loading.
+    const draw = (force = false) => {
+      let i = Math.round(state.frame);
+      while (i > 0 && !ready[i]) i--;
+      if (!ready[i] || (!force && i === drawn)) return;
+      const img = frames[i];
       const { width: w, height: h } = cv;
       const s = Math.max(w / img.naturalWidth, h / img.naturalHeight); // object-fit: cover
       const dw = img.naturalWidth * s;
       const dh = img.naturalHeight * s;
-      ctx.globalAlpha = alpha;
       ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
-    };
-    // While scrolling slowly, crossfade the two frames around the scroll position so the image
-    // moves continuously instead of stepping. Fast scrolling (or a slow device) draws one frame.
-    // Falls back to the nearest decoded frame while others are still loading.
-    const draw = (force = false) => {
-      const f = state.frame;
-      const step = Math.abs(f - drawn);
-      if (!force && step < 0.01) return;
-      const t0 = performance.now();
-      const i = Math.floor(f);
-      let base = i;
-      while (base > 0 && !ready[base]) base--;
-      if (!ready[base]) return;
-      paint(frames[base], 1);
-      const t = f - i;
-      if (blend && step < 0.5 && base === i && t > 0.03 && t < 0.97 && ready[i + 1]) paint(frames[i + 1], t);
-      ctx.globalAlpha = 1;
-      drawn = f;
-      if (performance.now() - t0 > 8 && ++slowDraws > 6) blend = false;
+      drawn = i;
     };
     const resize = () => {
       // Never render the canvas larger than the frames themselves (no gain, more pixels to fill).
@@ -107,10 +92,14 @@ export function ScrollSequence({ portrait, landscape, alt, insetPortrait, insetL
           .finally(done);
       });
     const order = [...Array(set.count).keys()].sort((a, b) => (a % 4 === 0 ? 0 : 1) - (b % 4 === 0 ? 0 : 1) || a - b).slice(1);
+    // Once the canvas shows frame 1, hide the server-rendered posters underneath it so they are
+    // not repainted every time the window changes shape.
+    const posters = el.querySelectorAll<HTMLElement>("[data-seq-poster]");
     load(0).then(() => {
       if (cancelled) return;
       resize();
       cv.style.opacity = "1";
+      posters.forEach((p) => (p.style.visibility = "hidden"));
     });
     const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 200));
     const idleId = idle(
@@ -136,6 +125,7 @@ export function ScrollSequence({ portrait, landscape, alt, insetPortrait, insetL
       window.removeEventListener("resize", resize);
       if (window.cancelIdleCallback && typeof idleId === "number") window.cancelIdleCallback(idleId);
       cv.style.opacity = "0";
+      posters.forEach((p) => (p.style.visibility = ""));
     };
   });
 
@@ -146,8 +136,8 @@ export function ScrollSequence({ portrait, landscape, alt, insetPortrait, insetL
         className="absolute inset-0 overflow-hidden bg-peach [clip-path:inset(var(--seq-inset)_round_999px_999px_0px_0px)]"
         style={{ "--seq-inset-p": insetPortrait, "--seq-inset-l": insetLandscape } as React.CSSProperties}
       >
-        <Image src={frameUrl(portrait, 0)} alt={alt} fill preload sizes="100vw" className="object-cover landscape:hidden" />
-        <Image src={frameUrl(landscape, 0)} alt={alt} fill preload sizes="100vw" className="object-cover portrait:hidden" />
+        <Image data-seq-poster src={frameUrl(portrait, 0)} alt={alt} fill preload sizes="100vw" className="object-cover landscape:hidden" />
+        <Image data-seq-poster src={frameUrl(landscape, 0)} alt={alt} fill preload sizes="100vw" className="object-cover portrait:hidden" />
         <canvas ref={canvas} aria-hidden className="absolute inset-0 size-full opacity-0" />
       </div>
       {children}

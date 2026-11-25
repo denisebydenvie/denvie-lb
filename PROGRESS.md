@@ -224,10 +224,14 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
   (also on keyboard focus). The quick-view pill is unchanged (always visible on touch).
 - Regenerate the hero frames from new footage (then update the `count` values in `site.config.ts`):
   ```bash
-  ffmpeg -i portrait.mp4 -vf "fps=2.5,scale=720:-2,unsharp=5:5:0.6" -c:v libwebp -quality 55 public/media/sequence/portrait/%03d.webp
-  ffmpeg -i landscape.mp4 -vf "fps=5,scale=1440:-2,unsharp=5:5:0.5" -c:v libwebp -quality 50 public/media/sequence/landscape/%03d.webp
+  ffmpeg -i client-assets/video/hero_9x16.mp4 -vf "fps=8,scale=600:-2" -c:v libwebp -quality 48 public/media/sequence/<new-name-9x16>/%03d.webp
+  ffmpeg -i client-assets/video/hero_16x9.mp4 -vf fps=12 -c:v libwebp -quality 48 public/media/sequence/<new-name-16x9>/%03d.webp
   ```
-- Assets: `public/media/sequence/{portrait,landscape}`. The fabric clip was re-encoded
+  Use a **new folder name** each time; reusing file names lets browser and Next.js image caches
+  serve the old frames.
+  ```text
+  ```
+- Assets: `public/media/sequence/{flow-9x16,flow-16x9}`. The fabric clip was re-encoded
   from 2.0 MB to 772 KB (540px wide).
 
 **Checks**
@@ -309,6 +313,30 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
   - Photo width and height are recorded in `content/products.ts`.
 - **Hero frames:** regenerated at higher resolution. 30 portrait frames at 720px wide
   (1.9 MB) and 30 landscape frames at 1440px (2.7 MB), lightly sharpened.
+
+**Hero footage replaced (your Google Flow videos, `client-assets/video/hero_16x9.mp4` and `hero_9x16.mp4`)**
+- **The clips:** 7.9 s at 24 fps, 1280×720 / 720×1280, one steady dolly from the street
+  through an arched doorway to a sparkle-tweed macro. No people, no cuts, no visible
+  watermark.
+- **Frames:** desktop 95 frames (12 fps, 1280 wide) = 4.7 MB; phone 63 frames (8 fps,
+  600 wide) = 3.0 MB. Only the current orientation's set loads, every 4th frame first.
+- **Rendering:**
+  - The crossfade was removed: there are enough frames now.
+  - The canvas redraws only when the frame number changes.
+  - The server-rendered posters are hidden once the canvas is live, so they aren't
+    repainted while the arch opens.
+- **Measured** (slow scroll through the hero):
+  - Desktop 1×: 0 frames over 33 ms.
+  - Desktop 4× CPU: p50 17 ms / p95 83 ms (was 50/100).
+  - Phone 4× CPU: p95 17 ms (was 33).
+  - Trace at 2× density: drawing + assembly 2.3 s → 1.6 s on desktop, and assembly
+    1.6 s → 0.57 s on phone. The remaining cost is mostly the arch `clip-path`
+    (~3 ms/frame). A transform-only arch could cut it further if a real device still
+    stutters.
+- **It's an AI-generated mood film, not the real shop.** Alt text says so. The client
+  should confirm Google Flow's commercial-use terms (MANIFEST).
+- **Concern:** the hero is now the heaviest asset (4.7 MB desktop / 3.0 MB phone). It loads
+  progressively after first paint. Option: load only after the first scroll.
 
 **Next step:** Stage 5, Payload CMS + Neon + UploadThing. Read their current docs first.
 

@@ -95,10 +95,10 @@ export const siteConfig: SiteConfig = {
         tagline: "Pieces you'll love, from our little shop in Koura.", // MOCK
         cta: { label: "Shop the collection", href: "/#shop" },
         sequence: {
-          // Stand-in footage cut from Instagram Reels (docs/MOCK-DATA.md). Replace with real 4K footage.
-          portrait: { pattern: "/media/sequence/portrait/{i}.webp", count: 30 },
-          landscape: { pattern: "/media/sequence/landscape/{i}.webp", count: 30 },
-          alt: "Walking up to the Denvie LB shop window in Bsarma",
+          // AI-generated mood film (Google Flow, from client-assets/video/hero_*.mp4). It is not the real shop.
+          portrait: { pattern: "/media/sequence/flow-9x16/{i}.webp", count: 63 },
+          landscape: { pattern: "/media/sequence/flow-16x9/{i}.webp", count: 95 },
+          alt: "A slow glide through an arched doorway into a warm peach boutique, ending on a black sparkle-tweed jacket",
         },
       },
     },
