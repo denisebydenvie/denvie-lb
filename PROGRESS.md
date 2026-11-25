@@ -5,7 +5,7 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
 | Stage | Scope | Status |
 |---|---|---|
 | 0 | Project setup: rules, progress, CLAUDE.md, .gitignore | done (awaiting review) |
-| 1 | Discovery and brand brief | not started |
+| 1 | Discovery and brand brief | done (awaiting review) |
 | 2 | App scaffold, design tokens, site config | not started |
 | 3 | Payload CMS backend: collections, roles, storage, seed, revalidation | not started |
 | 4 | Motion foundation, hero, about | not started |
@@ -25,36 +25,44 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
 - **Next step:** Stage 1.
 
 ## Stage 1: Discovery and brand brief
-**Status:** in progress (blocked on network access, see below)
+**Status:** done (awaiting review)
 **CLIENT-PROMPT sections:** Inputs, Asset folder, Discovery step, Rules
 
-**Done so far**
-- Apify scrape ran (approved, about $0.09): 1 profile + 30 posts, saved and cleaned to
-  `client-assets/data/instagram-profile.json` and `instagram-posts.json`
-  (comments and tagged users removed).
-- Key facts from the profile: "Dénvie by Denise", owned by @denise.joee, store at
-  Bsarma, El Koura (main road, Hazim Center), open 10am–7pm, WhatsApp 71713236
-  (+961), delivery available, 75.9k followers, verified. Bio links to a Maps short
-  link: https://maps.app.goo.gl/H9Bx5yuFUM8UyumF9
-- 29 of the 30 posts are phone-shot Reels (try-ons and rack walkthroughs); 1 is a photo
-  of the new shop.
+**Built**
+- Instagram scrape via the Apify MCP over HTTP (approved, about $0.09): 1 profile + 30 posts.
+- Google Maps via Playwright: there's **no Denvie listing**. The bio link is a dropped pin
+  (8RGW+F2G Bsarma). No reviews or hours on Maps, and no Maps photos downloaded.
+- 42 assets in `client-assets/` (logo, store, details, lookbook, video) + 2 cleaned data
+  files. `MANIFEST.md` flags people in images, professional shots and rights.
+- `brand-brief.md`: summary, audience, feel, Pillow-sampled palette with contrast
+  checks, font candidates, tone, 27-item catalog (no prices), hours and contact, motion
+  notes, needed footage, open questions.
 
-**Blocked:** the network policy denies the Instagram media hosts (`*.cdninstagram.com`,
-`*.fbcdn.net`, about 50 random subdomains) and Google Maps (`maps.app.goo.gl`,
-`www.google.com`). Wildcards can only be added in the environment's settings.
+**Files changed:** `brand-brief.md`, `client-assets/**`, `PROGRESS.md`
 
-**Exact next step:** once the hosts are allowed, download the media from the URLs in
-`client-assets/data/instagram-posts.json`. If the signed URLs have expired, re-run only
-the post scraper (about $0.08). Then: Maps via Playwright, Pillow palette sampling,
-MANIFEST.md, brand-brief.md.
+**Decisions**
+- Reels showing children, and the family comedy skit, were not saved (listed as
+  excluded in the manifest).
+- Full Reels (432 MB, licensed music) were not kept. Only 4 short silent clips
+  (5–12 s, H.264 CRF 26).
+- Instagram comments and tagged users were stripped from the stored data (third-party
+  personal data).
+- No motion patterns proposed (no reference sites, and no design in this stage).
+- Font pairing (Fraunces + Manrope/DM Sans) is only a candidate. Final choice in Stage 2.
 
-- No reference sites or website were given. Sources are Instagram (Apify) and Google Maps
-  (Playwright, no user photos).
-- Give me the Apify cost estimate before running anything, and keep result limits low.
-- Output: `client-assets/` with subfolders, `client-assets/MANIFEST.md`, `brand-brief.md`
-  (palette sampled with Pillow, font pairing, tone, catalog, hours, contact, open questions).
-- Motion patterns: no reference sites, so propose patterns suited to the brand and mark
-  them as proposals.
+**Known issues**
+- Every asset needs the client's rights confirmation. Almost all show a person. 4 covers
+  show women other than the owner.
+- Max media resolution is 720×1280 video / 1320×2347 covers, all vertical. Not enough
+  for a full-screen desktop hero, so it'll need a placeholder until new footage arrives.
+- No prices, sizes or stock anywhere. Every catalog field is [confirm].
+- Site language (English / Arabic / both) is undecided, and it affects Stage 2 and 3.
+  See open question 1 in the brief.
+- Network setup: Instagram CDN and Google Maps hosts were added to the Default
+  environment for this stage.
+
+**Next step:** you review `brand-brief.md` and `client-assets/MANIFEST.md`, and answer
+open question 1 (language) and question 2 (display name) before Stage 2.
 
 ## Stage 2: App scaffold, design tokens, site config
 **Status:** not started
