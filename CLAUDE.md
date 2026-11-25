@@ -13,8 +13,16 @@ in El Koura, Lebanon. It should be easy to extract later into a reusable multi-c
 - `brand-brief.md`: derived brand, palette, fonts, tone, catalog, open questions (Stage 1)
 - `client-assets/` + `client-assets/MANIFEST.md`: downloaded assets and rights status (Stage 1)
 - `docs/DESIGN-DIRECTION.md`: tokens, section layouts, motion, config shape, enquiry flow (Stage 2)
-- `CLIENT-GUIDE.md`: plain-language CMS guide for the client (Stage 4)
+- `CLIENT-GUIDE.md`: plain-language CMS guide for the client (Stage 5)
 - `.env.example`: required environment variables, with no values
+
+## Code map (Stage 3)
+- `app/tokens.css`: ALL brand values (Tailwind `@theme`). `app/fonts.ts`: brand fonts.
+- `site.config.ts`: typed client config (brand, nav, enquiry, motion, ordered sections + copy).
+- `content/*.ts`: local content. Read ONLY via `lib/data` (an ESLint rule enforces this).
+- `components/sections/*`: generic, prop-driven sections. `components/ui/*`: shared pieces.
+- `lib/enquiry.ts` (no-checkout enquiry), `lib/newsletter.ts` (stub, brand module).
+- Next.js 16 docs are bundled in `node_modules/next/dist/docs/`; see `AGENTS.md`.
 
 ## Stack
 Next.js (App Router, TS) · Tailwind · GSAP + ScrollTrigger · Lenis · Payload CMS v3 ·

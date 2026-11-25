@@ -1,0 +1,59 @@
+import Image from "next/image";
+import Link from "next/link";
+import { availabilityLabel } from "@/lib/format";
+import type { Product } from "@/lib/types";
+
+type Props = {
+  product: Product;
+  price: string;
+  categoryName?: string;
+  onQuickView?: () => void;
+  sizes?: string;
+  /** Fill the grid cell height (for large tiles that span two rows). */
+  fill?: boolean;
+};
+
+/** Product tile: hover swaps to the second photo; optional quick-view button. */
+export function ProductCard({ product, price, categoryName, onQuickView, sizes = "(min-width: 1024px) 25vw, 50vw", fill }: Props) {
+  const [main, alt] = product.photos;
+  const out = product.availability === "out_of_stock";
+  return (
+    <article className="group relative flex h-full flex-col gap-3">
+      <div className={`relative overflow-hidden bg-peach ${fill ? "min-h-72 flex-1" : "aspect-[3/4]"}`}>
+        {main && (
+          <Image src={main.src} alt={main.alt} fill sizes={sizes} className="object-cover transition-transform duration-(--dur-slow) ease-out group-hover:scale-[1.04]" />
+        )}
+        {alt && (
+          <Image
+            src={alt.src}
+            alt=""
+            fill
+            sizes={sizes}
+            className="object-cover opacity-0 transition-opacity duration-(--dur-base) ease-out group-hover:opacity-100"
+          />
+        )}
+        {out && <span className="eyebrow absolute top-3 left-3 rounded-pill bg-cream px-3 py-1 text-wine">{availabilityLabel.out_of_stock}</span>}
+        {onQuickView && (
+          <button
+            type="button"
+            onClick={onQuickView}
+            className="absolute inset-x-3 bottom-3 z-10 min-h-11 rounded-pill bg-cream/95 px-4 text-small font-semibold text-wine transition duration-(--dur-fast) ease-out hover:bg-cream focus-visible:translate-y-0 focus-visible:opacity-100 [@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100"
+          >
+            Quick view<span className="sr-only">: {product.name}</span>
+          </button>
+        )}
+      </div>
+      <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
+        <div>
+          {categoryName && <p className="eyebrow text-muted">{categoryName}</p>}
+          <h3 className="text-h3 font-semibold">
+            <Link href={`/shop/${product.slug}`} className="underline-offset-4 hover:text-wine hover:underline">
+              {product.name}
+            </Link>
+          </h3>
+        </div>
+        <p className="shrink-0 text-small font-semibold sm:pt-5">{price}</p>
+      </div>
+    </article>
+  );
+}

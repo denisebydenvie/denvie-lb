@@ -1,15 +1,16 @@
 # Mock and placeholder data to replace
 
 Everything here is temporary. Replace it with real data from the client, mostly through
-`/admin` once the CMS exists (Stage 4). Per-field markers also live in
-`content/products.json` (`mock`, `inferred`) and `content/site.json` (`mock`).
+`/admin` once the CMS exists (Stage 5). Per-field markers also live in
+`content/products.ts` and `content/settings.ts` (`mock` arrays). Mock copy in
+`site.config.ts` is marked `// MOCK`.
 
 Legend:
 - **Real:** taken from Instagram as is.
 - **Inferred:** a guess from photos or captions.
 - **Mock:** invented placeholder.
 
-## Products (`content/products.json`): 9 starter items
+## Products (`content/products.ts`): 9 starter items
 
 | Product | Real | Inferred | Mock |
 |---|---|---|---|
@@ -28,11 +29,15 @@ Legend:
   - Product names are descriptive placeholders.
   - Every item is set to "in stock".
   - Every enquiry action uses the site default (WhatsApp).
+- **Demo overrides (Stage 3):**
+  - Plaid Shirt Dress: `enquiryAction` is `instagram`, to show a per-product override.
+  - Leaf Print Sweatshirt Set: `out_of_stock`, to show the "Ask about restock" state.
+  - Reset both once real data arrives.
 - **Currency is USD:** confirmed by captions such as "35$".
 - **Categories:** the seven categories are derived from the Instagram content and need
   the client's confirmation.
 
-## Site content (`content/site.json`)
+## Site content (`content/settings.ts` + `site.config.ts`)
 
 | Field | Status |
 |---|---|
@@ -48,6 +53,7 @@ Legend:
 | Tagline | **Mock** draft |
 | Brand description, story beats | **Mock** draft copy based on real captions |
 | VIP list title and text | **Mock** draft |
+| Footer closing line, fabric-section line | **Mock** draft (`site.config.ts`) |
 
 ## Media (`client-assets/`)
 

@@ -30,7 +30,7 @@ All of these live in one tokens file (CSS variables). Components only reference 
 | `--color-muted` | `#6E5F58` | Captions, meta text | 5.6:1 on paper |
 | `--color-line` | ink at 14% | Dividers, input underlines | |
 
-Terracotta `#AB6233` (4.3:1) is for decoration only, never for body text.
+Terracotta `#AB6233` (4.3:1), token `--color-terracotta`, is for decorative large text only (such as the story numbers), never for body text.
 
 ### Typography (Google Fonts, self-hosted via `next/font`)
 - **Display:** Fraunces (variable: optical size, SOFT axis ~50–100, weights 300–600,

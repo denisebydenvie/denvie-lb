@@ -6,13 +6,11 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
 |---|---|---|
 | 0 | Project setup: rules, progress, CLAUDE.md, .gitignore | approved |
 | 1 | Discovery and brand brief | approved |
-| 2 | Design direction (docs/DESIGN-DIRECTION.md) | done (awaiting review) |
-| 3 | App scaffold, design tokens, site config | not started |
-| 4 | Payload CMS backend: collections, roles, storage, seed, revalidation | not started |
-| 5 | Motion foundation, hero, about | not started |
-| 6 | Shop and lookbook | not started |
-| 7 | Remaining sections, accessibility, performance, polish | not started |
-
+| 2 | Design direction (docs/DESIGN-DIRECTION.md) | approved |
+| 3 | Scaffold and pages (static, local content) | done (awaiting review) |
+| 4 | Scroll motion (Lenis, GSAP, pinned sections, hero sequence) | not started |
+| 5 | Payload CMS + Neon + UploadThing (swap lib/data to the CMS) | not started |
+| 6 | Accessibility, performance and polish | not started |
 ---
 
 ## Stage 0: Project setup
@@ -65,7 +63,7 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
 **Next step:** Stage 2 (design direction).
 
 ## Stage 2: Design direction
-**Status:** done (awaiting review)
+**Status:** approved
 **CLIENT-PROMPT sections:** Pages/sections, Keep it extractable, Motion and design
 
 - **Built:** `docs/DESIGN-DIRECTION.md` (no code). It covers the concept, colour, type,
@@ -100,53 +98,128 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
 - **Next step:** Stage 3, once you approve this stage. The Stage 4 seed reads
   `content/*.json` and flags products that have mock fields.
 
-## Stage 3: App scaffold, design tokens, site config
+## Stage 3: Scaffold and pages
+**Status:** done (awaiting review)
+**CLIENT-PROMPT sections:** Pages/sections, Tech, Keep it extractable, Code style
+
+**Built**
+- Next.js 16.4.6 (App Router, TS, Cache Components on) + Tailwind 4.3. I read the
+  bundled docs in `node_modules/next/dist/docs/` and Tailwind's theme docs (from GitHub,
+  since tailwindcss.com is blocked here).
+- **Tokens:**
+  - `app/tokens.css` holds every brand value as Tailwind `@theme` variables (colours,
+    type scale, radii, easing), plus spacing, duration and motion-intensity variables.
+  - Reduced motion sets the durations and intensity to ~0.
+  - The default Tailwind palette is removed, so only brand colours exist.
+  - `app/fonts.ts` loads Fraunces and Manrope.
+- **Config:** `site.config.ts` is a typed client config: brand, nav, header CTA, enquiry
+  defaults and labels, motion settings, footer, and the ordered `sections` list with
+  each section's copy.
+- **Content:** typed files `content/products.ts` (9), `content/categories.ts` and
+  `content/settings.ts` (contact, address, hours, socials). They were generated from the
+  Stage 2 JSON, and the JSON was removed.
+- **Data layer:** `lib/data/index.ts` (getProducts, getFeaturedProducts, getProduct,
+  getCategories, getSiteSettings) is the only reader of `/content`. An ESLint rule fails
+  if `app/` or `components/` imports `@/content/*`.
+- **Sections** (`components/sections`, generic and prop-driven): SiteHeader (mobile
+  menu), Hero (arched frame between split title words), Marquee (CSS), FeaturedProducts
+  (scroll-snap row), Story (3 beats + counters), Shop (category filter, dense grid with
+  large tiles, quick-view `<dialog>` drawer), FabricMoment (autoplay only when visible
+  and motion is allowed), Lookbook (CSS-column collage, hover dims the others),
+  Newsletter (consent checkbox, loading/success/error states), Visit (hours, live
+  "Open now", contact, map placeholder card), SiteFooter.
+- **UI** (`components/ui`): ButtonLink, ProductCard (hover image swap, quick-view pill,
+  always visible on touch), ProductDetails (gallery, size and colour pickers, stock
+  status, enquiry button), AutoplayVideo, OpenNow.
+- **Product page:** `/shop/[slug]`, statically generated, with metadata.
+- **Enquiry:** `lib/enquiry.ts` handles per-product WhatsApp (prefilled with product,
+  size, colour and URL), Instagram (copies the message, then opens the DM), phone,
+  visit and none. Out of stock shows "Ask about restock".
+- **Newsletter:** `lib/newsletter.ts` has `subscribeToNewsletter()`, the one stubbed
+  function (brand-specific module).
+- **Media:** 11 MB of used assets copied to `public/media` (JPEGs over 2400px were
+  resized). `app/icon.svg` is the traced logo.
+
+**Checks**
+- `tsc`, `eslint` and `next build` all pass. All 14 routes are prerendered.
+- Playwright at 390, 768 and 1440px: no horizontal overflow and no console errors.
+- axe-core (WCAG 2 A/AA): 0 violations on the home page and the product page.
+- Category filter, newsletter success state and the WhatsApp enquiry URL were tested
+  in the browser.
+
+**Fixes made during review**
+- First featured card was flush to the edge: added `scroll-padding`.
+- Holes in the shop grid: large tiles now span two rows, with dense packing.
+- Product price now sits under the name on mobile.
+- Mobile hero title is centred.
+- Lookbook columns balanced.
+- VIP form overflowed at 768px.
+- Same photo used three times: story beat 2 now shows the sign crop.
+- Coral story numbers failed contrast (2.3:1): added a `terracotta` token (4.3:1).
+
+**Decisions**
+- Stage order changed at your request: 4 = scroll motion, 5 = Payload/Neon/UploadThing,
+  6 = polish.
+- Data-layer functions are plain async functions for now. In Stage 5 they gain
+  `'use cache'` + `cacheTag` so the CMS afterChange hooks can call `revalidateTag`.
+- Quick view uses the native `<dialog>`, which gives focus trapping and Esc for free.
+- The header and footer live in the root layout. Home sections render in
+  `siteConfig.sections` order.
+- `metadataBase` comes from `SITE_URL` (in `.env.example`), with localhost as fallback.
+- Demo overrides in the mock data: the plaid dress enquires via Instagram, and the leaf
+  set is out of stock (both listed in `docs/MOCK-DATA.md`).
+
+**Known issues**
+- No scroll motion yet (Stage 4). The marquee is CSS only. Featured and Story aren't
+  pinned yet.
+- Product photos are 720p Reel frames (see `docs/MOCK-DATA.md`).
+- Media is duplicated: `client-assets/` holds the originals and `public/media` the
+  served copies. Stage 5 moves the served copies to UploadThing.
+- Hero copy and story copy are mock.
+
+**Next step:** Stage 4, scroll motion. Read the current GSAP and Lenis docs first.
+
+## Stage 4: Scroll motion
 **Status:** not started
-**CLIENT-PROMPT sections:** Tech, Keep it extractable, Code style
+**CLIENT-PROMPT sections:** Motion and design, Tech
 
-- Next.js (App Router, TypeScript) + Tailwind.
-- One tokens file (colors, fonts, radii, motion intensity) taken from `docs/DESIGN-DIRECTION.md`.
-- One typed site config following section 5 of `docs/DESIGN-DIRECTION.md`.
-- Empty `/components/sections` and `/components/motion`; `.env.example`.
+- Lenis + GSAP ScrollTrigger with a reduced-motion fallback. Generic components in
+  `/components/motion`: text reveal (word by word / line mask), counter, magnetic
+  button, velocity marquee, parallax, image reveal.
+- Hero: scroll-scrubbed canvas sequence (framed on mobile, landscape triptych on
+  desktop). Pinned Story (image swaps per beat) and pinned Featured (horizontal track).
+  Fabric arch mask grows on scroll.
 
-## Stage 4: Payload CMS backend
+## Stage 5: Payload CMS backend
 **Status:** not started
 **CLIENT-PROMPT sections:** Product catalog management, Rules
 
 - Payload v3 in the Next.js app, Neon Postgres (pooled connection) via `@payloadcms/db-postgres`.
 - `@payloadcms/storage-uploadthing`, with the UploadThing domain in `next.config`.
 - Collections: Product, Category, Media; global SiteSettings; restricted editor role.
-- afterChange revalidation hooks; idempotent seed script from `client-assets/`.
-- `CLIENT-GUIDE.md`.
+- Swap `lib/data` to Payload (`use cache` + `cacheTag`). afterChange hooks call
+  `revalidateTag`.
+- Idempotent seed from `content/*.ts` + `client-assets/`; flag products with `mock`
+  fields. `CLIENT-GUIDE.md`.
 
-## Stage 5: Motion foundation, hero, about
+## Stage 6: Accessibility, performance and polish
 **Status:** not started
-**CLIENT-PROMPT sections:** Pages/sections 1–2, Motion and design, Tech
+**CLIENT-PROMPT sections:** Tech, Motion and design
 
-- Lenis + GSAP ScrollTrigger setup with a reduced-motion fallback.
-- Generic motion components: text reveal, counter, marquee, magnetic button.
-- Hero: scroll-scrubbed video or canvas image sequence, word-by-word headline,
-  "Shop the collection" CTA. About/story section, which may be pinned.
-
-## Stage 6: Shop and lookbook
-**Status:** not started
-**CLIENT-PROMPT sections:** Pages/sections 3–4, Motion and design
-
-- Shop by category from the CMS, featured pieces, hover quick-view and image swap.
-- Editorial lookbook; at least two pinned sections in total across the site.
-
-## Stage 7: Remaining sections, accessibility, performance, polish
-**Status:** not started
-**CLIENT-PROMPT sections:** Pages/sections 5–7, Tech, Motion and design
-
-- Newsletter/VIP form (front-end only), store location, hours, contact, map placeholder,
-  footer with socials.
-- Accessibility audit, reduced-motion check, performance pass (lazy video, no layout
-  shift, 60fps on mobile).
+- Keyboard and screen-reader pass, reduced-motion check, Lighthouse/performance
+  (lazy video, CLS, 60fps on mobile).
 - Final list of placeholders to replace and things that should become configurable.
 
----
-
 ## Hardcoded values that should become configurable
-_None yet._ Note for later: the single language (English) should become a config option
-when the starter is made multi-client.
+- **Language:** English only (`siteConfig.locale`). It should become a real option in
+  the multi-client starter.
+- **UI strings inside components:** "Quick view", "Close", "Material:", "Address",
+  "Opening hours", "Contact", "Open now / Closed now", "Joining…", "Show photo N",
+  "View full details", the availability labels (`lib/format.ts`) and the hint texts in
+  ProductDetails. They're generic, but they should move to a `ui` strings block in the
+  config for other languages and clients.
+- **Phone number format:** the regex in `Visit.tsx` assumes Lebanese numbers.
+- **`formatPrice`:** uses the `en-US` locale.
+- **Large-tile rhythm:** every 7th item in `Shop.tsx`.
+- **Marquee speed:** 40s, in `globals.css`.
+- **Hero:** the arch width (22rem) is fixed in `Hero.tsx`.

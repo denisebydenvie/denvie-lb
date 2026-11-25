@@ -1,0 +1,78 @@
+/*
+  BRAND TOKENS: the only place brand values live (docs/DESIGN-DIRECTION.md §2).
+  Swap this file (plus app/fonts.ts) to rebrand. Every token is a CSS variable and,
+  where Tailwind has a namespace, a utility class too (bg-wine, text-h1, rounded-arch…).
+*/
+
+@theme static {
+  /* Colour: default Tailwind palette removed so only brand colours exist */
+  --color-*: initial;
+  --color-paper: #faf5ee;
+  --color-cream: #fcfcf0;
+  --color-ink: #2b1d1f;
+  --color-wine: #701414;
+  --color-coral: #f48460;
+  --color-peach: #f6d9c4;
+  --color-velvet: #5a1a24;
+  --color-brass: #c9a24a;
+  --color-terracotta: #ab6233; /* decorative large text only (4.3:1 on paper) */
+  --color-muted: #6e5f58;
+  --color-line: rgb(43 29 31 / 0.14);
+  --color-line-light: rgb(252 252 240 / 0.22);
+
+  /* Type scale */
+  --text-display: clamp(3.5rem, 11vw, 10rem);
+  --text-display--line-height: 0.9;
+  --text-display--letter-spacing: -0.02em;
+  --text-h1: clamp(2.5rem, 6vw, 5.5rem);
+  --text-h1--line-height: 1;
+  --text-h1--letter-spacing: -0.015em;
+  --text-h2: clamp(1.75rem, 3.5vw, 3rem);
+  --text-h2--line-height: 1.1;
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.3;
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--letter-spacing: 0.18em;
+
+  /* Shape */
+  --radius-image: 0;
+  --radius-arch: 999px 999px 0 0;
+  --radius-pill: 999px;
+
+  /* Motion easing */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Fonts: families come from next/font variables set in app/fonts.ts */
+@theme inline {
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-manrope), system-ui, sans-serif;
+}
+
+/* Tokens without a Tailwind namespace (used as py-(--space-section), duration-(--dur-base) …) */
+:root {
+  --display-variation: "SOFT" 60, "WONK" 0;
+  --space-section: clamp(5rem, 12vw, 10rem);
+  --space-gutter: clamp(1rem, 4vw, 3rem);
+  --dur-fast: 0.35s;
+  --dur-base: 0.8s;
+  --dur-slow: 1.4s;
+  --stagger: 0.06s;
+  --motion-intensity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0.01s;
+    --dur-base: 0.01s;
+    --dur-slow: 0.01s;
+    --stagger: 0s;
+    --motion-intensity: 0;
+  }
+}
