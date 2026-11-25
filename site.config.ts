@@ -96,8 +96,8 @@ export const siteConfig: SiteConfig = {
         cta: { label: "Shop the collection", href: "/#shop" },
         sequence: {
           // Stand-in footage cut from Instagram Reels (docs/MOCK-DATA.md). Replace with real 4K footage.
-          portrait: { pattern: "/media/sequence/portrait/{i}.webp", count: 48 },
-          landscape: { pattern: "/media/sequence/landscape/{i}.webp", count: 42 },
+          portrait: { pattern: "/media/sequence/portrait/{i}.webp", count: 30 },
+          landscape: { pattern: "/media/sequence/landscape/{i}.webp", count: 30 },
           alt: "Walking up to the Denvie LB shop window in Bsarma",
         },
       },

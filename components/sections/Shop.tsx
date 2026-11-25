@@ -28,8 +28,9 @@ export function Shop({ eyebrow, title, intro, allLabel, emptyText, products, cat
   const used = categories.filter((c) => products.some((p) => p.category === c.slug));
   const shown = active === "all" ? products : products.filter((p) => p.category === active);
   const nameOf = (slug: string) => categories.find((c) => c.slug === slug)?.name;
-  // Every 7th item is a large tile for rhythm, once there are enough items to fill around it.
-  const big = (i: number) => i % 7 === 0 && shown.length > 4;
+  // Every 7th item is a large tile for rhythm, once there are enough items to fill around it,
+  // but only when its photo is sharp enough to be shown that big (no upscaled 720p frames).
+  const big = (i: number) => i % 7 === 0 && shown.length > 4 && (shown[i].photos[0]?.width ?? 0) >= 1200;
 
   function openQuickView(p: Product) {
     setQuick(p);
@@ -47,7 +48,7 @@ export function Shop({ eyebrow, title, intro, allLabel, emptyText, products, cat
           <p className="text-body text-muted">{intro}</p>
         </header>
 
-        <div className="sticky top-16 z-20 -mx-(--space-gutter) border-b border-line bg-paper/95 px-(--space-gutter) py-3 backdrop-blur">
+        <div className="sticky top-(--header-offset) z-20 transition-[top] duration-(--dur-fast) ease-out -mx-(--space-gutter) border-b border-line bg-paper/95 px-(--space-gutter) py-3 backdrop-blur">
           <div className="flex gap-2 overflow-x-auto" role="group" aria-label="Filter by category">
             {[{ slug: "all", name: allLabel }, ...used].map((c) => (
               <button

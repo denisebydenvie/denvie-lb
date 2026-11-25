@@ -38,7 +38,7 @@ export function Lookbook({ eyebrow, title, intro, items }: LookbookProps) {
               <figure className="relative size-full bg-peach">
                 <Reveal variant="clip" className="absolute inset-0 overflow-hidden">
                   <Parallax speed={[1, 1.6, 0.7][i % 3]}>
-                    <Image src={item.image.src} alt={item.image.alt} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />
+                    <Image src={item.image.src} alt={item.image.alt} fill quality={85} sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />
                   </Parallax>
                 </Reveal>
                 <figcaption className="eyebrow absolute inset-x-0 bottom-0 bg-ink/70 px-3 py-2 text-cream">{item.caption}</figcaption>

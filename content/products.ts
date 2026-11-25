@@ -25,10 +25,14 @@ export const products: Product[] = [
     "photos": [
       {
         "src": "/media/products/plaid-shirt-dress/1.jpg",
+        "width": 1800,
+        "height": 2400,
         "alt": "Plaid Shirt Dress, front view"
       },
       {
         "src": "/media/products/plaid-shirt-dress/2.jpg",
+        "width": 1800,
+        "height": 2400,
         "alt": "Plaid Shirt Dress, alternate view"
       }
     ],
@@ -65,10 +69,14 @@ export const products: Product[] = [
     "photos": [
       {
         "src": "/media/products/ribbed-knit-mini-dress/1.jpg",
+        "width": 720,
+        "height": 1280,
         "alt": "Ribbed Knit Mini Dress, front view"
       },
       {
         "src": "/media/products/ribbed-knit-mini-dress/2.jpg",
+        "width": 720,
+        "height": 1280,
         "alt": "Ribbed Knit Mini Dress, alternate view"
       }
     ],
@@ -102,10 +110,14 @@ export const products: Product[] = [
     "photos": [
       {
         "src": "/media/products/black-satin-maxi-dress/1.jpg",
+        "width": 720,
+        "height": 1280,
         "alt": "Black Satin Maxi Dress, front view"
       },
       {
         "src": "/media/products/black-satin-maxi-dress/2.jpg",
+        "width": 720,
+        "height": 1280,
         "alt": "Black Satin Maxi Dress, alternate view"
       }
     ],
@@ -137,10 +149,14 @@ export const products: Product[] = [
     "photos": [
       {
         "src": "/media/products/sparkle-tweed-set/1.jpg",
+        "width": 720,
+        "height": 1280,
         "alt": "Sparkle Tweed Jacket & Skirt Set, front view"
       },
       {
         "src": "/media/products/sparkle-tweed-set/2.jpg",
+        "width": 720,
+        "height": 1280,
         "alt": "Sparkle Tweed Jacket & Skirt Set, alternate view"
       }
     ],
@@ -177,10 +193,14 @@ export const products: Product[] = [
     "photos": [
       {
         "src": "/media/products/zip-hoodie-tracksuit-set/1.jpg",
+        "width": 720,
+        "height": 1280,
         "alt": "Zip Hoodie Tracksuit Set, front view"
       },
       {
         "src": "/media/products/zip-hoodie-tracksuit-set/2.jpg",
+        "width": 720,
+        "height": 1280,
         "alt": "Zip Hoodie Tracksuit Set, alternate view"
       }
     ],
@@ -212,10 +232,14 @@ export const products: Product[] = [
     "photos": [
       {
         "src": "/media/products/leaf-print-sweatshirt-set/1.jpg",
+        "width": 720,
+        "height": 1280,
         "alt": "Leaf Print Sweatshirt Set, front view"
       },
       {
         "src": "/media/products/leaf-print-sweatshirt-set/2.jpg",
+        "width": 720,
+        "height": 1280,
         "alt": "Leaf Print Sweatshirt Set, alternate view"
       }
     ],
@@ -248,10 +272,14 @@ export const products: Product[] = [
     "photos": [
       {
         "src": "/media/products/red-double-breasted-coat/1.jpg",
+        "width": 720,
+        "height": 1280,
         "alt": "Red Double-Breasted Coat, front view"
       },
       {
         "src": "/media/products/red-double-breasted-coat/2.jpg",
+        "width": 720,
+        "height": 1280,
         "alt": "Red Double-Breasted Coat, alternate view"
       }
     ],
@@ -284,10 +312,14 @@ export const products: Product[] = [
     "photos": [
       {
         "src": "/media/products/shearling-collar-leather-jacket/1.jpg",
+        "width": 720,
+        "height": 1280,
         "alt": "Faux Leather Jacket with Shearling Collar, front view"
       },
       {
         "src": "/media/products/shearling-collar-leather-jacket/2.jpg",
+        "width": 720,
+        "height": 1280,
         "alt": "Faux Leather Jacket with Shearling Collar, alternate view"
       }
     ],
@@ -323,10 +355,14 @@ export const products: Product[] = [
     "photos": [
       {
         "src": "/media/products/wide-leg-jeans/1.jpg",
+        "width": 720,
+        "height": 1280,
         "alt": "Wide-Leg Jeans, front view"
       },
       {
         "src": "/media/products/wide-leg-jeans/2.jpg",
+        "width": 720,
+        "height": 1280,
         "alt": "Wide-Leg Jeans, alternate view"
       }
     ],

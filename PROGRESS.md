@@ -224,8 +224,8 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
   (also on keyboard focus). The quick-view pill is unchanged (always visible on touch).
 - Regenerate the hero frames from new footage (then update the `count` values in `site.config.ts`):
   ```bash
-  ffmpeg -i portrait.mp4 -vf "fps=4,scale=480:-2" -c:v libwebp -quality 52 public/media/sequence/portrait/%03d.webp
-  ffmpeg -i landscape.mp4 -vf "fps=7,scale=1280:-2" -c:v libwebp -quality 50 public/media/sequence/landscape/%03d.webp
+  ffmpeg -i portrait.mp4 -vf "fps=2.5,scale=720:-2,unsharp=5:5:0.6" -c:v libwebp -quality 55 public/media/sequence/portrait/%03d.webp
+  ffmpeg -i landscape.mp4 -vf "fps=5,scale=1440:-2,unsharp=5:5:0.5" -c:v libwebp -quality 50 public/media/sequence/landscape/%03d.webp
   ```
 - Assets: `public/media/sequence/{portrait,landscape}`. The fabric clip was re-encoded
   from 2.0 MB to 772 KB (540px wide).
@@ -251,7 +251,7 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
 - SplitText `aria-label` on a `<p>` was flagged by axe.
 
 **Performance concerns**
-- **Hero frames:** 1.4 MB (portrait) or 2.6 MB (landscape), loaded at idle on first visit,
+- **Hero frames:** 1.9 MB (portrait) or 2.7 MB (landscape), loaded at idle on first visit,
   even if the visitor never scrolls. Options: load on first scroll or interaction, use
   fewer frames, or a short scrubbed `<video>`. Real 4K footage will make this bigger,
   so budget for it.
@@ -281,6 +281,34 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
 **Known issues**
 - The hero footage is the Instagram stand-in (Christmas window, 720p source).
 - The marquee duplicates its items for the loop (the copy is `aria-hidden`).
+
+**Follow-up fixes after your review (in your own browser, ~1400×700 viewport)**
+- **Top bar:** when the header hid, the shop's sticky filter bar stayed 64px down, leaving
+  a gap where products scrolled through. `useHideOnScroll` now publishes
+  `--header-offset`, and the bar sticks at that offset with a smooth transition.
+- **Hero overlap on short screens:** "LB" and the tagline were positioned separately and
+  collided. Landscape is now a grid around the arch: the words share a row and the
+  tagline and CTA sit under "LB". Word size also scales with height (`16svh` cap).
+- **Hero lag on slow scroll:**
+  - Removed `scrub: 0.6` (it stacked lag on top of Lenis).
+  - Frames are `decode()`d before use and load every 4th one first.
+  - Adjacent frames crossfade while scrolling slowly. This switches itself off on fast
+    scroll, or if draws take more than 8 ms on the device.
+  - The canvas is never larger than the frames.
+  - Measured, 1400×700, slow scroll: before p95 17 ms (frames visibly stepping);
+    after p95 17 ms with the canvas changing almost every frame.
+  - At 4× CPU (headless, software canvas): desktop p50/p95 50/100 ms (was 33/67).
+    Phone 17/33 ms.
+- **Image quality:**
+  - The sources are 720p Reel frames. Reel covers turned out *blurrier*, because
+    Instagram upscales them (measured on 7 products).
+  - The large shop tile is now used only when a photo is ≥1200px wide.
+  - Photos are served at quality 85 (`images.qualities: [75, 85]`).
+  - Mild unsharp-mask applied to the 28 low-res served copies in `public/media`
+    (originals untouched).
+  - Photo width and height are recorded in `content/products.ts`.
+- **Hero frames:** regenerated at higher resolution. 30 portrait frames at 720px wide
+  (1.9 MB) and 30 landscape frames at 1440px (2.7 MB), lightly sharpened.
 
 **Next step:** Stage 5, Payload CMS + Neon + UploadThing. Read their current docs first.
 

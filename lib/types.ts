@@ -1,6 +1,7 @@
 // Shared content types. The local /content files and (from Stage 5) the CMS both map to these.
 
-export type Image = { src: string; alt: string };
+/** width/height are the source pixels when known (the CMS provides them); used to avoid upscaling. */
+export type Image = { src: string; alt: string; width?: number; height?: number };
 
 export type Availability = "in_stock" | "low_stock" | "out_of_stock";
 

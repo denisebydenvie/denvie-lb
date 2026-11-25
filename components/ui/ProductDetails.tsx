@@ -49,6 +49,7 @@ export function ProductDetails({ product, commerce, headingLevel = "h2", showPag
               src={p.src}
               alt={p.alt}
               fill
+              quality={85}
               sizes="(min-width: 768px) 40vw, 100vw"
               className={`object-cover transition-opacity duration-(--dur-base) ease-out ${i === photo ? "opacity-100" : "opacity-0"}`}
             />

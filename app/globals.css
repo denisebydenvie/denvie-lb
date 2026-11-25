@@ -37,6 +37,10 @@
   [id] {
     scroll-margin-top: 5rem;
   }
+  :root {
+    /* Height of the fixed header while visible; useHideOnScroll sets it to 0 when hidden. */
+    --header-offset: 4rem;
+  }
 }
 
 @utility container-page {
