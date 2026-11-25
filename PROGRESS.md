@@ -4,18 +4,19 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
 
 | Stage | Scope | Status |
 |---|---|---|
-| 0 | Project setup: rules, progress, CLAUDE.md, .gitignore | done (awaiting review) |
-| 1 | Discovery and brand brief | done (awaiting review) |
-| 2 | App scaffold, design tokens, site config | not started |
-| 3 | Payload CMS backend: collections, roles, storage, seed, revalidation | not started |
-| 4 | Motion foundation, hero, about | not started |
-| 5 | Shop and lookbook | not started |
-| 6 | Remaining sections, accessibility, performance, polish | not started |
+| 0 | Project setup: rules, progress, CLAUDE.md, .gitignore | approved |
+| 1 | Discovery and brand brief | approved |
+| 2 | Design direction (docs/DESIGN-DIRECTION.md) | done (awaiting review) |
+| 3 | App scaffold, design tokens, site config | not started |
+| 4 | Payload CMS backend: collections, roles, storage, seed, revalidation | not started |
+| 5 | Motion foundation, hero, about | not started |
+| 6 | Shop and lookbook | not started |
+| 7 | Remaining sections, accessibility, performance, polish | not started |
 
 ---
 
 ## Stage 0: Project setup
-**Status:** done (awaiting review)
+**Status:** approved
 
 - **Built:** stage workflow files only, no application code.
 - **Files:** `docs/STAGE-RULES.md`, `PROGRESS.md`, `CLAUDE.md`, `.gitignore`
@@ -25,7 +26,7 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
 - **Next step:** Stage 1.
 
 ## Stage 1: Discovery and brand brief
-**Status:** done (awaiting review)
+**Status:** approved
 **CLIENT-PROMPT sections:** Inputs, Asset folder, Discovery step, Rules
 
 **Built**
@@ -61,19 +62,38 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
 - Network setup: Instagram CDN and Google Maps hosts were added to the Default
   environment for this stage.
 
-**Next step:** Stage 2 (app scaffold, design tokens, site config), using English only
-and the display name "Denvie LB".
+**Next step:** Stage 2 (design direction).
 
-## Stage 2: App scaffold, design tokens, site config
+## Stage 2: Design direction
+**Status:** done (awaiting review)
+**CLIENT-PROMPT sections:** Pages/sections, Keep it extractable, Motion and design
+
+- **Built:** `docs/DESIGN-DIRECTION.md` (no code). It covers the concept, colour, type,
+  shape and motion tokens, layout and motion per section, how customers enquire,
+  the config structure, image needs per slot, and what's missing from the client.
+- **Files:** `docs/DESIGN-DIRECTION.md`, `PROGRESS.md`
+- **Decisions:**
+  - Concept "The Peach Room". Fraunces + Manrope.
+  - The hero is an arched portrait frame around a scroll-scrubbed image sequence,
+    because the footage is vertical 720p. Config can switch it to full-bleed later.
+  - Pinned sections: About (story beats) and Featured (horizontal track).
+  - Enquiry action is per product (WhatsApp default, or Instagram / phone / visit /
+    none). No checkout.
+  - Each product gets a light `/shop/[slug]` page for shareable links.
+  - Stage numbering: this stage was inserted, so the later stages moved up one number.
+- **Known issues:** the tagline is a placeholder. Currency is assumed USD [confirm].
+- **Next step:** Stage 3, once you approve this stage.
+
+## Stage 3: App scaffold, design tokens, site config
 **Status:** not started
 **CLIENT-PROMPT sections:** Tech, Keep it extractable, Code style
 
 - Next.js (App Router, TypeScript) + Tailwind.
-- One tokens file (colors, fonts, radii, motion intensity) taken from `brand-brief.md`.
-- One typed site config (name, contact, nav, section order).
+- One tokens file (colors, fonts, radii, motion intensity) taken from `docs/DESIGN-DIRECTION.md`.
+- One typed site config following section 5 of `docs/DESIGN-DIRECTION.md`.
 - Empty `/components/sections` and `/components/motion`; `.env.example`.
 
-## Stage 3: Payload CMS backend
+## Stage 4: Payload CMS backend
 **Status:** not started
 **CLIENT-PROMPT sections:** Product catalog management, Rules
 
@@ -83,7 +103,7 @@ and the display name "Denvie LB".
 - afterChange revalidation hooks; idempotent seed script from `client-assets/`.
 - `CLIENT-GUIDE.md`.
 
-## Stage 4: Motion foundation, hero, about
+## Stage 5: Motion foundation, hero, about
 **Status:** not started
 **CLIENT-PROMPT sections:** Pages/sections 1–2, Motion and design, Tech
 
@@ -92,14 +112,14 @@ and the display name "Denvie LB".
 - Hero: scroll-scrubbed video or canvas image sequence, word-by-word headline,
   "Shop the collection" CTA. About/story section, which may be pinned.
 
-## Stage 5: Shop and lookbook
+## Stage 6: Shop and lookbook
 **Status:** not started
 **CLIENT-PROMPT sections:** Pages/sections 3–4, Motion and design
 
 - Shop by category from the CMS, featured pieces, hover quick-view and image swap.
 - Editorial lookbook; at least two pinned sections in total across the site.
 
-## Stage 6: Remaining sections, accessibility, performance, polish
+## Stage 7: Remaining sections, accessibility, performance, polish
 **Status:** not started
 **CLIENT-PROMPT sections:** Pages/sections 5–7, Tech, Motion and design
 

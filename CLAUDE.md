@@ -12,7 +12,8 @@ in El Koura, Lebanon. It should be easy to extract later into a reusable multi-c
 ## Key files (created as stages progress)
 - `brand-brief.md`: derived brand, palette, fonts, tone, catalog, open questions (Stage 1)
 - `client-assets/` + `client-assets/MANIFEST.md`: downloaded assets and rights status (Stage 1)
-- `CLIENT-GUIDE.md`: plain-language CMS guide for the client (Stage 3)
+- `docs/DESIGN-DIRECTION.md`: tokens, section layouts, motion, config shape, enquiry flow (Stage 2)
+- `CLIENT-GUIDE.md`: plain-language CMS guide for the client (Stage 4)
 - `.env.example`: required environment variables, with no values
 
 ## Stack
