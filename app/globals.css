@@ -88,23 +88,53 @@
   }
 }
 
-/* Quick-view drawer: bottom sheet on mobile, right drawer from md */
-@keyframes sheet-up {
+/* Opacity-only entrance (for swaps where movement would be noise) */
+@keyframes fade {
   from {
-    transform: translateY(100%);
+    opacity: 0;
   }
 }
-@keyframes sheet-left {
-  from {
-    transform: translateX(100%);
-  }
+
+/* Quick-view drawer: bottom sheet on mobile, right drawer from md. Transitions (not keyframes) so it
+   can be interrupted; opens in 400ms on the drawer curve, closes faster (250ms). */
+.drawer {
+  --drawer-hidden: translateY(100%);
+  transform: var(--drawer-hidden);
+  transition:
+    transform 250ms var(--ease-out),
+    display 250ms allow-discrete,
+    overlay 250ms allow-discrete;
 }
 .drawer[open] {
-  animation: sheet-up var(--dur-base) var(--ease-out);
+  transform: none;
+  transition-duration: 400ms;
+  transition-timing-function: var(--ease-drawer);
+  @starting-style {
+    transform: var(--drawer-hidden);
+  }
+}
+.drawer::backdrop {
+  opacity: 0;
+  transition:
+    opacity 250ms var(--ease-out),
+    display 250ms allow-discrete,
+    overlay 250ms allow-discrete;
+}
+.drawer[open]::backdrop {
+  opacity: 1;
+  @starting-style {
+    opacity: 0;
+  }
 }
 @media (min-width: 48rem) {
-  .drawer[open] {
-    animation-name: sheet-left;
+  .drawer {
+    --drawer-hidden: translateX(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drawer,
+  .drawer::backdrop {
+    transition-duration: 0.01s;
   }
 }
 html:has(dialog[open]) {

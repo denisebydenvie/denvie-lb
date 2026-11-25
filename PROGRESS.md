@@ -404,7 +404,27 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
 
   It also wants the Visit block on screen 2, directly after the hero. Your brief asks for
   most of these, so they're unchanged until you decide.
-- **`/review-animations`** can only be started by you (it's user-invoked only).
+- **`/review-animations` (run by you): verdict Block. All 13 findings fixed:**
+  - Shop filter bar: no more `top` animation. It sits at `top-16`, and an IntersectionObserver
+    marks it `data-stuck` so it follows the header with a transform only while stuck.
+  - Filtering no longer replays the 800 ms staggered reveal. The reveal plays on first view
+    only; filter swaps use a 200 ms opacity fade.
+  - Quick-view drawer: keyframes replaced by transitions with `@starting-style`. It opens in
+    400 ms on `--ease-drawer` (0.32, 0.72, 0, 1) and closes in 250 ms; the backdrop fades.
+  - `--dur-fast` 0.35 s → 0.18 s (all hovers and buttons). Gallery crossfade 800 → 200 ms.
+    Alternate-angle wipe 800 → 300 ms. Lookbook dim and map card 800 → 200 ms `ease`.
+  - Press feedback `scale(0.97)` on buttons, pills, size and colour options, quick view, close,
+    the header CTA and the menu button. On magnetic buttons it sits on the wrapper, because
+    GSAP writes inline `scale: none` on the element it moves.
+  - Explicit transition properties (no broad `transition`).
+  - Magnetic easing `elastic.out` → `power3.out` 0.4 s.
+  - "Open now" pulse removed.
+  - Mobile menu links: 250 ms with a 40 ms stagger.
+  - No hover zoom under reduced motion.
+  - Verified in the browser: bar positions (in flow 587 px; stuck at 0 or 65 px with the
+    header hidden or shown), cards visible 250 ms after a filter click, drawer settled
+    within 450 ms and gone 250 ms after closing, pressed scale 0.97. No overflow at
+    390/768/1440, axe clean, hero trace unchanged.
 
 **Next step:** Stage 5, Payload CMS + Neon + UploadThing. Read their current docs first.
 

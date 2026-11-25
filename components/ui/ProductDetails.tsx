@@ -51,7 +51,7 @@ export function ProductDetails({ product, commerce, headingLevel = "h2", showPag
               fill
               quality={85}
               sizes="(min-width: 768px) 40vw, 100vw"
-              className={`object-cover transition-opacity duration-(--dur-base) ease-out ${i === photo ? "opacity-100" : "opacity-0"}`}
+              className={`object-cover transition-opacity duration-200 ease-out ${i === photo ? "opacity-100" : "opacity-0"}`}
             />
           ))}
         </div>
@@ -140,7 +140,7 @@ function Options({ legend, options, value, onChange }: { legend: string; options
         {options.map((o) => (
           <label key={o} className="cursor-pointer">
             <input type="radio" name={legend} value={o} checked={value === o} onChange={() => onChange(o)} className="peer sr-only" />
-            <span className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-pill border border-line px-4 text-small transition-colors duration-(--dur-fast) peer-checked:border-wine peer-checked:bg-wine peer-checked:text-cream peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-wine hover:border-wine">
+            <span className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-pill border border-line px-4 text-small transition-[color,background-color,border-color,transform,scale] duration-(--dur-fast) active:scale-[0.97] peer-checked:border-wine peer-checked:bg-wine peer-checked:text-cream peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-wine hover:border-wine">
               {o}
             </span>
           </label>

@@ -8,7 +8,7 @@ const variants = {
 } as const;
 
 export const buttonClass = (variant: keyof typeof variants = "primary") =>
-  `group inline-flex min-h-12 items-center justify-center gap-3 rounded-pill px-7 py-3 text-small font-semibold tracking-wide transition-colors duration-(--dur-fast) ease-out disabled:cursor-not-allowed disabled:opacity-60 ${variants[variant]}`;
+  `group inline-flex min-h-12 items-center justify-center gap-3 rounded-pill px-7 py-3 text-small font-semibold tracking-wide transition-[color,background-color,border-color,transform,scale] duration-(--dur-fast) ease-out active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60 ${variants[variant]}`;
 
 export function Arrow() {
   return (

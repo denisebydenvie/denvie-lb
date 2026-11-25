@@ -21,7 +21,7 @@ export function ProductCard({ product, price, categoryName, onQuickView, sizes =
     <article className="group relative flex h-full flex-col gap-3">
       <div className={`relative overflow-hidden bg-peach ${fill ? "min-h-72 flex-1" : "aspect-[3/4]"}`}>
         {main && (
-          <Image src={main.src} alt={main.alt} fill sizes={sizes} quality={85} className="object-cover transition-transform duration-(--dur-image) ease-out group-hover:scale-[1.03]" />
+          <Image src={main.src} alt={main.alt} fill sizes={sizes} quality={85} className="object-cover transition-transform duration-(--dur-image) ease-out motion-safe:group-hover:scale-[1.03]" />
         )}
         {alt && (
           <Image
@@ -30,7 +30,7 @@ export function ProductCard({ product, price, categoryName, onQuickView, sizes =
             fill
             sizes={sizes}
             quality={85}
-            className="object-cover transition-[clip-path] duration-(--dur-base) ease-out [clip-path:inset(100%_0_0_0)] group-hover:[clip-path:inset(0_0_0_0)] group-focus-within:[clip-path:inset(0_0_0_0)]"
+            className="object-cover transition-[clip-path] duration-300 ease-out [clip-path:inset(100%_0_0_0)] group-hover:[clip-path:inset(0_0_0_0)] group-focus-within:[clip-path:inset(0_0_0_0)]"
           />
         )}
         {out && <span className="eyebrow absolute top-3 left-3 rounded-pill bg-cream px-3 py-1 text-wine">{availabilityLabel.out_of_stock}</span>}
@@ -38,7 +38,7 @@ export function ProductCard({ product, price, categoryName, onQuickView, sizes =
           <button
             type="button"
             onClick={onQuickView}
-            className="absolute inset-x-3 bottom-3 z-10 min-h-11 rounded-pill bg-cream/95 px-4 text-small font-semibold text-wine transition duration-(--dur-fast) ease-out hover:bg-cream focus-visible:translate-y-0 focus-visible:opacity-100 [@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100"
+            className="absolute inset-x-3 bottom-3 z-10 min-h-11 rounded-pill bg-cream/95 px-4 text-small font-semibold text-wine transition-[transform,scale,opacity,background-color] duration-(--dur-fast) ease-out hover:bg-cream active:scale-[0.97] focus-visible:translate-y-0 focus-visible:opacity-100 [@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100"
           >
             Quick view<span className="sr-only">: {product.name}</span>
           </button>

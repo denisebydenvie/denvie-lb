@@ -47,6 +47,7 @@
   /* Motion easing */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 /* Fonts: families come from next/font variables set in app/fonts.ts */
@@ -60,7 +61,7 @@
   --display-variation: "SOFT" 60;
   --space-section: clamp(5rem, 12vw, 10rem);
   --space-gutter: clamp(1rem, 4vw, 3rem);
-  --dur-fast: 0.35s;
+  --dur-fast: 0.18s; /* hover, press and small UI feedback */
   --dur-base: 0.8s;
   --dur-slow: 1.4s;
   --dur-image: 0.6s; /* photo hover zoom */

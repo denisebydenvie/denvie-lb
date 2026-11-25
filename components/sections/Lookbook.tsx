@@ -35,7 +35,7 @@ export function Lookbook({ eyebrow, title, intro, items }: LookbookProps) {
 
         <ul className="group/lb columns-2 gap-3 sm:gap-5 lg:columns-3 xl:columns-4">
           {items.map((item, i) => (
-            <li key={item.image.src} className={`${shapes[item.shape]} mb-3 break-inside-avoid sm:mb-5 transition-opacity duration-(--dur-base) ease-out group-hover/lb:opacity-55 hover:opacity-100!`}>
+            <li key={item.image.src} className={`${shapes[item.shape]} mb-3 break-inside-avoid sm:mb-5 transition-opacity duration-200 ease-[ease] group-hover/lb:opacity-55 hover:opacity-100!`}>
               <figure className="relative size-full bg-peach">
                 <Reveal variant="clip" className="absolute inset-0 overflow-hidden">
                   <Parallax speed={[1, 1.6, 0.7][i % 3]}>

@@ -13,8 +13,8 @@ export function Magnetic({ children, strength = 0.3, className = "" }: { childre
     (intensity) => {
       const el = ref.current!;
       const target = el.firstElementChild as HTMLElement;
-      const xTo = gsap.quickTo(target, "x", { duration: 0.6, ease: "elastic.out(1, 0.4)" });
-      const yTo = gsap.quickTo(target, "y", { duration: 0.6, ease: "elastic.out(1, 0.4)" });
+      const xTo = gsap.quickTo(target, "x", { duration: 0.4, ease: "power3.out" });
+      const yTo = gsap.quickTo(target, "y", { duration: 0.4, ease: "power3.out" });
       const move = (e: PointerEvent) => {
         const r = el.getBoundingClientRect();
         xTo((e.clientX - (r.left + r.width / 2)) * strength * intensity);
@@ -36,7 +36,8 @@ export function Magnetic({ children, strength = 0.3, className = "" }: { childre
   );
 
   return (
-    <div ref={ref} className={`inline-block ${className}`}>
+    // GSAP writes inline `scale: none` on the moved child, so the press scale lives on this wrapper.
+    <div ref={ref} className={`inline-block transition-[scale] duration-(--dur-fast) ease-out active:scale-[0.97] ${className}`}>
       {children}
     </div>
   );

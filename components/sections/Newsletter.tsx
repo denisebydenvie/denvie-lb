@@ -71,7 +71,7 @@ export function Newsletter({ eyebrow, title, text, emailLabel, consentLabel, sub
                 <button
                   type="submit"
                   disabled={status.state === "loading"}
-                  className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-pill bg-cream px-7 text-small font-semibold text-velvet transition-colors duration-(--dur-fast) hover:bg-peach disabled:opacity-70"
+                  className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-pill bg-cream px-7 text-small font-semibold text-velvet transition-[color,background-color,transform,scale] duration-(--dur-fast) hover:bg-peach active:scale-[0.97] disabled:opacity-70"
                 >
                   {status.state === "loading" ? "Joining…" : submitLabel}
                   {status.state === "loading" ? (

@@ -84,7 +84,7 @@ export function Visit({ eyebrow, title, whatsappLabel, mapLabel, mapNote, settin
           href={address.mapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="group relative flex min-h-80 flex-col justify-end overflow-hidden rounded-arch bg-coral p-8 text-ink transition-colors duration-(--dur-base) hover:bg-wine hover:text-cream"
+          className="group relative flex min-h-80 flex-col justify-end overflow-hidden rounded-arch bg-coral p-8 text-ink transition-colors duration-200 ease-[ease] hover:bg-wine hover:text-cream"
         >
           <span aria-hidden className="absolute inset-0 opacity-30 [background-image:radial-gradient(circle_at_center,currentColor_1px,transparent_1.5px)] [background-size:22px_22px]" />
           <span aria-hidden className="absolute top-1/2 left-1/2 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-current" />

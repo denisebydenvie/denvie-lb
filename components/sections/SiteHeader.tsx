@@ -48,12 +48,12 @@ export function SiteHeader({ logo, nav, cta }: SiteHeaderProps) {
         </nav>
 
         <div className="flex items-center gap-3">
-          <a href={cta.href} target="_blank" rel="noopener noreferrer" className="hidden min-h-11 items-center rounded-pill bg-wine px-5 text-small font-semibold text-cream transition-colors duration-(--dur-fast) hover:bg-velvet sm:inline-flex">
+          <a href={cta.href} target="_blank" rel="noopener noreferrer" className="hidden min-h-11 items-center rounded-pill bg-wine px-5 text-small font-semibold text-cream transition-[background-color,transform,scale] duration-(--dur-fast) hover:bg-velvet active:scale-[0.97] sm:inline-flex">
             {cta.label}
           </a>
           <button
             type="button"
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-pill border border-line px-4 text-small font-semibold md:hidden"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-pill border border-line px-4 text-small font-semibold transition-transform duration-(--dur-fast) active:scale-[0.97] md:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
@@ -68,7 +68,7 @@ export function SiteHeader({ logo, nav, cta }: SiteHeaderProps) {
           <nav aria-label="Mobile">
             <ul className="flex flex-col gap-2">
               {nav.map((item, i) => (
-                <li key={item.href} className="motion-safe:animate-[fade-in_var(--dur-base)_var(--ease-out)_both]" style={{ animationDelay: `calc(var(--stagger) * ${i + 1})` }}>
+                <li key={item.href} className="motion-safe:animate-[fade-in_250ms_var(--ease-out)_both]" style={{ animationDelay: `${(i + 1) * 40}ms` }}>
                   <Link href={item.href} onClick={() => setOpen(false)} className="block py-2 font-display text-h1 text-wine">
                     {item.label}
                   </Link>
