@@ -25,8 +25,28 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
 - **Next step:** Stage 1.
 
 ## Stage 1: Discovery and brand brief
-**Status:** not started
+**Status:** in progress (blocked on network access, see below)
 **CLIENT-PROMPT sections:** Inputs, Asset folder, Discovery step, Rules
+
+**Done so far**
+- Apify scrape ran (approved, about $0.09): 1 profile + 30 posts, saved and cleaned to
+  `client-assets/data/instagram-profile.json` and `instagram-posts.json`
+  (comments and tagged users removed).
+- Key facts from the profile: "Dénvie by Denise", owned by @denise.joee, store at
+  Bsarma, El Koura (main road, Hazim Center), open 10am–7pm, WhatsApp 71713236
+  (+961), delivery available, 75.9k followers, verified. Bio links to a Maps short
+  link: https://maps.app.goo.gl/H9Bx5yuFUM8UyumF9
+- 29 of the 30 posts are phone-shot Reels (try-ons and rack walkthroughs); 1 is a photo
+  of the new shop.
+
+**Blocked:** the network policy denies the Instagram media hosts (`*.cdninstagram.com`,
+`*.fbcdn.net`, about 50 random subdomains) and Google Maps (`maps.app.goo.gl`,
+`www.google.com`). Wildcards can only be added in the environment's settings.
+
+**Exact next step:** once the hosts are allowed, download the media from the URLs in
+`client-assets/data/instagram-posts.json`. If the signed URLs have expired, re-run only
+the post scraper (about $0.08). Then: Maps via Playwright, Pillow palette sampling,
+MANIFEST.md, brand-brief.md.
 
 - No reference sites or website were given. Sources are Instagram (Apify) and Google Maps
   (Playwright, no user photos).

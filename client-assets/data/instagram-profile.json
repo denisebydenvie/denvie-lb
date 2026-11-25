@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "source": "Apify apify/instagram-profile-scraper + apify/instagram-post-scraper",
+    "scrapedAt": "2026-11-25",
+    "note": "Media URLs are signed and expire within days. Comments and tagged users removed (third-party data)."
+  },
+  "profile": {
+    "username": "denvie_lb",
+    "fullName": "𝐃é𝐧𝐯𝐢𝐞 𝐛𝐲 𝐃𝐞𝐧𝐢𝐬𝐞",
+    "biography": "Women’s Fashion | online and retail\n�Bsarma - El koura\n� Delivery available \nDm for orders or WhatsApp 71713236\nOwned by @denise.joee\nOpen 10 am-7pm",
+    "externalUrl": "https://wa.me/96171713236?countryName=LB&countryCode=961&phoneNumber=71713236",
+    "externalUrls": [
+      {
+        "link_type": "whatsapp",
+        "url": "https://wa.me/96171713236?countryName=LB&countryCode=961&phoneNumber=71713236",
+        "title": ""
+      },
+      {
+        "link_type": "external",
+        "url": "https://maps.app.goo.gl/H9Bx5yuFUM8UyumF9?g_st=ic",
+        "title": "New location😌"
+      }
+    ],
+    "followersCount": 75855,
+    "followsCount": 56,
+    "postsCount": 375,
+    "verified": true,
+    "isBusinessAccount": false,
+    "businessCategoryName": null,
+    "profilePicUrlHD": "https://scontent-fco2-1.cdninstagram.com/v/t51.82787-19/892291861_18080300066751757_8812012486438138311_n.jpg?_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=GBVLLzUNRenm7ztAAMexcxqrjkp6bmNDAQAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=uZZJ1QWvK-UQ7kNvwG_KjcZ&_nc_oc=Adp_8eB1jm1qSfBIww-6btBKlHuxVQq4pAX68MtVqwakqYq-fvR50BbMs2iH4H6O1h8&_nc_zt=24&_nc_ht=scontent-fco2-1.cdninstagram.com&_nc_gid=qOK8xbaA-DHpCNKhsWUtOw&_nc_ss=70b8c&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQQCFbSIfcY-xTz6559cnv4ivJ1DxmLht0zle2W3lld_ng&oe=6B0CE652"
+  }
+}
