@@ -9,6 +9,8 @@ import "lenis/dist/lenis.css";
 import { createContext, useContext, useEffect, type ReactNode } from "react";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
+// Phones resize the viewport when the address bar shows/hides; re-measuring pins then makes them jump.
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 const MotionContext = createContext({ intensity: 1 });
 

@@ -29,7 +29,7 @@ export function SiteHeader({ logo, nav, cta }: SiteHeaderProps) {
   }, [open]);
 
   return (
-    <header ref={header} className="fixed inset-x-0 top-0 z-40 border-b border-line bg-paper/90 backdrop-blur">
+    <header ref={header} className="fixed inset-x-0 top-0 z-40 border-b border-line bg-paper">
       <div className="container-page flex h-16 items-center justify-between gap-6">
         <Link href="/" className="shrink-0" aria-label={`${logo.alt}, home`}>
           <Image src={logo.src} alt={logo.alt} width={120} height={37} preload className="h-8 w-auto" />

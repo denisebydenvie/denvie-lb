@@ -48,7 +48,7 @@ export function Shop({ eyebrow, title, intro, allLabel, emptyText, products, cat
           <p className="text-body text-muted">{intro}</p>
         </header>
 
-        <div className="sticky top-(--header-offset) z-20 transition-[top] duration-(--dur-fast) ease-out -mx-(--space-gutter) border-b border-line bg-paper/95 px-(--space-gutter) py-3 backdrop-blur">
+        <div className="sticky top-(--header-offset) z-20 transition-[top] duration-(--dur-fast) ease-out -mx-(--space-gutter) border-b border-line bg-paper px-(--space-gutter) py-3">
           <div className="flex gap-2 overflow-x-auto" role="group" aria-label="Filter by category">
             {[{ slug: "all", name: allLabel }, ...used].map((c) => (
               <button

@@ -344,6 +344,32 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
 - **Not tested here:** iOS Safari (WebKit isn't installed in this container). Please test on
   your iPhone. Scrolling *up* is seek-based, so it's slightly less fluid than scrolling down.
 
+**Hero performance pass (animation-performance skill)**
+- **Cause 1, arch `clip-path` repainting the full-screen video layer every frame.** Replaced
+  with composite-only transforms:
+  - the window scales from the arch to full screen
+  - the inner layer is counter-scaled by the exact inverse
+  - the rounded top is a paper-coloured SVG cap that fades out (opacity)
+  - the static fallback keeps the CSS clip-path
+  - the start state matches the static render to within 0.2% of pixels on desktop and 0.6%
+    on phone
+- **Cause 2, video play/pause flip-flop at slow scroll** (a 0.5× minimum rate overtook the
+  scroll). It now follows the smoothed scroll speed (0.07–4×), changes the rate in 0.05
+  steps, and pauses only after the scroll has been still for 150 ms. Play/pause flips during
+  a slow scroll: many → 1–2.
+- **Cause 3, `backdrop-filter: blur`** on the header (over the video) and the shop filter bar.
+  Removed; both now use opaque paper backgrounds.
+- **Cause 4 (phones):** `ScrollTrigger.config({ ignoreMobileResize: true })`, so pins don't
+  re-measure when the address bar moves.
+- **Measured, then:** `will-change: transform` on the two scaling layers (Chrome was
+  re-rasterizing them every frame), and the posters are hidden once the video shows.
+- **Trace, slow hero scroll at 2× density:** paint events 620 → 29; raster 1273 → 188 ms;
+  layer assembly 1054 → 212 ms.
+  **Phone:** raster 438 → 70 ms; layer assembly 1632 → 261 ms.
+  No frames over 33 ms; the video updates ~59×/s.
+- **Needs a real-device check** on your Mac (Chrome) and iPhone (Safari). These are headless
+  Chromium measurements.
+
 **Next step:** Stage 5, Payload CMS + Neon + UploadThing. Read their current docs first.
 
 ## Stage 5: Payload CMS backend
