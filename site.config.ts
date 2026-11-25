@@ -110,13 +110,12 @@ export const siteConfig: SiteConfig = {
     {
       id: "featured",
       type: "featured",
-      props: { eyebrow: "Featured pieces", title: "This season's favourites", cta: { label: "See everything", href: "/#shop" } },
+      props: { title: "This season's favourites", cta: { label: "See everything", href: "/#shop" } },
     },
     {
       id: "story",
       type: "story",
       props: {
-        eyebrow: "Our story",
         title: "A little shop, full of love.",
         beats: [
           // MOCK wording, based on real Instagram captions
@@ -147,7 +146,6 @@ export const siteConfig: SiteConfig = {
       id: "shop",
       type: "shop",
       props: {
-        eyebrow: "The shop",
         title: "Shop the collection",
         intro: "Pick a piece, choose your size and send us a message. We reply fast, and deliver.",
         allLabel: "All",
@@ -167,7 +165,6 @@ export const siteConfig: SiteConfig = {
       id: "lookbook",
       type: "lookbook",
       props: {
-        eyebrow: "Lookbook",
         title: "Worn in Koura",
         intro: "Outfits straight from our shop floor. Every piece is in store or a message away.",
         items: [
@@ -186,7 +183,6 @@ export const siteConfig: SiteConfig = {
       id: "vip",
       type: "newsletter",
       props: {
-        eyebrow: "VIP list",
         title: "Join the VIP list",
         text: "New arrivals, private sale days and restocks, before anyone else.", // MOCK
         emailLabel: "Your email",
@@ -199,7 +195,6 @@ export const siteConfig: SiteConfig = {
       id: "visit",
       type: "visit",
       props: {
-        eyebrow: "Visit us",
         title: "Come try it on",
         whatsappLabel: "Message us on WhatsApp",
         mapLabel: "Open in Google Maps",

@@ -6,7 +6,8 @@ import { ProductCard } from "@/components/ui/ProductCard";
 import type { Product } from "@/lib/types";
 
 export type FeaturedProductsProps = {
-  eyebrow: string;
+  /** Optional small label above the heading; leave out when the heading already names the section. */
+  eyebrow?: string;
   title: string;
   cta: { label: string; href: string };
   products: { product: Product; price: string; categoryName?: string }[];
@@ -23,7 +24,7 @@ export function FeaturedProducts({ eyebrow, title, cta, products }: FeaturedProd
           <div className="container-page">
             <header className="flex flex-wrap items-end justify-between gap-6">
               <div className="flex flex-col gap-4">
-                <p className="eyebrow text-muted">{eyebrow}</p>
+                {eyebrow && <p className="eyebrow text-muted">{eyebrow}</p>}
                 <SplitReveal as="h2" id="featured-title" className="font-display text-h1 text-wine">
                   {title}
                 </SplitReveal>

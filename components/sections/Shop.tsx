@@ -9,7 +9,8 @@ import { formatPrice } from "@/lib/format";
 import type { Category, Product } from "@/lib/types";
 
 export type ShopProps = {
-  eyebrow: string;
+  /** Optional small label above the heading; leave out when the heading already names the section. */
+  eyebrow?: string;
   title: string;
   intro: string;
   allLabel: string;
@@ -41,7 +42,7 @@ export function Shop({ eyebrow, title, intro, allLabel, emptyText, products, cat
     <section id="shop" aria-labelledby="shop-title" className="py-(--space-section)">
       <div className="container-page flex flex-col gap-10">
         <header className="flex max-w-3xl flex-col gap-4">
-          <p className="eyebrow text-muted">{eyebrow}</p>
+          {eyebrow && <p className="eyebrow text-muted">{eyebrow}</p>}
           <SplitReveal as="h2" id="shop-title" className="font-display text-h1 text-wine">
             {title}
           </SplitReveal>

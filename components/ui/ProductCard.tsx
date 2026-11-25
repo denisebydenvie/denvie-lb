@@ -21,7 +21,7 @@ export function ProductCard({ product, price, categoryName, onQuickView, sizes =
     <article className="group relative flex h-full flex-col gap-3">
       <div className={`relative overflow-hidden bg-peach ${fill ? "min-h-72 flex-1" : "aspect-[3/4]"}`}>
         {main && (
-          <Image src={main.src} alt={main.alt} fill sizes={sizes} quality={85} className="object-cover transition-transform duration-(--dur-slow) ease-out group-hover:scale-[1.04]" />
+          <Image src={main.src} alt={main.alt} fill sizes={sizes} quality={85} className="object-cover transition-transform duration-(--dur-image) ease-out group-hover:scale-[1.03]" />
         )}
         {alt && (
           <Image

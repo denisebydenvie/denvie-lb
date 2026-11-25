@@ -6,7 +6,8 @@ import { SplitReveal } from "@/components/motion/SplitReveal";
 import { subscribeToNewsletter } from "@/lib/newsletter";
 
 export type NewsletterProps = {
-  eyebrow: string;
+  /** Optional small label above the heading; leave out when the heading already names the section. */
+  eyebrow?: string;
   title: string;
   text: string;
   emailLabel: string;
@@ -36,7 +37,7 @@ export function Newsletter({ eyebrow, title, text, emailLabel, consentLabel, sub
     <section id="vip" aria-labelledby={`${id}-title`} className="on-dark bg-velvet py-(--space-section) text-cream">
       <div className="container-page grid gap-12 md:grid-cols-2 md:items-end">
         <div className="flex flex-col gap-4">
-          <p className="eyebrow text-peach">{eyebrow}</p>
+          {eyebrow && <p className="eyebrow text-peach">{eyebrow}</p>}
           <SplitReveal as="h2" id={`${id}-title`} className="font-display text-h1">
             {title}
           </SplitReveal>

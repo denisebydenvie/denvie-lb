@@ -112,7 +112,8 @@ export function ScrollVideo({ portrait, landscape, alt, insetPortrait, insetLand
       }
       if (canPlay && diff > -0.08 && diff < 1.2 && speed >= -0.02) {
         // Forward: play at the scroll's speed plus a gentle correction; change rate in coarse steps.
-        const rate = Math.round(gsap.utils.clamp(0.07, 4, speed + diff * 1.5) * 20) / 20 || 0.07;
+        // Rounded to 0.05 steps, then clamped: browsers reject rates below ~0.0625.
+        const rate = gsap.utils.clamp(0.1, 4, Math.round((speed + diff * 1.5) * 20) / 20);
         if (Math.abs(v.playbackRate - rate) >= 0.05) v.playbackRate = rate;
         if (v.paused)
           v.play().catch(() => {

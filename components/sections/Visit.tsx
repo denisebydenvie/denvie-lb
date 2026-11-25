@@ -6,7 +6,8 @@ import { formatHours } from "@/lib/hours";
 import type { SiteSettings } from "@/lib/types";
 
 export type VisitProps = {
-  eyebrow: string;
+  /** Optional small label above the heading; leave out when the heading already names the section. */
+  eyebrow?: string;
   title: string;
   whatsappLabel: string;
   mapLabel: string;
@@ -22,7 +23,7 @@ export function Visit({ eyebrow, title, whatsappLabel, mapLabel, mapNote, settin
       <div className="container-page grid gap-12 lg:grid-cols-2">
         <div className="flex flex-col gap-10">
           <header className="flex flex-col gap-4">
-            <p className="eyebrow text-muted">{eyebrow}</p>
+            {eyebrow && <p className="eyebrow text-muted">{eyebrow}</p>}
             <SplitReveal as="h2" id="visit-title" className="font-display text-h1 text-wine">
               {title}
             </SplitReveal>

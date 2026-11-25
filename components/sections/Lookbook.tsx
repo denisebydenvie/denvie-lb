@@ -5,7 +5,8 @@ import { SplitReveal } from "@/components/motion/SplitReveal";
 import type { Image as Img } from "@/lib/types";
 
 export type LookbookProps = {
-  eyebrow: string;
+  /** Optional small label above the heading; leave out when the heading already names the section. */
+  eyebrow?: string;
   title: string;
   intro: string;
   items: { image: Img; caption: string; shape: "tall" | "square" | "wide" }[];
@@ -24,7 +25,7 @@ export function Lookbook({ eyebrow, title, intro, items }: LookbookProps) {
       <div className="container-page flex flex-col gap-12">
         <header className="grid gap-6 md:grid-cols-2 md:items-end">
           <div className="flex flex-col gap-4">
-            <p className="eyebrow text-muted">{eyebrow}</p>
+            {eyebrow && <p className="eyebrow text-muted">{eyebrow}</p>}
             <SplitReveal as="h2" id="lookbook-title" className="font-display text-h1 text-wine">
               {title}
             </SplitReveal>
