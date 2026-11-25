@@ -1,0 +1,28 @@
+# CLAUDE.md
+
+Marketing website and editable product catalog for **Denvie LB**, a women's fashion shop
+in El Koura, Lebanon. It should be easy to extract later into a reusable multi-client starter.
+
+## Read first, every session
+1. `docs/STAGE-RULES.md`: how every stage runs. Follow it strictly.
+2. `PROGRESS.md`: stage status, what's done, and the exact next step.
+3. `docs/CLIENT-PROMPT.md`: the full brief. Read only the sections the current
+   stage lists in `PROGRESS.md`.
+
+## Key files (created as stages progress)
+- `brand-brief.md`: derived brand, palette, fonts, tone, catalog, open questions (Stage 1)
+- `client-assets/` + `client-assets/MANIFEST.md`: downloaded assets and rights status (Stage 1)
+- `CLIENT-GUIDE.md`: plain-language CMS guide for the client (Stage 3)
+- `.env.example`: required environment variables, with no values
+
+## Stack
+Next.js (App Router, TS) · Tailwind · GSAP + ScrollTrigger · Lenis · Payload CMS v3 ·
+Neon Postgres (pooled) · UploadThing. Read current docs before using any of them.
+
+## Non-negotiables
+- Do one stage per session. Never start the next stage.
+- Never commit secrets. `.env` is gitignored.
+- Brand values go in the tokens file and client content in the config file or CMS,
+  never inside generic components.
+- Assets come only from the client's Instagram. Never from Google Maps user uploads.
+- Ask before major decisions the sources can't answer.

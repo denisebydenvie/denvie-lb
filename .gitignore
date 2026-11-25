@@ -1,4 +1,17 @@
+# secrets
 .env
 .env*.local
+
+# dependencies
 node_modules/
+
+# next.js / build
 .next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# misc
+.DS_Store
+*.log
