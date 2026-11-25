@@ -40,7 +40,8 @@ export type SiteConfig = {
   nav: { label: string; href: string }[];
   headerCta: { label: string };
   enquiry: EnquiryConfig;
-  motion: { intensity: number; heroMode: "image" | "sequence" | "video"; heroLayout: "framed" | "fullbleed" };
+  /** intensity: 0 = static site, 1 = full motion (scales parallax, scrub lengths, offsets). */
+  motion: { intensity: number };
   footer: { closingLine: string; smallPrint: string };
   sections: SectionConfig[];
 };
@@ -79,7 +80,7 @@ export const siteConfig: SiteConfig = {
     },
     visitHref: "/#visit",
   },
-  motion: { intensity: 1, heroMode: "image", heroLayout: "framed" },
+  motion: { intensity: 1 },
   footer: {
     closingLine: "Come say hi. The kettle's on and the mirrors are waiting.", // MOCK
     smallPrint: "© Denvie LB · Bsarma, El Koura, Lebanon",
@@ -93,7 +94,12 @@ export const siteConfig: SiteConfig = {
         titleLines: ["Denvie", "LB"],
         tagline: "Pieces you'll love, from our little shop in Koura.", // MOCK
         cta: { label: "Shop the collection", href: "/#shop" },
-        image: img("/media/store/storefront-daylight.jpg", "The Denvie LB shopfront in Bsarma, with a woman in a plaid dress at the door"),
+        sequence: {
+          // Stand-in footage cut from Instagram Reels (docs/MOCK-DATA.md). Replace with real 4K footage.
+          portrait: { pattern: "/media/sequence/portrait/{i}.webp", count: 48 },
+          landscape: { pattern: "/media/sequence/landscape/{i}.webp", count: 42 },
+          alt: "Walking up to the Denvie LB shop window in Bsarma",
+        },
       },
     },
     {

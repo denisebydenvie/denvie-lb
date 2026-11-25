@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { SiteHeader } from "@/components/sections/SiteHeader";
 import { getSiteSettings } from "@/lib/data";
@@ -20,6 +21,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang={siteConfig.locale} className={`${displayFont.variable} ${bodyFont.variable}`}>
       <body className="flex min-h-svh flex-col">
+        <MotionProvider intensity={siteConfig.motion.intensity}>
         <a href="#main" className="sr-only z-50 rounded-pill bg-wine px-5 py-3 text-cream focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
           Skip to content
         </a>
@@ -28,7 +30,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           nav={siteConfig.nav}
           cta={{ label: siteConfig.headerCta.label, href: `https://wa.me/${settings.contact.whatsapp.replace(/\D/g, "")}` }}
         />
-        <main id="main" className="flex-1">
+        <main id="main" className="flex-1 pt-16">
           {children}
         </main>
         <SiteFooter
@@ -38,6 +40,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           settings={settings}
           smallPrint={siteConfig.footer.smallPrint}
         />
+        </MotionProvider>
       </body>
     </html>
   );

@@ -4,7 +4,7 @@ import { Fraunces, Manrope } from "next/font/google";
 export const displayFont = Fraunces({
   subsets: ["latin"],
   style: ["normal", "italic"],
-  axes: ["SOFT", "WONK", "opsz"],
+  axes: ["SOFT", "opsz"],
   variable: "--font-fraunces",
   display: "swap",
 });

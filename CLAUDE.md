@@ -22,6 +22,8 @@ in El Koura, Lebanon. It should be easy to extract later into a reusable multi-c
 - `content/*.ts`: local content. Read ONLY via `lib/data` (an ESLint rule enforces this).
 - `components/sections/*`: generic, prop-driven sections. `components/ui/*`: shared pieces.
 - `lib/enquiry.ts` (no-checkout enquiry), `lib/newsletter.ts` (stub, brand module).
+- `components/motion/*`: GSAP/Lenis components (Stage 4). Always go through `useMotion()`, which
+  handles reduced motion, `siteConfig.motion.intensity` and cleanup. Set `pinSpacing: true` on pins.
 - Next.js 16 docs are bundled in `node_modules/next/dist/docs/`; see `AGENTS.md`.
 
 ## Stack

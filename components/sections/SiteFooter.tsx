@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SplitReveal } from "@/components/motion/SplitReveal";
 import type { Image as Img, SiteSettings } from "@/lib/types";
 
 export type SiteFooterProps = {
@@ -14,7 +15,9 @@ export function SiteFooter({ logo, closingLine, nav, settings, smallPrint }: Sit
   return (
     <footer className="on-dark bg-velvet pt-(--space-section) pb-10 text-cream">
       <div className="container-page flex flex-col gap-16">
-        <p className="max-w-4xl font-display text-h1">{closingLine}</p>
+        <SplitReveal as="p" className="max-w-4xl font-display text-h1">
+          {closingLine}
+        </SplitReveal>
 
         <div className="grid gap-10 border-t border-line-light pt-10 sm:grid-cols-2 lg:grid-cols-4">
           <Image src={logo.src} alt={logo.alt} width={180} height={55} className="h-12 w-auto" />

@@ -29,7 +29,7 @@ export function ProductCard({ product, price, categoryName, onQuickView, sizes =
             alt=""
             fill
             sizes={sizes}
-            className="object-cover opacity-0 transition-opacity duration-(--dur-base) ease-out group-hover:opacity-100"
+            className="object-cover transition-[clip-path] duration-(--dur-base) ease-out [clip-path:inset(100%_0_0_0)] group-hover:[clip-path:inset(0_0_0_0)] group-focus-within:[clip-path:inset(0_0_0_0)]"
           />
         )}
         {out && <span className="eyebrow absolute top-3 left-3 rounded-pill bg-cream px-3 py-1 text-wine">{availabilityLabel.out_of_stock}</span>}

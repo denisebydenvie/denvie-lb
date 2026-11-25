@@ -1,52 +1,59 @@
-import Image from "next/image";
+import { Magnetic } from "@/components/motion/Magnetic";
+import { ScrollSequence, type FrameSet } from "@/components/motion/ScrollSequence";
+import { SplitReveal } from "@/components/motion/SplitReveal";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import type { Image as Img } from "@/lib/types";
 
 export type HeroProps = {
   eyebrow: string;
-  /** Two words split either side of the arched frame, e.g. ["Denvie", "LB"]. */
+  /** Two words that drift apart either side of the window, e.g. ["Denvie", "LB"]. */
   titleLines: [string, string];
   tagline: string;
   cta: { label: string; href: string };
-  image: Img;
-  /** Shown as a "placeholder" note until real footage is supplied. */
-  placeholderNote?: string;
+  /** Scroll-scrubbed frames: portrait (phones/tablets) and landscape (desktop). */
+  sequence: { portrait: FrameSet; landscape: FrameSet; alt: string };
 };
 
-/** Stage 3: static hero. Stage 4 swaps the arch image for a scroll-scrubbed sequence. */
-export function Hero({ eyebrow, titleLines, tagline, cta, image, placeholderNote }: HeroProps) {
+/**
+ * Pinned hero: an arched window over a scroll-scrubbed image sequence that opens to full screen
+ * while the title words drift apart. Static arch + poster when motion is off.
+ */
+export function Hero({ eyebrow, titleLines, tagline, cta, sequence }: HeroProps) {
   return (
-    <section aria-labelledby="hero-title" className="relative overflow-hidden">
-      <div className="container-page flex min-h-[calc(100svh-4rem)] flex-col items-center justify-center gap-8 py-12 lg:gap-10">
-        <p className="eyebrow text-muted">{eyebrow}</p>
+    <section aria-labelledby="hero-title" className="-mt-16">
+      <h1 id="hero-title" className="sr-only">
+        {titleLines.join(" ")}: {tagline}
+      </h1>
+      <ScrollSequence {...sequence} insetPortrait="25% 9% 25% 9%" insetLandscape="15% 34% 11% 34%">
+        <div className="pointer-events-none absolute inset-0">
+          <p data-seq-fade className="eyebrow absolute inset-x-0 top-[calc(4rem+2svh)] text-center text-muted landscape:top-[calc(4rem+1.5svh)]">
+            {eyebrow}
+          </p>
 
-        <h1 id="hero-title" className="sr-only">
-          {titleLines.join(" ")}: {tagline}
-        </h1>
-
-        <div className="flex w-full items-center justify-center gap-3 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:gap-6">
-          <span aria-hidden className="justify-self-end font-display text-display text-wine">
-            {titleLines[0]}
-          </span>
-          <div className="relative row-span-1 aspect-[3/4] w-[min(34vw,22rem)] overflow-hidden rounded-arch bg-peach max-sm:hidden">
-            <Image src={image.src} alt={image.alt} fill preload sizes="(min-width: 640px) 34vw, 0px" className="object-cover" />
+          <div
+            aria-hidden
+            className="absolute inset-x-0 top-[calc(4rem+2svh+1.75rem)] flex justify-center gap-[0.25em] font-display text-[min(var(--text-display),17vw)] leading-none text-wine landscape:inset-x-0 landscape:top-1/2 landscape:-translate-y-1/2 landscape:justify-between landscape:gap-0 landscape:text-[min(var(--text-display),8vw)]"
+          >
+            <span data-seq-drift="-1" className="landscape:w-[34%] landscape:pr-[2.5vw] landscape:text-right">
+              {titleLines[0]}
+            </span>
+            <span data-seq-drift="1" className="italic landscape:w-[34%] landscape:pl-[2.5vw]">
+              {titleLines[1]}
+            </span>
           </div>
-          <span aria-hidden className="justify-self-start font-display text-display text-wine italic">
-            {titleLines[1]}
-          </span>
-        </div>
 
-        <div className="relative aspect-[3/4] w-[min(78vw,22rem)] overflow-hidden rounded-arch bg-peach sm:hidden">
-          <Image src={image.src} alt={image.alt} fill preload sizes="78vw" className="object-cover" />
+          <div
+            data-seq-fade
+            className="absolute inset-x-0 bottom-[3svh] flex flex-col items-center gap-4 px-(--space-gutter) text-center landscape:inset-x-auto landscape:right-0 landscape:bottom-[11svh] landscape:w-[34%] landscape:items-start landscape:pl-[2.5vw] landscape:text-left"
+          >
+            <SplitReveal by="words" immediate delay={0.3} className="max-w-sm font-display text-h3 text-ink sm:text-h2 landscape:max-w-[22rem] landscape:text-h3 xl:landscape:text-h2">
+              {tagline}
+            </SplitReveal>
+            <Magnetic className="pointer-events-auto">
+              <ButtonLink href={cta.href}>{cta.label}</ButtonLink>
+            </Magnetic>
+          </div>
         </div>
-
-        <div className="flex max-w-xl flex-col items-center gap-6 text-center">
-          <p className="font-display text-h2 text-ink">{tagline}</p>
-          <ButtonLink href={cta.href}>{cta.label}</ButtonLink>
-        </div>
-
-        {placeholderNote && <p className="text-small text-muted">{placeholderNote}</p>}
-      </div>
+      </ScrollSequence>
     </section>
   );
 }

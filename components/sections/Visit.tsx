@@ -1,3 +1,5 @@
+import { Magnetic } from "@/components/motion/Magnetic";
+import { SplitReveal } from "@/components/motion/SplitReveal";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { OpenNow } from "@/components/ui/OpenNow";
 import { formatHours } from "@/lib/hours";
@@ -21,9 +23,9 @@ export function Visit({ eyebrow, title, whatsappLabel, mapLabel, mapNote, settin
         <div className="flex flex-col gap-10">
           <header className="flex flex-col gap-4">
             <p className="eyebrow text-muted">{eyebrow}</p>
-            <h2 id="visit-title" className="font-display text-h1 text-wine">
+            <SplitReveal as="h2" id="visit-title" className="font-display text-h1 text-wine">
               {title}
-            </h2>
+            </SplitReveal>
           </header>
 
           <div className="grid gap-8 sm:grid-cols-2">
@@ -66,11 +68,11 @@ export function Visit({ eyebrow, title, whatsappLabel, mapLabel, mapNote, settin
             </div>
           </div>
 
-          <div>
+          <Magnetic className="self-start">
             <ButtonLink href={`https://wa.me/${contact.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer">
               {whatsappLabel}
             </ButtonLink>
-          </div>
+          </Magnetic>
         </div>
 
         <a

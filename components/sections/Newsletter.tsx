@@ -1,6 +1,8 @@
 "use client";
 
 import { useId, useState, type FormEvent } from "react";
+import { Magnetic } from "@/components/motion/Magnetic";
+import { SplitReveal } from "@/components/motion/SplitReveal";
 import { subscribeToNewsletter } from "@/lib/newsletter";
 
 export type NewsletterProps = {
@@ -35,9 +37,9 @@ export function Newsletter({ eyebrow, title, text, emailLabel, consentLabel, sub
       <div className="container-page grid gap-12 md:grid-cols-2 md:items-end">
         <div className="flex flex-col gap-4">
           <p className="eyebrow text-peach">{eyebrow}</p>
-          <h2 id={`${id}-title`} className="font-display text-h1">
+          <SplitReveal as="h2" id={`${id}-title`} className="font-display text-h1">
             {title}
-          </h2>
+          </SplitReveal>
           <p className="max-w-md text-body text-peach">{text}</p>
         </div>
 
@@ -64,16 +66,22 @@ export function Newsletter({ eyebrow, title, text, emailLabel, consentLabel, sub
                   placeholder="you@example.com"
                   className="min-h-12 min-w-0 flex-1 border-b border-line-light bg-transparent px-0 text-h3 text-cream placeholder:text-peach/60 focus:border-cream focus:outline-none focus-visible:border-b-2"
                 />
+                <Magnetic className="self-start">
                 <button
                   type="submit"
                   disabled={status.state === "loading"}
                   className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-pill bg-cream px-7 text-small font-semibold text-velvet transition-colors duration-(--dur-fast) hover:bg-peach disabled:opacity-70"
                 >
                   {status.state === "loading" ? "Joining…" : submitLabel}
-                  <span aria-hidden className="transition-transform duration-(--dur-fast) group-hover:translate-x-1">
-                    →
-                  </span>
+                  {status.state === "loading" ? (
+                    <span aria-hidden className="size-4 rounded-full border-2 border-velvet/30 border-t-velvet motion-safe:animate-spin" />
+                  ) : (
+                    <span aria-hidden className="transition-transform duration-(--dur-fast) group-hover:translate-x-1">
+                      →
+                    </span>
+                  )}
                 </button>
+                </Magnetic>
               </div>
             </div>
             <label className="flex items-start gap-3 text-small text-peach">

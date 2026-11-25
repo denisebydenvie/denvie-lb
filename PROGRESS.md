@@ -7,8 +7,8 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
 | 0 | Project setup: rules, progress, CLAUDE.md, .gitignore | approved |
 | 1 | Discovery and brand brief | approved |
 | 2 | Design direction (docs/DESIGN-DIRECTION.md) | approved |
-| 3 | Scaffold and pages (static, local content) | done (awaiting review) |
-| 4 | Scroll motion (Lenis, GSAP, pinned sections, hero sequence) | not started |
+| 3 | Scaffold and pages (static, local content) | approved |
+| 4 | Scroll motion (Lenis, GSAP, pinned sections, hero sequence) | done (awaiting review) |
 | 5 | Payload CMS + Neon + UploadThing (swap lib/data to the CMS) | not started |
 | 6 | Accessibility, performance and polish | not started |
 ---
@@ -99,7 +99,7 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
   `content/*.json` and flags products that have mock fields.
 
 ## Stage 3: Scaffold and pages
-**Status:** done (awaiting review)
+**Status:** approved
 **CLIENT-PROMPT sections:** Pages/sections, Tech, Keep it extractable, Code style
 
 **Built**
@@ -180,15 +180,109 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
 **Next step:** Stage 4, scroll motion. Read the current GSAP and Lenis docs first.
 
 ## Stage 4: Scroll motion
-**Status:** not started
+**Status:** done (awaiting review)
 **CLIENT-PROMPT sections:** Motion and design, Tech
 
-- Lenis + GSAP ScrollTrigger with a reduced-motion fallback. Generic components in
-  `/components/motion`: text reveal (word by word / line mask), counter, magnetic
-  button, velocity marquee, parallax, image reveal.
-- Hero: scroll-scrubbed canvas sequence (framed on mobile, landscape triptych on
-  desktop). Pinned Story (image swaps per beat) and pinned Featured (horizontal track).
-  Fabric arch mask grows on scroll.
+**Built** (`components/motion`, all generic and prop-driven)
+- Libraries: gsap 3.15.1 (ScrollTrigger + SplitText), @gsap/react 2.1.2, lenis 1.3.28.
+  The docs sites are blocked here, so I used the Lenis README (GitHub), the @gsap/react
+  README and the GSAP type definitions.
+- `MotionProvider`: Lenis on the GSAP ticker, synced with ScrollTrigger, with smooth
+  anchor links (64px header offset) and `autoToggle` (pauses while the quick-view
+  dialog locks scroll). Provides `siteConfig.motion.intensity` through context.
+- `useMotion(scope, setup, {query})`: the single entry point for every motion component.
+  It wraps `useGSAP` + `gsap.matchMedia`, so animations only run with
+  `prefers-reduced-motion: no-preference` and intensity > 0, and everything is reverted
+  on unmount or when the media query changes.
+- `ScrollSequence`: pinned hero. A canvas draws the image sequence (48 portrait / 42
+  landscape WebP frames, chosen by orientation). An arch `clip-path` window opens to
+  full screen, `data-seq-drift` words slide apart, and `data-seq-fade` content fades.
+  The poster is server-rendered in the same clip shape (static fallback, no layout
+  shift). Frames load when the browser is idle; the canvas DPR is capped at 1.5.
+- `ScrollSteps`: pinned story from md up (images wipe up and zoom, text panels swap).
+  Mobile and static get the alternating list.
+- `HorizontalScroll`: pinned featured track from md up, with a brass progress line.
+  Mobile and static get a native swipe row.
+- `SplitReveal`: SplitText line or word masks with `autoSplit`. Above-the-fold text uses
+  `.reveal-hold`, with a 2.5 s CSS safety net if JS fails.
+- Also: `Reveal` (clip / fade), `Parallax` (transform only, oversized layer),
+  `Marquee` (scroll-velocity boost, pauses on hover and off-screen), `Magnetic` (fine
+  pointers only), `Counter`, `ScrubClip` (fabric arch opens), and `useHideOnScroll`
+  (header).
+- Sections wired up:
+  - Hero: sequence, word-by-word tagline, magnetic CTA.
+  - Marquee.
+  - Featured: horizontal pin.
+  - Story: pinned steps and counters.
+  - Shop: staggered card reveals.
+  - Fabric: arch scrub.
+  - Lookbook: clip reveal plus parallax at 3 speeds.
+  - VIP: magnetic button that morphs arrow → spinner → success.
+  - Visit and footer: heading reveals.
+  - The header is now `fixed` and hides on scroll down. The mobile menu links stagger in.
+- Product hover: the alternate-angle photo wipes up (`clip-path`) instead of fading
+  (also on keyboard focus). The quick-view pill is unchanged (always visible on touch).
+- Regenerate the hero frames from new footage (then update the `count` values in `site.config.ts`):
+  ```bash
+  ffmpeg -i portrait.mp4 -vf "fps=4,scale=480:-2" -c:v libwebp -quality 52 public/media/sequence/portrait/%03d.webp
+  ffmpeg -i landscape.mp4 -vf "fps=7,scale=1280:-2" -c:v libwebp -quality 50 public/media/sequence/landscape/%03d.webp
+  ```
+- Assets: `public/media/sequence/{portrait,landscape}`. The fabric clip was re-encoded
+  from 2.0 MB to 772 KB (540px wide).
+
+**Checks**
+- `tsc`, `eslint` and `next build` all pass.
+- Playwright, scrolled through the whole page at desktop 1440 (wheel input through Lenis)
+  and on a Pixel 7 with 4× CPU throttling:
+  - Desktop: p50/p95 frame time 17/17 ms, 1 frame over 33 ms, CLS 0, longest task 63 ms.
+  - Mobile at 4×: p50/p95 17/17 ms, 57 of 1,391 frames over 33 ms (~4%), CLS 0, longest
+    task 73 ms.
+- Reduced motion (desktop and mobile): 0 pins, no Lenis, no hidden text, the full static
+  page renders.
+- Cleanup: home → product → home twice gives 3 → 0 → 3 pins, with no console errors.
+- axe WCAG A/AA with motion on: 0 violations. SplitText now only adds `aria-label` on
+  headings.
+
+**Fixes during review**
+- The story pin overlapped the next content. ScrollTrigger turns off pin spacing when the
+  parent is flex, so `pinSpacing: true` is now set explicitly on every pin.
+- The step zoom scaled the arch box instead of the image (`data-step-zoom`).
+- `md:order-2` put beat 2 on top of beat 3 while pinned.
+- SplitText `aria-label` on a `<p>` was flagged by axe.
+
+**Performance concerns**
+- **Hero frames:** 1.4 MB (portrait) or 2.6 MB (landscape), loaded at idle on first visit,
+  even if the visitor never scrolls. Options: load on first scroll or interaction, use
+  fewer frames, or a short scrubbed `<video>`. Real 4K footage will make this bigger,
+  so budget for it.
+- **Initial mobile load:** ~2.8 MB (images 1.7 MB incl. frames, JS 637 KB raw / ~240 KB
+  gzipped, fonts 288 KB, CSS 40 KB). GSAP + SplitText + Lenis are part of that JS.
+- **Fonts (288 KB):** Fraunces with the SOFT and opsz axes plus italic. Option: drop
+  italic or one axis, or subset further.
+- **Both hero posters preload** (portrait and landscape, ~40 + 76 KB); one is wasted per
+  device. Could use `getImageProps` art direction.
+- **Mobile jank:** at 4× throttle ~4% of frames are over 33 ms, mainly while the hero
+  canvas decodes and draws frames on first scroll. Pins are md+ only, and touch scroll
+  stays native (Lenis smooths the wheel only).
+- **Lookbook parallax** adds scrubbed transforms on 8 images; light, but it's the next
+  candidate to drop if a real device stutters.
+- Measured in headless Chromium with CPU throttling, not on a real mid-range phone. Test
+  on a device in Stage 6.
+
+**Decisions**
+- Pins and the horizontal track are desktop/tablet only. Phones keep native swipe and
+  stacked layouts for comfort and performance.
+- `siteConfig.motion` is now just `{ intensity }` (0–1). It scales pin lengths, parallax
+  distance, zooms and offsets; 0 turns motion off completely. The old `heroMode` and
+  `heroLayout` fields were removed: the hero picks its frames by orientation.
+- The header became `fixed` (main has `pt-16`, the hero `-mt-16`) so the hero pins from
+  the very top.
+
+**Known issues**
+- The hero footage is the Instagram stand-in (Christmas window, 720p source).
+- The marquee duplicates its items for the loop (the copy is `aria-hidden`).
+
+**Next step:** Stage 5, Payload CMS + Neon + UploadThing. Read their current docs first.
 
 ## Stage 5: Payload CMS backend
 **Status:** not started
@@ -221,5 +315,10 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
 - **Phone number format:** the regex in `Visit.tsx` assumes Lebanese numbers.
 - **`formatPrice`:** uses the `en-US` locale.
 - **Large-tile rhythm:** every 7th item in `Shop.tsx`.
-- **Marquee speed:** 40s, in `globals.css`.
-- **Hero:** the arch width (22rem) is fixed in `Hero.tsx`.
+- **Marquee speed:** default 40 px/s in `components/motion/Marquee.tsx`.
+- **Hero arch insets:** ("25% 9% 25% 9%" / "15% 34% 11% 34%") and the pin length (220%)
+  are set in `Hero.tsx` / `ScrollSequence`.
+- **Motion constants:** easing names and durations inside motion components (e.g.
+  `expo.out`, 1.1 s). They could map to the token easings.
+- **Header height (4rem):** assumed in the layout padding, the Lenis anchor offset and
+  the hero text positions.

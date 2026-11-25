@@ -6,6 +6,9 @@
   html {
     scroll-behavior: smooth;
   }
+  html.lenis {
+    scroll-behavior: auto;
+  }
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
@@ -52,16 +55,25 @@
   font-weight: 600;
 }
 
-/* Basic CSS marquee (Stage 4 adds scroll-velocity). Static under reduced motion. */
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
+/* Motion support (components/motion) */
+[data-seq-window] {
+  --seq-inset: var(--seq-inset-l);
+}
+@media (orientation: portrait) {
+  [data-seq-window] {
+    --seq-inset: var(--seq-inset-p);
   }
 }
-@utility animate-marquee {
-  animation: marquee 40s linear infinite;
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
+/* Above-the-fold text that animates in: hidden until GSAP splits it, with a no-JS safety net. */
+@keyframes reveal-fallback {
+  to {
+    visibility: visible;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-hold {
+    visibility: hidden;
+    animation: reveal-fallback 0s 2.5s forwards;
   }
 }
 

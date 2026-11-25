@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useHideOnScroll } from "@/components/motion/useHideOnScroll";
 import type { Image as Img } from "@/lib/types";
 
 export type SiteHeaderProps = {
@@ -13,6 +14,8 @@ export type SiteHeaderProps = {
 
 export function SiteHeader({ logo, nav, cta }: SiteHeaderProps) {
   const [open, setOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  useHideOnScroll(header, open);
 
   useEffect(() => {
     if (!open) return;
@@ -26,7 +29,7 @@ export function SiteHeader({ logo, nav, cta }: SiteHeaderProps) {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur">
+    <header ref={header} className="fixed inset-x-0 top-0 z-40 border-b border-line bg-paper/90 backdrop-blur">
       <div className="container-page flex h-16 items-center justify-between gap-6">
         <Link href="/" className="shrink-0" aria-label={`${logo.alt}, home`}>
           <Image src={logo.src} alt={logo.alt} width={120} height={37} preload className="h-8 w-auto" />
@@ -64,8 +67,8 @@ export function SiteHeader({ logo, nav, cta }: SiteHeaderProps) {
         <div id="mobile-menu" className="fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col justify-between bg-paper p-(--space-gutter) md:hidden">
           <nav aria-label="Mobile">
             <ul className="flex flex-col gap-2">
-              {nav.map((item) => (
-                <li key={item.href}>
+              {nav.map((item, i) => (
+                <li key={item.href} className="motion-safe:animate-[fade-in_var(--dur-base)_var(--ease-out)_both]" style={{ animationDelay: `calc(var(--stagger) * ${i + 1})` }}>
                   <Link href={item.href} onClick={() => setOpen(false)} className="block py-2 font-display text-h1 text-wine">
                     {item.label}
                   </Link>

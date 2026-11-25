@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { Reveal } from "@/components/motion/Reveal";
+import { SplitReveal } from "@/components/motion/SplitReveal";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { ProductDetails, type Commerce } from "@/components/ui/ProductDetails";
 import { formatPrice } from "@/lib/format";
@@ -39,9 +41,9 @@ export function Shop({ eyebrow, title, intro, allLabel, emptyText, products, cat
       <div className="container-page flex flex-col gap-10">
         <header className="flex max-w-3xl flex-col gap-4">
           <p className="eyebrow text-muted">{eyebrow}</p>
-          <h2 id="shop-title" className="font-display text-h1 text-wine">
+          <SplitReveal as="h2" id="shop-title" className="font-display text-h1 text-wine">
             {title}
-          </h2>
+          </SplitReveal>
           <p className="text-body text-muted">{intro}</p>
         </header>
 
@@ -64,9 +66,10 @@ export function Shop({ eyebrow, title, intro, allLabel, emptyText, products, cat
         {shown.length === 0 ? (
           <p className="text-muted">{emptyText}</p>
         ) : (
-          <ul key={active} className="grid grid-flow-row-dense grid-cols-2 gap-x-4 gap-y-10 motion-safe:animate-[fade-in_var(--dur-base)_var(--ease-out)] sm:gap-x-6 lg:grid-cols-3 xl:grid-cols-4">
+          <ul key={active} className="grid grid-flow-row-dense grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-3 xl:grid-cols-4">
             {shown.map((p, i) => (
               <li key={p.slug} className={big(i) ? "col-span-2 row-span-2" : ""}>
+                <Reveal className="h-full" delay={(i % 4) * 0.07}>
                 <ProductCard
                   product={p}
                   price={formatPrice(p, commerce.currency)}
@@ -75,6 +78,7 @@ export function Shop({ eyebrow, title, intro, allLabel, emptyText, products, cat
                   fill={big(i)}
                   sizes={big(i) ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"}
                 />
+                </Reveal>
               </li>
             ))}
           </ul>
@@ -86,6 +90,7 @@ export function Shop({ eyebrow, title, intro, allLabel, emptyText, products, cat
         aria-label={quick ? `Quick view: ${quick.name}` : "Quick view"}
         onClose={() => setQuick(null)}
         onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
+        data-lenis-prevent
         className="drawer m-0 mt-auto max-h-[92svh] w-full max-w-none overflow-y-auto bg-paper p-0 text-ink backdrop:bg-ink/50 md:mt-0 md:ml-auto md:h-svh md:max-h-none md:w-[min(56rem,92vw)]"
       >
         <div className="sticky top-0 z-10 flex justify-end bg-paper/95 p-3">
