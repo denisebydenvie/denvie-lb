@@ -60,7 +60,7 @@ Legend:
 | Need | What we have now | Status |
 |---|---|---|
 | Vector logo | `logo/*-traced.svg`, auto-traced from the 1080px Instagram logo in on-light, on-dark, on-coral and square versions | **Stand-in.** Fine at UI sizes. Replace with the designer's original file for print or very large use |
-| Hero scroll sequence | `public/media/sequence/flow-16x9` (95 frames) and `flow-9x16` (63 frames), from the AI-generated Google Flow clips `client-assets/video/hero_*.mp4` | **AI mood film**, not the real shop. Replace with real footage if the client shoots some (ffmpeg commands in PROGRESS Stage 4) |
+| Hero scroll video | `public/media/hero/flow-16x9.mp4` and `flow-9x16.mp4`, re-encoded from the AI-generated Google Flow clips `client-assets/video/hero_*.mp4` | **AI mood film**, not the real shop. Replace with real footage if the client shoots some (same ffmpeg settings: H.264, CRF 28, `-g 24`, faststart, no audio) |
 | Landscape hero footage | `video/hero-triptych-landscape.mp4`: three vertical Reels side by side, 2160×1280, 6 s, silent | **Stand-in.** Real landscape 4K footage would still be better |
 | Hero / OG still | `photos/store/storefront-daylight-4-landscape-crop.jpg`, 3072×1728 sign crop from a 3072×4096 photo | Real (Instagram photo) |
 | Non-seasonal storefront | `photos/store/storefront-daylight-1..4-*.jpg`, 3072×4096 daylight carousel | Real (Instagram photo) |

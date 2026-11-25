@@ -94,10 +94,10 @@ export const siteConfig: SiteConfig = {
         titleLines: ["Denvie", "LB"],
         tagline: "Pieces you'll love, from our little shop in Koura.", // MOCK
         cta: { label: "Shop the collection", href: "/#shop" },
-        sequence: {
+        video: {
           // AI-generated mood film (Google Flow, from client-assets/video/hero_*.mp4). It is not the real shop.
-          portrait: { pattern: "/media/sequence/flow-9x16/{i}.webp", count: 63 },
-          landscape: { pattern: "/media/sequence/flow-16x9/{i}.webp", count: 95 },
+          portrait: { src: "/media/hero/flow-9x16.mp4", poster: "/media/hero/flow-9x16-poster.webp" },
+          landscape: { src: "/media/hero/flow-16x9.mp4", poster: "/media/hero/flow-16x9-poster.webp" },
           alt: "A slow glide through an arched doorway into a warm peach boutique, ending on a black sparkle-tweed jacket",
         },
       },

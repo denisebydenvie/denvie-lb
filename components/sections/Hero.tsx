@@ -1,5 +1,5 @@
 import { Magnetic } from "@/components/motion/Magnetic";
-import { ScrollSequence, type FrameSet } from "@/components/motion/ScrollSequence";
+import { ScrollVideo, type VideoSource } from "@/components/motion/ScrollVideo";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 
@@ -9,19 +9,19 @@ export type HeroProps = {
   titleLines: [string, string];
   tagline: string;
   cta: { label: string; href: string };
-  /** Scroll-scrubbed frames: portrait (phones/tablets) and landscape (desktop). */
-  sequence: { portrait: FrameSet; landscape: FrameSet; alt: string };
+  /** Scroll-driven video: portrait (phones/tablets) and landscape (desktop) versions. */
+  video: { portrait: VideoSource; landscape: VideoSource; alt: string };
 };
 
 const word = "font-display leading-none text-wine";
 
 /**
- * Pinned hero: an arched window over a scroll-scrubbed image sequence that opens to full screen
+ * Pinned hero: an arched window over a scroll-driven video that opens to full screen
  * while the title words drift apart. Static arch + poster when motion is off.
  * Portrait: title above the arch, tagline below. Landscape: a grid around the arch, so the words
  * and the tagline can never overlap, whatever the screen height.
  */
-export function Hero({ eyebrow, titleLines, tagline, cta, sequence }: HeroProps) {
+export function Hero({ eyebrow, titleLines, tagline, cta, video }: HeroProps) {
   const intro = (portrait: boolean) => (
     <>
       <SplitReveal
@@ -43,7 +43,7 @@ export function Hero({ eyebrow, titleLines, tagline, cta, sequence }: HeroProps)
       <h1 id="hero-title" className="sr-only">
         {titleLines.join(" ")}: {tagline}
       </h1>
-      <ScrollSequence {...sequence} insetPortrait="25% 9% 25% 9%" insetLandscape="15% 34% 11% 34%">
+      <ScrollVideo {...video} insetPortrait="25% 9% 25% 9%" insetLandscape="15% 34% 11% 34%">
         <div className="pointer-events-none absolute inset-0">
           <p data-seq-fade className="eyebrow absolute inset-x-0 top-[calc(4rem+1.5svh)] text-center text-muted">
             {eyebrow}
@@ -73,7 +73,7 @@ export function Hero({ eyebrow, titleLines, tagline, cta, sequence }: HeroProps)
             </div>
           </div>
         </div>
-      </ScrollSequence>
+      </ScrollVideo>
     </section>
   );
 }

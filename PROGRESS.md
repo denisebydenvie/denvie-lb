@@ -222,7 +222,7 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
   - The header is now `fixed` and hides on scroll down. The mobile menu links stagger in.
 - Product hover: the alternate-angle photo wipes up (`clip-path`) instead of fading
   (also on keyboard focus). The quick-view pill is unchanged (always visible on touch).
-- Regenerate the hero frames from new footage (then update the `count` values in `site.config.ts`):
+- (Superseded: the hero now uses `ScrollVideo`, see below.) Old frame-sequence commands for reference:
   ```bash
   ffmpeg -i client-assets/video/hero_9x16.mp4 -vf "fps=8,scale=600:-2" -c:v libwebp -quality 48 public/media/sequence/<new-name-9x16>/%03d.webp
   ffmpeg -i client-assets/video/hero_16x9.mp4 -vf fps=12 -c:v libwebp -quality 48 public/media/sequence/<new-name-16x9>/%03d.webp
@@ -314,29 +314,35 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
 - **Hero frames:** regenerated at higher resolution. 30 portrait frames at 720px wide
   (1.9 MB) and 30 landscape frames at 1440px (2.7 MB), lightly sharpened.
 
-**Hero footage replaced (your Google Flow videos, `client-assets/video/hero_16x9.mp4` and `hero_9x16.mp4`)**
-- **The clips:** 7.9 s at 24 fps, 1280×720 / 720×1280, one steady dolly from the street
-  through an arched doorway to a sparkle-tweed macro. No people, no cuts, no visible
-  watermark.
-- **Frames:** desktop 95 frames (12 fps, 1280 wide) = 4.7 MB; phone 63 frames (8 fps,
-  600 wide) = 3.0 MB. Only the current orientation's set loads, every 4th frame first.
-- **Rendering:**
-  - The crossfade was removed: there are enough frames now.
-  - The canvas redraws only when the frame number changes.
-  - The server-rendered posters are hidden once the canvas is live, so they aren't
-    repainted while the arch opens.
+**Hero: scroll-driven video (replaces the image sequence)**
+- **Source:** your Google Flow clips (`client-assets/video/hero_16x9.mp4` and `hero_9x16.mp4`,
+  7.9 s at 24 fps). It's an AI mood film, not the real shop; the alt text and MANIFEST say so.
+- **Why the change:** you saw the hero "jump in steps" and "freeze then catch up" (Mac
+  Chrome and iPhone Safari, production build).
+  - Steps: an image sequence can only show as many distinct pictures as it has frames,
+    about 10 per second at a slow scroll.
+  - Freezes: on the iPhone over the hotspot only 21 of 63 frames had arrived when
+    scrolling started (57 after 3.6 s).
+- **How it works now** (`components/motion/ScrollVideo.tsx`):
+  - A muted `<video>` plays toward the time that matches the scroll position, with
+    `playbackRate` 0.5–3× following the scroll. The hardware decoder gives smooth 24 fps.
+  - Scrolling back, or a big jump, seeks (throttled to every 60 ms). It pauses when it
+    catches up.
+  - If `play()` is refused (iOS Low Power Mode, data saver), it falls back to seeking.
+  - The arch clip, the words drifting and the fades are unchanged.
+  - Reduced motion shows the poster only, and the video isn't downloaded.
+- **Files:**
+  - `public/media/hero/flow-16x9.mp4` (1.9 MB) and `flow-9x16.mp4` (2.3 MB), H.264
+    CRF 28, keyframe every 1 s, faststart, no audio.
+  - WebP posters (50 / 42 KB).
+  - The frame sequences (7.7 MB, 158 files) and `ScrollSequence.tsx` were removed.
 - **Measured** (slow scroll through the hero):
-  - Desktop 1×: 0 frames over 33 ms.
-  - Desktop 4× CPU: p50 17 ms / p95 83 ms (was 50/100).
-  - Phone 4× CPU: p95 17 ms (was 33).
-  - Trace at 2× density: drawing + assembly 2.3 s → 1.6 s on desktop, and assembly
-    1.6 s → 0.57 s on phone. The remaining cost is mostly the arch `clip-path`
-    (~3 ms/frame). A transform-only arch could cut it further if a real device still
-    stutters.
-- **It's an AI-generated mood film, not the real shop.** Alt text says so. The client
-  should confirm Google Flow's commercial-use terms (MANIFEST).
-- **Concern:** the hero is now the heaviest asset (4.7 MB desktop / 3.0 MB phone). It loads
-  progressively after first paint. Option: load only after the first scroll.
+  - Mac-like 1400×700 at 2× density: the picture updated 56×/s (was ~10), 0 frames over
+    33 ms, ready to play in 0.4 s.
+  - Phone at 4× CPU on a ~4 Mbit/s network: 31 updates/s, p95 17 ms, ready in 2.8 s.
+  - It stays in sync with the scroll in both directions.
+- **Not tested here:** iOS Safari (WebKit isn't installed in this container). Please test on
+  your iPhone. Scrolling *up* is seek-based, so it's slightly less fluid than scrolling down.
 
 **Next step:** Stage 5, Payload CMS + Neon + UploadThing. Read their current docs first.
 
