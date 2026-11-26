@@ -60,12 +60,39 @@
 }
 
 /* Motion support (components/motion) */
-[data-seq-window] {
-  --seq-inset: var(--seq-inset-l);
+/* DepthArches: each arch's place in the 3D corridor (3:4 arches, centred, then offset). */
+[data-arch] {
+  --ax: calc(var(--side) * 35vw);
+  --ay: 4svh;
+  --aw: calc(min(24vw, 42svh) * var(--k, 1));
+  --turn: -22deg; /* each arch faces the centre, like a wall */
+  position: absolute;
+  width: var(--aw);
+  aspect-ratio: 3 / 4;
+  left: calc(50% - var(--aw) / 2);
+  top: calc(50% - var(--aw) * 2 / 3);
+  transform: translate3d(var(--ax), var(--ay), var(--z)) rotateY(calc(var(--side) * var(--turn)));
+  backface-visibility: hidden;
+  /* Measured: keeps each arch rasterized once instead of on every scale change. */
+  will-change: transform;
+}
+/* Arch shape as a static clip on the picture itself: inside a 3D scene Chrome can give the picture
+   its own layer, which a parent's rounded overflow or clip-path does not reach. */
+[data-arch] > * {
+  clip-path: inset(0 round 50% 50% 0 0 / 37.5% 37.5% 0 0);
+}
+[data-arch="film"] {
+  --k: 1.45;
 }
 @media (orientation: portrait) {
-  [data-seq-window] {
-    --seq-inset: var(--seq-inset-p);
+  [data-arch] {
+    --ax: calc(var(--side) * 20vw);
+    --ay: calc(var(--side) * 21svh);
+    --aw: calc(min(40vw, 24svh) * var(--k, 1));
+    --turn: -12deg;
+  }
+  [data-arch="film"] {
+    --k: 2.2;
   }
 }
 /* Above-the-fold text that animates in: hidden until GSAP splits it, with a no-JS safety net. */

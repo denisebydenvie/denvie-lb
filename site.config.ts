@@ -94,11 +94,20 @@ export const siteConfig: SiteConfig = {
         titleLines: ["Denvie", "LB"],
         tagline: "Pieces you'll love, from our little shop in Koura.", // MOCK
         cta: { label: "Shop the collection", href: "/#shop" },
-        video: {
-          // AI-generated mood film (Google Flow, from client-assets/video/hero_*.mp4). It is not the real shop.
-          portrait: { src: "/media/hero/flow-9x16.mp4", poster: "/media/hero/flow-9x16-poster.webp" },
-          landscape: { src: "/media/hero/flow-16x9.mp4", poster: "/media/hero/flow-16x9-poster.webp" },
-          alt: "A slow glide through an arched doorway into a warm peach boutique, ending on a black sparkle-tweed jacket",
+        // Arches alternate the shop's own sharpest photos with stills from the AI mood film (Google Flow).
+        arches: [
+          { src: "/media/store/storefront-daylight.jpg", alt: "The Denvie LB storefront in Bsarma by day" },
+          { src: "/media/hero/arch-interior.jpg", alt: "Warm peach boutique with brass rails and a velvet ottoman" },
+          { src: "/media/products/plaid-shirt-dress/2.jpg", alt: "Plaid shirt dress" },
+          { src: "/media/hero/arch-rails.jpg", alt: "Black sparkle-tweed jacket beside a red coat on a brass rail" },
+          { src: "/media/lookbook/plaid-dress-storefront.jpg", alt: "Plaid dress worn outside the shop" },
+          { src: "/media/hero/arch-tweed.jpg", alt: "Close-up of black tweed with gold buttons" },
+        ],
+        // AI-generated mood film (Google Flow, from client-assets/video/hero_9x16.mp4). It is not the real shop.
+        film: {
+          src: "/media/hero/flow-9x16.mp4",
+          poster: "/media/hero/flow-9x16-poster.webp",
+          label: "A slow glide through an arched doorway into a warm peach boutique, ending on a black sparkle-tweed jacket",
         },
       },
     },

@@ -447,6 +447,37 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
   - Full regression suite passes.
 - **Risk:** Lenis notes `syncTouch` can be unstable on iOS < 16. **Needs an iPhone check.**
 
+**Hero redesign: 3D corridor of arches (replaces the scroll-driven video)**
+- **Why:** the scrubbed video still felt laggy on your Mac and iPhone. Tying video playback
+  to scroll is fragile on real devices, whatever the tuning. You chose option 1, "walk through
+  the arches".
+- **How it works** (`components/motion/DepthArches.tsx`, placement CSS in `app/globals.css`
+  under `[data-arch]`):
+  - Six photo arches line two walls, angled toward the centre (on phones they run along a
+    diagonal). A seventh, larger arch at the end loops the Flow film.
+  - Scrolling (pinned, 260% × intensity) moves one "world" element along the depth axis,
+    and arches fade in from fog and fade out as you pass them. The title layer fades out first.
+  - Each arch's 3D position is plain CSS, so the server renders the finished scene. That is
+    also the reduced-motion and no-JS version, with no layout shift.
+  - On load, the corridor glides in from the distance (1.8 s). On a desktop mouse, the scene
+    tilts up to 3° toward the pointer.
+  - The film plays normally (`AutoplayVideo`, only while visible); it is never scrubbed.
+- **Quality:**
+  - Arches are sized at their largest on-screen size and only ever shrink with distance,
+    so photos are never upscaled.
+  - Photos are the client's 1800px storefront, plaid dress and lookbook shots, alternating
+    with three stills from the Flow film (`public/media/hero/arch-*.jpg`, 720×1280).
+- **Gotcha:** inside a 3D scene, Chrome can give a picture its own layer, which a parent's
+  rounded `overflow: hidden` doesn't clip. The arch shape is therefore a static `clip-path` on
+  the picture itself.
+- **Measured** (slow scroll through the whole hero):
+  - Mac-like 1400×700 at 2×: 0 layouts, 3 ms of paint in total, p95 17 ms, 0 slow frames.
+  - Phone at 4× CPU: 0 layouts, 20 ms of paint, p95 17 ms, 1 slow frame.
+  - axe clean, no horizontal overflow, reduced motion shows the static scene.
+- **Removed:** `ScrollVideo.tsx`, the landscape film and its poster. The hero props are now
+  `arches` and `film`.
+- **Not tested here:** real-device feel on iPhone Safari and Mac trackpad. Please try it.
+
 **Next step:** Stage 5, Payload CMS + Neon + UploadThing. Read their current docs first.
 
 ## Stage 5: Payload CMS backend
