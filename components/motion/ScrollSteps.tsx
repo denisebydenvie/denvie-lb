@@ -7,8 +7,8 @@ import { useMotion } from "./useMotion";
 type Step = { media: ReactNode; content: ReactNode };
 
 /**
- * Pinned "story" steps (from md up): media stacks on the right and wipes in per step while the
- * text panel on the left changes. Static fallback (mobile, reduced motion): an alternating list.
+ * Pinned "story" steps: media wipes in per step while the text panel changes. Phones: picture on
+ * top, text below. From md: text left, picture right. Static fallback (reduced motion): a list.
  */
 export function ScrollSteps({ steps, length = 100 }: { steps: Step[]; length?: number }) {
   const root = useRef<HTMLDivElement>(null);
@@ -35,18 +35,17 @@ export function ScrollSteps({ steps, length = 100 }: { steps: Step[]; length?: n
       }
       return () => delete el.dataset.pinned;
     },
-    { query: "(min-width: 768px)" },
   );
 
   return (
     <div ref={root} className="group/steps">
-      <ol className="flex flex-col gap-16 md:gap-24 group-data-pinned/steps:grid group-data-pinned/steps:h-[min(80svh,46rem)] group-data-pinned/steps:grid-cols-2 group-data-pinned/steps:items-center group-data-pinned/steps:gap-16">
+      <ol className="flex flex-col gap-16 md:gap-24 group-data-pinned/steps:grid group-data-pinned/steps:h-[min(80svh,46rem)] group-data-pinned/steps:grid-rows-[minmax(0,1fr)_auto] group-data-pinned/steps:gap-6 md:group-data-pinned/steps:grid-cols-2 md:group-data-pinned/steps:grid-rows-1 md:group-data-pinned/steps:items-center md:group-data-pinned/steps:gap-16">
         {steps.map((step, i) => (
           <li key={i} className="grid items-center gap-8 md:grid-cols-2 md:gap-16 group-data-pinned/steps:contents">
-            <div data-step-media className={`relative overflow-hidden group-data-pinned/steps:col-start-2 group-data-pinned/steps:row-start-1 group-data-pinned/steps:h-full ${i % 2 ? "md:order-2 group-data-pinned/steps:order-none" : ""}`}>
+            <div data-step-media className={`relative overflow-hidden group-data-pinned/steps:col-start-1 group-data-pinned/steps:row-start-1 group-data-pinned/steps:h-full md:group-data-pinned/steps:col-start-2 ${i % 2 ? "md:order-2 group-data-pinned/steps:order-none" : ""}`}>
               {step.media}
             </div>
-            <div data-step-panel className="group-data-pinned/steps:col-start-1 group-data-pinned/steps:row-start-1">
+            <div data-step-panel className="group-data-pinned/steps:col-start-1 group-data-pinned/steps:row-start-2 md:group-data-pinned/steps:row-start-1">
               {step.content}
             </div>
           </li>

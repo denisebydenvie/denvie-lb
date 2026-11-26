@@ -62,7 +62,6 @@ export const siteConfig: SiteConfig = {
   currency: "USD",
   nav: [
     { label: "Shop", href: "/#shop" },
-    { label: "Lookbook", href: "/#lookbook" },
     { label: "Our story", href: "/#story" },
     { label: "Visit", href: "/#visit" },
   ],
@@ -167,36 +166,6 @@ export const siteConfig: SiteConfig = {
         line: "Sparkle tweed, soft knits, real shearling collars. Made to be touched.", // MOCK
         caption: "Up close",
         video: { src: "/media/video/fabric-tweed.mp4", poster: "/media/video/fabric-tweed-poster.jpg", label: "Close-up of black sparkle tweed and a red top on hangers" },
-      },
-    },
-    {
-      id: "lookbook",
-      type: "lookbook",
-      props: {
-        title: "Worn in Koura",
-        intro: "Outfits straight from our shop floor. Every piece is in store or a message away.",
-        items: [
-          { shape: "tall", caption: "Plaid shirt dress", image: img("/media/lookbook/plaid-dress-storefront.jpg", "Woman in a black-and-white plaid shirt dress outside the shop") },
-          { shape: "square", caption: "Sparkle tweed", image: img("/media/lookbook/detail-sparkle-tweed.jpg", "Close-up of black tweed with silver sparkle") },
-          { shape: "tall", caption: "Red double-breasted coat", image: img("/media/lookbook/red-coat.jpg", "Red double-breasted coat with gold buttons") },
-          { shape: "square", caption: "Blue tweed, gold buttons", image: img("/media/lookbook/detail-blue-tweed.jpg", "Blue-grey tweed jacket with gold shell buttons") },
-          { shape: "tall", caption: "Grey check coat", image: img("/media/lookbook/grey-check-coat.jpg", "Long grey check coat") },
-          { shape: "square", caption: "Olive bomber", image: img("/media/lookbook/olive-bomber.jpg", "Oversized olive bomber jacket") },
-          { shape: "tall", caption: "Shearling collar", image: img("/media/lookbook/leather-shearling-jacket.jpg", "Black faux-leather jacket with a cream shearling collar") },
-          { shape: "square", caption: "Cream oversized knit", image: img("/media/lookbook/white-oversized-sweater.jpg", "Cream oversized embellished sweater with jeans") },
-        ],
-      },
-    },
-    {
-      id: "vip",
-      type: "newsletter",
-      props: {
-        title: "Join the VIP list",
-        text: "New arrivals, private sale days and restocks, before anyone else.", // MOCK
-        emailLabel: "Your email",
-        consentLabel: "Yes, email me about new arrivals and offers. I can unsubscribe at any time.",
-        submitLabel: "Join",
-        successText: "You're on the list. Welcome!",
       },
     },
     {

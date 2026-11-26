@@ -28,7 +28,7 @@ export function Story({ eyebrow, title, beats, counters }: StoryProps) {
           steps={beats.map((beat, i) => ({
             media: (
               <div className={`relative aspect-[4/5] overflow-hidden bg-peach group-data-pinned/steps:aspect-auto group-data-pinned/steps:size-full group-data-pinned/steps:rounded-arch ${i === 1 ? "rounded-arch" : ""}`}>
-                <div data-step-zoom className="absolute inset-0">
+                <div data-step-zoom className="absolute inset-0 will-change-transform">
                   <Image src={beat.image.src} alt={beat.image.alt} fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />
                 </div>
               </div>

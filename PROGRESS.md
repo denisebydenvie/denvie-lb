@@ -488,6 +488,16 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
 - All from the client's Instagram: the client must confirm rights (see MANIFEST). The owner
   appears in most of them.
 
+**Pitch prep (client feedback)**
+- Removed the "Worn in Koura" lookbook and "Join the VIP list" sections, and the Lookbook nav
+  link (config entries only; the generic `Lookbook` / `Newsletter` components stay in the
+  starter for other clients).
+- Story ("A little shop, full of love") now pins on phones too: picture on top, text below,
+  pictures wipe in per step (`ScrollSteps` lost its `min-width: 768px` gate). The zooming
+  photo has its own layer: phone at 4x CPU went from 9 slow frames to 0.
+- Mobile menu: renders beside the header (it collapsed on iOS inside the transformed header),
+  curtain + staggered link animation; closing it no longer hides the header.
+
 **Next step:** Stage 5, Payload CMS + Neon + UploadThing. Read their current docs first.
 
 ## Stage 5: Payload CMS backend
