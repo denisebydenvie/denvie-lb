@@ -65,9 +65,10 @@ export function Shop({ eyebrow, title, intro, allLabel, emptyText, products, cat
         <div ref={sentinel} aria-hidden className="-mb-10 h-px" />
         <div
           ref={bar}
+          data-follow-header
           className="sticky top-16 z-20 -mx-(--space-gutter) border-b border-line bg-paper px-(--space-gutter) py-3 transition-transform duration-200 ease-out data-stuck:translate-y-[calc(var(--header-offset)_-_4rem)]"
         >
-          <div className="flex gap-2 overflow-x-auto" role="group" aria-label="Filter by category">
+          <div data-lenis-prevent-horizontal className="flex gap-2 overflow-x-auto" role="group" aria-label="Filter by category">
             {[{ slug: "all", name: allLabel }, ...used].map((c) => (
               <button
                 key={c.slug}

@@ -53,7 +53,10 @@ export function MotionProvider({ intensity, children }: { intensity: number; chi
 
   useEffect(() => {
     if (intensity <= 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const instance = new Lenis({ lerp: 0.09, anchors: { offset: -64 }, autoToggle: true, stopInertiaOnNavigate: true });
+    // syncTouch: touch scrolling also runs through this frame loop, so the scrubbed hero (pin, arch,
+    // video) moves in step with the finger instead of lagging native iOS scroll by a frame.
+    // shortcut: Lenis notes syncTouch can be unstable on iOS < 16; drop it if those users report jumps.
+    const instance = new Lenis({ lerp: 0.09, syncTouch: true, anchors: { offset: -64 }, autoToggle: true, stopInertiaOnNavigate: true });
     lenis.current = instance;
     instance.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => instance.raf(time * 1000);

@@ -34,6 +34,7 @@ export function HorizontalScroll({ header, children, label, className = "" }: { 
       {header}
       <ul
         data-track
+        data-lenis-prevent-horizontal
         aria-label={label}
         className="container-page mt-10 flex snap-x snap-mandatory scroll-px-(--space-gutter) gap-5 overflow-x-auto pb-6 sm:gap-8 group-data-pinned/h:snap-none group-data-pinned/h:overflow-visible"
       >

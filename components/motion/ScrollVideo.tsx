@@ -133,6 +133,17 @@ export function ScrollVideo({ portrait, landscape, alt, insetPortrait, insetLand
     const showVideo = () => {
       v.style.opacity = "1";
       posters.forEach((p) => (p.style.visibility = "hidden"));
+      // Warm up the decoder now, so the first scroll doesn't pay its start-up cost (a visible hitch).
+      v.play()
+        .then(() => {
+          if (state.progress === 0) {
+            v.pause();
+            v.currentTime = 0;
+          }
+        })
+        .catch(() => {
+          canPlay = false;
+        });
     };
     v.addEventListener("loadeddata", showVideo, { once: true });
 

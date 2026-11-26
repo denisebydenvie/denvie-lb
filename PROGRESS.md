@@ -426,6 +426,27 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
     within 450 ms and gone 250 ms after closing, pressed scale 0.97. No overflow at
     390/768/1440, axe clean, hero trace unchanged.
 
+**Hero first-scroll stutter**
+- **Cause 1, measured:** when the header hid (~120 px into the hero), `useHideOnScroll` set
+  `--header-offset` on `<html>`, an inherited variable, so the whole page was re-styled. It
+  then read `offsetHeight`, forcing that work into the frame: a 27 ms forced style and
+  layout, giving a 33 ms frame on a 4× slower CPU. The variable is now set only on
+  `[data-follow-header]` elements (the shop filter bar), and the height is measured once.
+  The forced recalc is gone from the trace.
+- **Cause 2, real devices only:** the first `play()` spins up the hardware video decoder. It's
+  now warmed when the video loads (play, then pause at frame 0).
+- **Lenis + ScrollTrigger on touch:** Lenis `syncTouch: true`, so touch scrolling runs through
+  the same frame loop as ScrollTrigger and the hero transforms move in step with the finger
+  instead of trailing native iOS scroll. Horizontal rows keep native swipes via
+  `data-lenis-prevent-horizontal` (featured track, filter pills).
+- **Checks:**
+  - Touch swipe through the hero: p95 17 ms, 0 slow frames, video in sync.
+  - Featured row still swipes sideways.
+  - First second of scrolling: 0 slow frames on Mac at 2× and at 4× CPU; one remaining
+    33 ms frame on the phone at 4× CPU.
+  - Full regression suite passes.
+- **Risk:** Lenis notes `syncTouch` can be unstable on iOS < 16. **Needs an iPhone check.**
+
 **Next step:** Stage 5, Payload CMS + Neon + UploadThing. Read their current docs first.
 
 ## Stage 5: Payload CMS backend
