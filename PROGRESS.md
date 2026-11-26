@@ -478,6 +478,16 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
   `arches` and `film`.
 - **Not tested here:** real-device feel on iPhone Safari and Mac trackpad. Please try it.
 
+**Hero: real shop photos and footage only** (the AI Flow film and its stills are no longer used)
+- Arches, nearest first: dusk storefront with the Dénvie sign (`public/media/store/storefront-dusk.jpg`,
+  1800×2400 from the 3072×4096 Instagram original), red coat, daylight storefront, leather
+  shearling jacket, grey check coat, brown blazer (1320–1800 px wide).
+- Film in the last arch: `public/media/hero/shop-walk.mp4`, the owner in the shop interior, from
+  `client-assets/video/store-walk-Df96Mh6so7e.mp4` (6 s, H.264 CRF 24, no audio, 1.1 MB) +
+  WebP poster.
+- All from the client's Instagram: the client must confirm rights (see MANIFEST). The owner
+  appears in most of them.
+
 **Next step:** Stage 5, Payload CMS + Neon + UploadThing. Read their current docs first.
 
 ## Stage 5: Payload CMS backend

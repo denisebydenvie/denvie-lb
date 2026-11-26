@@ -94,20 +94,19 @@ export const siteConfig: SiteConfig = {
         titleLines: ["Denvie", "LB"],
         tagline: "Pieces you'll love, from our little shop in Koura.", // MOCK
         cta: { label: "Shop the collection", href: "/#shop" },
-        // Arches alternate the shop's own sharpest photos with stills from the AI mood film (Google Flow).
+        // Real photos and footage from the shop's Instagram (client must confirm rights, see MANIFEST).
         arches: [
-          { src: "/media/store/storefront-daylight.jpg", alt: "The Denvie LB storefront in Bsarma by day" },
-          { src: "/media/hero/arch-interior.jpg", alt: "Warm peach boutique with brass rails and a velvet ottoman" },
-          { src: "/media/products/plaid-shirt-dress/2.jpg", alt: "Plaid shirt dress" },
-          { src: "/media/hero/arch-rails.jpg", alt: "Black sparkle-tweed jacket beside a red coat on a brass rail" },
-          { src: "/media/lookbook/plaid-dress-storefront.jpg", alt: "Plaid dress worn outside the shop" },
-          { src: "/media/hero/arch-tweed.jpg", alt: "Close-up of black tweed with gold buttons" },
+          { src: "/media/store/storefront-dusk.jpg", alt: "The Dénvie storefront at dusk, its window dressed for the holidays" },
+          { src: "/media/lookbook/red-coat.jpg", alt: "Red double-breasted coat, styled in the shop" },
+          { src: "/media/store/storefront-daylight.jpg", alt: "Plaid dress outside the Denvie LB shop in Bsarma" },
+          { src: "/media/lookbook/leather-shearling-jacket.jpg", alt: "Black leather jacket with a shearling collar" },
+          { src: "/media/lookbook/grey-check-coat.jpg", alt: "Grey check coat in the boutique" },
+          { src: "/media/lookbook/brown-blazer.jpg", alt: "Brown double-breasted blazer" },
         ],
-        // AI-generated mood film (Google Flow, from client-assets/video/hero_9x16.mp4). It is not the real shop.
         film: {
-          src: "/media/hero/flow-9x16.mp4",
-          poster: "/media/hero/flow-9x16-poster.webp",
-          label: "A slow glide through an arched doorway into a warm peach boutique, ending on a black sparkle-tweed jacket",
+          src: "/media/hero/shop-walk.mp4",
+          poster: "/media/hero/shop-walk-poster.webp",
+          label: "Inside the Denvie LB boutique: warm peach walls, rails of coats and the velvet ottoman",
         },
       },
     },
