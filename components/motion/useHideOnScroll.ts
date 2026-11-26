@@ -21,11 +21,17 @@ export function useHideOnScroll(ref: RefObject<HTMLElement | null>, disabled = f
       const height = el.offsetHeight; // measured once, never inside the scroll frame
       const followers = document.querySelectorAll<HTMLElement>("[data-follow-header]");
       let hidden = false;
+      // Own direction tracking: a freshly created trigger reports "down" on its first update (it hid
+      // the header when the mobile menu closed, without any scroll).
+      let lastY = window.scrollY;
       const st = ScrollTrigger.create({
         start: 0,
         end: "max",
         onUpdate: (self) => {
-          const hide = self.direction === 1 && self.scroll() > 120;
+          const y = self.scroll();
+          if (y === lastY) return;
+          const hide = y > lastY && y > 120;
+          lastY = y;
           if (hide === hidden) return;
           hidden = hide;
           show(hide ? -100 : 0);
