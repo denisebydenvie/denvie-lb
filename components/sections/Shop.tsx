@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { ProductCard } from "@/components/ui/ProductCard";
-import { ProductDetails, type Commerce } from "@/components/ui/ProductDetails";
+import type { Commerce } from "@/components/ui/ProductDetails";
 import { formatPrice } from "@/lib/format";
 import type { Category, Product } from "@/lib/types";
 
@@ -20,12 +20,10 @@ export type ShopProps = {
   commerce: Commerce;
 };
 
-/** Shop grid with category filter and a quick-view drawer (native <dialog>). */
+/** Shop grid with a category filter; each card opens its product page. */
 export function Shop({ eyebrow, title, intro, allLabel, emptyText, products, categories, commerce }: ShopProps) {
   const [active, setActive] = useState<string>("all");
-  const [quick, setQuick] = useState<Product | null>(null);
   const [filtered, setFiltered] = useState(false); // after the first filter click, no scroll reveals
-  const dialog = useRef<HTMLDialogElement>(null);
   const sentinel = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
 
@@ -45,11 +43,6 @@ export function Shop({ eyebrow, title, intro, allLabel, emptyText, products, cat
   // Every 7th item is a large tile for rhythm, once there are enough items to fill around it,
   // but only when its photo is sharp enough to be shown that big (no upscaled 720p frames).
   const big = (i: number) => i % 7 === 0 && shown.length > 4 && (shown[i].photos[0]?.width ?? 0) >= 1200;
-
-  function openQuickView(p: Product) {
-    setQuick(p);
-    dialog.current?.showModal();
-  }
 
   return (
     <section id="shop" aria-labelledby="shop-title" className="py-(--space-section)">
@@ -102,7 +95,6 @@ export function Shop({ eyebrow, title, intro, allLabel, emptyText, products, cat
                       product={p}
                       price={formatPrice(p, commerce.currency)}
                       categoryName={nameOf(p.category)}
-                      onQuickView={() => openQuickView(p)}
                       fill={big(i)}
                       sizes={big(i) ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"}
                     />
@@ -121,22 +113,6 @@ export function Shop({ eyebrow, title, intro, allLabel, emptyText, products, cat
           </ul>
         )}
       </div>
-
-      <dialog
-        ref={dialog}
-        aria-label={quick ? `Quick view: ${quick.name}` : "Quick view"}
-        onClose={() => setQuick(null)}
-        onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
-        data-lenis-prevent
-        className="drawer m-0 mt-auto max-h-[92svh] w-full max-w-none overflow-y-auto bg-paper p-0 text-ink backdrop:bg-ink/50 md:mt-0 md:ml-auto md:h-svh md:max-h-none md:w-[min(56rem,92vw)]"
-      >
-        <div className="sticky top-0 z-10 flex justify-end bg-paper/95 p-3">
-          <button type="button" onClick={() => dialog.current?.close()} className="min-h-11 rounded-pill border border-line px-5 text-small font-semibold transition-[border-color,transform,scale] duration-(--dur-fast) hover:border-wine active:scale-[0.97]">
-            Close
-          </button>
-        </div>
-        <div className="px-(--space-gutter) pb-10">{quick && <ProductDetails product={quick} commerce={commerce} showPageLink />}</div>
-      </dialog>
     </section>
   );
 }

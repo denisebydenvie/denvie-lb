@@ -10,7 +10,6 @@ type Props = {
   product: Product;
   price: string;
   categoryName?: string;
-  onQuickView?: () => void;
   sizes?: string;
   /** Fill the grid cell height (for large tiles that span two rows). */
   fill?: boolean;
@@ -35,8 +34,8 @@ function rowOf(el: Element | null) {
   return null;
 }
 
-/** Product tile: hover swaps to the second photo; optional quick-view button. */
-export function ProductCard({ product, price, categoryName, onQuickView, sizes = "(min-width: 1024px) 25vw, 50vw", fill, mediaClassName = "", flight = "" }: Props) {
+/** Product tile: hover swaps to the second photo; the whole card opens the product page. */
+export function ProductCard({ product, price, categoryName, sizes = "(min-width: 1024px) 25vw, 50vw", fill, mediaClassName = "", flight = "" }: Props) {
   const [main, alt] = product.photos;
   // Named only once clicked: the same product can be on the rail and in the shop grid at once,
   // and two elements with one name would cancel the photo's flight to the product page.
@@ -74,15 +73,6 @@ export function ProductCard({ product, price, categoryName, onQuickView, sizes =
             />
           )}
           {out && <span className="eyebrow absolute top-3 left-3 rounded-pill bg-cream px-3 py-1 text-wine">{availabilityLabel.out_of_stock}</span>}
-          {onQuickView && (
-            <button
-              type="button"
-              onClick={onQuickView}
-              className="absolute inset-x-3 bottom-3 z-10 min-h-11 rounded-pill bg-cream/95 px-4 text-small font-semibold text-wine transition-[transform,scale,opacity,background-color] duration-(--dur-fast) ease-out hover:bg-cream active:scale-[0.97] focus-visible:translate-y-0 focus-visible:opacity-100 [@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100"
-            >
-              Quick view<span className="sr-only">: {product.name}</span>
-            </button>
-          )}
         </div>
       </ViewTransition>
       <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-3">

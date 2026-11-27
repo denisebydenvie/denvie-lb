@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useState, useSyncExternalStore, ViewTransition } from "react";
 import { buildEnquiry, type EnquiryConfig } from "@/lib/enquiry";
 import { availabilityLabel, formatPrice } from "@/lib/format";
@@ -11,9 +10,9 @@ import { Arrow, buttonClass } from "./ButtonLink";
 /** Everything a product view needs besides the product itself. Plain, serialisable data. */
 export type Commerce = { brand: string; currency: string; enquiry: EnquiryConfig; settings: SiteSettings };
 
-type Props = { product: Product; commerce: Commerce; headingLevel?: "h1" | "h2"; showPageLink?: boolean };
+type Props = { product: Product; commerce: Commerce; headingLevel?: "h1" | "h2" };
 
-export function ProductDetails({ product, commerce, headingLevel = "h2", showPageLink = false }: Props) {
+export function ProductDetails({ product, commerce, headingLevel = "h2" }: Props) {
   const [photo, setPhoto] = useState(0);
   const [size, setSize] = useState<string>();
   const [color, setColor] = useState<string | undefined>(product.colors.length === 1 ? product.colors[0] : undefined);
@@ -106,11 +105,6 @@ export function ProductDetails({ product, commerce, headingLevel = "h2", showPag
             <p className="text-small text-muted" aria-live="polite">
               {copied ? "Message copied. Paste it into the Instagram chat." : enquiry?.action === "whatsapp" ? "Opens WhatsApp with your size and colour filled in. No payment online." : null}
             </p>
-            {showPageLink && (
-              <Link href={`/shop/${product.slug}`} className="text-small font-semibold text-wine underline-offset-4 hover:underline">
-                View full details
-              </Link>
-            )}
           </div>
         </div>
       </ViewTransition>
