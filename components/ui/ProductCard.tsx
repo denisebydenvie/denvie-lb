@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useState, ViewTransition } from "react";
 import { availabilityLabel } from "@/lib/format";
 import type { Product } from "@/lib/types";
 
@@ -18,40 +21,45 @@ type Props = {
 /** Product tile: hover swaps to the second photo; optional quick-view button. */
 export function ProductCard({ product, price, categoryName, onQuickView, sizes = "(min-width: 1024px) 25vw, 50vw", fill, mediaClassName = "" }: Props) {
   const [main, alt] = product.photos;
+  // Named only once clicked: the same product can be on the rail and in the shop grid at once,
+  // and two elements with one name would cancel the photo's flight to the product page.
+  const [flying, setFlying] = useState(false);
   const out = product.availability === "out_of_stock";
   return (
     <article className="group relative flex h-full flex-col gap-3">
-      <div className={`relative overflow-hidden bg-peach ${fill ? "min-h-72 flex-1" : "aspect-[3/4]"} ${mediaClassName}`}>
-        {main && (
-          <Image src={main.src} alt={main.alt} fill sizes={sizes} quality={85} className="object-cover transition-transform duration-(--dur-image) ease-out motion-safe:group-hover:scale-[1.03]" />
-        )}
-        {alt && (
-          <Image
-            src={alt.src}
-            alt=""
-            fill
-            sizes={sizes}
-            quality={85}
-            className="object-cover transition-[clip-path] duration-300 ease-out [clip-path:inset(100%_0_0_0)] group-hover:[clip-path:inset(0_0_0_0)] group-focus-within:[clip-path:inset(0_0_0_0)]"
-          />
-        )}
-        {out && <span className="eyebrow absolute top-3 left-3 rounded-pill bg-cream px-3 py-1 text-wine">{availabilityLabel.out_of_stock}</span>}
-        {onQuickView && (
-          <button
-            type="button"
-            onClick={onQuickView}
-            className="absolute inset-x-3 bottom-3 z-10 min-h-11 rounded-pill bg-cream/95 px-4 text-small font-semibold text-wine transition-[transform,scale,opacity,background-color] duration-(--dur-fast) ease-out hover:bg-cream active:scale-[0.97] focus-visible:translate-y-0 focus-visible:opacity-100 [@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100"
-          >
-            Quick view<span className="sr-only">: {product.name}</span>
-          </button>
-        )}
-      </div>
+      <ViewTransition name={flying ? `product-${product.slug}` : undefined} share="morph" default="none">
+        <div className={`relative overflow-hidden bg-peach ${fill ? "min-h-72 flex-1" : "aspect-[3/4]"} ${mediaClassName}`}>
+          {main && (
+            <Image src={main.src} alt={main.alt} fill sizes={sizes} quality={85} className="object-cover transition-transform duration-(--dur-image) ease-out motion-safe:group-hover:scale-[1.03]" />
+          )}
+          {alt && (
+            <Image
+              src={alt.src}
+              alt=""
+              fill
+              sizes={sizes}
+              quality={85}
+              className="object-cover transition-[clip-path] duration-300 ease-out [clip-path:inset(100%_0_0_0)] group-hover:[clip-path:inset(0_0_0_0)] group-focus-within:[clip-path:inset(0_0_0_0)]"
+            />
+          )}
+          {out && <span className="eyebrow absolute top-3 left-3 rounded-pill bg-cream px-3 py-1 text-wine">{availabilityLabel.out_of_stock}</span>}
+          {onQuickView && (
+            <button
+              type="button"
+              onClick={onQuickView}
+              className="absolute inset-x-3 bottom-3 z-10 min-h-11 rounded-pill bg-cream/95 px-4 text-small font-semibold text-wine transition-[transform,scale,opacity,background-color] duration-(--dur-fast) ease-out hover:bg-cream active:scale-[0.97] focus-visible:translate-y-0 focus-visible:opacity-100 [@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100"
+            >
+              Quick view<span className="sr-only">: {product.name}</span>
+            </button>
+          )}
+        </div>
+      </ViewTransition>
       <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
         <div>
           {categoryName && <p className="eyebrow text-muted">{categoryName}</p>}
           <h3 className="text-h3 font-semibold">
             {/* Stretched link: its ::after covers the whole card, so the photo is clickable too. */}
-            <Link href={`/shop/${product.slug}`} className="underline-offset-4 group-hover:text-wine group-hover:underline after:absolute after:inset-0">
+            <Link href={`/shop/${product.slug}`} onClick={() => setFlying(true)} className="underline-offset-4 group-hover:text-wine group-hover:underline after:absolute after:inset-0">
               {product.name}
             </Link>
           </h3>

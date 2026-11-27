@@ -517,6 +517,12 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
   the image fails). The separate cut-out section was removed from the config; the generic
   `CutoutWord` component stays in the starter. Fill: `public/media/hero/title-fill.jpg` (1800px).
 
+- Product page transition (React 19.3 `<ViewTransition>`, no library): the clicked card's photo
+  flies into the product page's photo frame (`share="morph"`, 550 ms on the drawer curve) while
+  the page crossfades; the details slide up. The card names its photo only once clicked (the
+  same product can be on the rail and in the grid; duplicate names cancel a view transition).
+  Off under reduced motion. Browsers without the API just navigate normally.
+
 **Next step:** Stage 5, Payload CMS + Neon + UploadThing. Read their current docs first.
 
 ## Stage 5: Payload CMS backend

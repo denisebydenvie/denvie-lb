@@ -167,3 +167,30 @@
 html:has(dialog[open]) {
   overflow: hidden;
 }
+
+/* Page transitions (React <ViewTransition>): a clicked product photo flies into the product page
+   while the page crossfades, then the details slide up. */
+::view-transition-group(.morph) {
+  animation-duration: 550ms;
+  animation-timing-function: var(--ease-drawer);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 300ms;
+}
+::view-transition-new(.slide-up) {
+  animation: vt-slide-up 450ms var(--ease-out) 200ms both;
+}
+@keyframes vt-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

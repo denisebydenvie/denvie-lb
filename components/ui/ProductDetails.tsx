@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore, ViewTransition } from "react";
 import { buildEnquiry, type EnquiryConfig } from "@/lib/enquiry";
 import { availabilityLabel, formatPrice } from "@/lib/format";
 import type { Product, SiteSettings } from "@/lib/types";
@@ -20,14 +20,13 @@ export function ProductDetails({ product, commerce, headingLevel = "h2", showPag
   const [copied, setCopied] = useState(false);
   const Heading = headingLevel;
   const out = product.availability === "out_of_stock";
-  const origin = useSyncExternalStore(noop, () => window.location.origin, () => "");
-
-  const enquiry = buildEnquiry(
-    product,
-    { size, color, brand: commerce.brand, url: `${origin}/shop/${product.slug}` },
-    commerce.enquiry,
-    commerce.settings,
+  const origin = useSyncExternalStore(
+    noop,
+    () => window.location.origin,
+    () => "",
   );
+
+  const enquiry = buildEnquiry(product, { size, color, brand: commerce.brand, url: `${origin}/shop/${product.slug}` }, commerce.enquiry, commerce.settings);
 
   async function onEnquire() {
     if (!enquiry?.copyText) return;
@@ -42,19 +41,22 @@ export function ProductDetails({ product, commerce, headingLevel = "h2", showPag
   return (
     <div className="grid gap-8 md:grid-cols-2 md:gap-10">
       <div className="flex flex-col gap-3">
-        <div className="relative aspect-[3/4] overflow-hidden bg-peach">
-          {product.photos.map((p, i) => (
-            <Image
-              key={p.src}
-              src={p.src}
-              alt={p.alt}
-              fill
-              quality={85}
-              sizes="(min-width: 768px) 40vw, 100vw"
-              className={`object-cover transition-opacity duration-200 ease-out ${i === photo ? "opacity-100" : "opacity-0"}`}
-            />
-          ))}
-        </div>
+        {/* Same name as the clicked product card: the photo flies from the card into this frame. */}
+        <ViewTransition name={`product-${product.slug}`} share="morph" default="none">
+          <div className="relative aspect-[3/4] overflow-hidden bg-peach">
+            {product.photos.map((p, i) => (
+              <Image
+                key={p.src}
+                src={p.src}
+                alt={p.alt}
+                fill
+                quality={85}
+                sizes="(min-width: 768px) 40vw, 100vw"
+                className={`object-cover transition-opacity duration-200 ease-out ${i === photo ? "opacity-100" : "opacity-0"}`}
+              />
+            ))}
+          </div>
+        </ViewTransition>
         {product.photos.length > 1 && (
           <div className="flex gap-2" role="group" aria-label="Choose photo">
             {product.photos.map((p, i) => (
@@ -73,56 +75,45 @@ export function ProductDetails({ product, commerce, headingLevel = "h2", showPag
         )}
       </div>
 
-      <div className="flex flex-col gap-6">
-        <div className="flex flex-col gap-2">
-          <Heading className="font-display text-h2 text-wine">{product.name}</Heading>
-          <p className="text-h3 font-semibold">{formatPrice(product, commerce.currency)}</p>
-          <p className={`flex items-center gap-2 text-small ${out ? "text-wine" : "text-muted"}`}>
-            <span aria-hidden className={`size-2 rounded-full ${out ? "bg-wine" : product.availability === "low_stock" ? "bg-coral" : "bg-brass"}`} />
-            {availabilityLabel[product.availability]}
-          </p>
-        </div>
+      <ViewTransition enter="slide-up" default="none">
+        <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-2">
+            <Heading className="font-display text-h2 text-wine">{product.name}</Heading>
+            <p className="text-h3 font-semibold">{formatPrice(product, commerce.currency)}</p>
+            <p className={`flex items-center gap-2 text-small ${out ? "text-wine" : "text-muted"}`}>
+              <span aria-hidden className={`size-2 rounded-full ${out ? "bg-wine" : product.availability === "low_stock" ? "bg-coral" : "bg-brass"}`} />
+              {availabilityLabel[product.availability]}
+            </p>
+          </div>
 
-        <p className="text-body">{product.description}</p>
+          <p className="text-body">{product.description}</p>
 
-        {product.sizes.length > 0 && (
-          <Options legend="Size" options={product.sizes} value={size} onChange={setSize} />
-        )}
-        {product.colors.length > 0 && (
-          <Options legend="Colour" options={product.colors} value={color} onChange={setColor} />
-        )}
-        {product.materials && (
-          <p className="text-small text-muted">
-            <span className="font-semibold text-ink">Material:</span> {product.materials}
-          </p>
-        )}
-
-        <div className="flex flex-col gap-3">
-          {enquiry && (
-            <a
-              href={enquiry.href}
-              onClick={onEnquire}
-              {...(enquiry.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className={buttonClass(out ? "outline" : "primary")}
-            >
-              {enquiry.label}
-              <Arrow />
-            </a>
+          {product.sizes.length > 0 && <Options legend="Size" options={product.sizes} value={size} onChange={setSize} />}
+          {product.colors.length > 0 && <Options legend="Colour" options={product.colors} value={color} onChange={setColor} />}
+          {product.materials && (
+            <p className="text-small text-muted">
+              <span className="font-semibold text-ink">Material:</span> {product.materials}
+            </p>
           )}
-          <p className="text-small text-muted" aria-live="polite">
-            {copied
-              ? "Message copied. Paste it into the Instagram chat."
-              : enquiry?.action === "whatsapp"
-                ? "Opens WhatsApp with your size and colour filled in. No payment online."
-                : null}
-          </p>
-          {showPageLink && (
-            <Link href={`/shop/${product.slug}`} className="text-small font-semibold text-wine underline-offset-4 hover:underline">
-              View full details
-            </Link>
-          )}
+
+          <div className="flex flex-col gap-3">
+            {enquiry && (
+              <a href={enquiry.href} onClick={onEnquire} {...(enquiry.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={buttonClass(out ? "outline" : "primary")}>
+                {enquiry.label}
+                <Arrow />
+              </a>
+            )}
+            <p className="text-small text-muted" aria-live="polite">
+              {copied ? "Message copied. Paste it into the Instagram chat." : enquiry?.action === "whatsapp" ? "Opens WhatsApp with your size and colour filled in. No payment online." : null}
+            </p>
+            {showPageLink && (
+              <Link href={`/shop/${product.slug}`} className="text-small font-semibold text-wine underline-offset-4 hover:underline">
+                View full details
+              </Link>
+            )}
+          </div>
         </div>
-      </div>
+      </ViewTransition>
     </div>
   );
 }
