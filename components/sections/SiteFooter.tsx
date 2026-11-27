@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { formatHours } from "@/lib/hours";
 import type { Image as Img, SiteSettings } from "@/lib/types";
 
 export type SiteFooterProps = {
@@ -34,20 +35,33 @@ export function SiteFooter({ logo, nav, settings, smallPrint }: SiteFooterProps)
               </span>
             ))}
           </address>
-          <ul className="flex flex-col gap-2" aria-label="Find us">
-            {settings.socials.map((s) => (
-              <li key={s.url}>
-                <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-small font-semibold underline-offset-4 hover:text-peach hover:underline">
-                  {s.label} <span aria-hidden>↗</span>
+          <div className="flex flex-col gap-6">
+            <ul className="flex flex-col gap-2" aria-label="Find us">
+              {settings.socials.map((s) => (
+                <li key={s.url}>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-small font-semibold underline-offset-4 hover:text-peach hover:underline">
+                    {s.label} <span aria-hidden>↗</span>
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a href={settings.address.mapsUrl} target="_blank" rel="noopener noreferrer" className="text-small font-semibold underline-offset-4 hover:text-peach hover:underline">
+                  Location <span aria-hidden>↗</span>
                 </a>
               </li>
-            ))}
-            <li>
-              <a href={settings.address.mapsUrl} target="_blank" rel="noopener noreferrer" className="text-small font-semibold underline-offset-4 hover:text-peach hover:underline">
-                Location <span aria-hidden>↗</span>
-              </a>
-            </li>
-          </ul>
+            </ul>
+            <div className="flex flex-col gap-2">
+              <h2 className="eyebrow text-peach">Opening hours</h2>
+              <dl className="flex flex-col gap-1 text-small">
+                {settings.hours.map((h) => (
+                  <div key={h.label} className="flex justify-between gap-4">
+                    <dt>{h.label}</dt>
+                    <dd className="font-semibold">{formatHours(h)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
         </div>
 
         <p className="text-small text-peach">{smallPrint}</p>

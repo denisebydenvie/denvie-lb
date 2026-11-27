@@ -122,6 +122,16 @@ export const siteConfig: SiteConfig = {
       props: { title: "This season's favourites", cta: { label: "See everything", href: "/#shop" } },
     },
     {
+      id: "shop",
+      type: "shop",
+      props: {
+        title: "Shop the collection",
+        intro: "Pick a piece, choose your size and send us a message. We reply fast, and deliver.",
+        allLabel: "All",
+        emptyText: "Nothing here right now. New pieces land every week.",
+      },
+    },
+    {
       id: "story",
       type: "story",
       props: {
@@ -149,16 +159,6 @@ export const siteConfig: SiteConfig = {
           { value: 2, label: "years of Denvie LB" },
           { value: 1, label: "little shop, full of love" },
         ],
-      },
-    },
-    {
-      id: "shop",
-      type: "shop",
-      props: {
-        title: "Shop the collection",
-        intro: "Pick a piece, choose your size and send us a message. We reply fast, and deliver.",
-        allLabel: "All",
-        emptyText: "Nothing here right now. New pieces land every week.",
       },
     },
   ],
