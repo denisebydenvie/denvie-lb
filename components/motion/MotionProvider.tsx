@@ -88,16 +88,45 @@ export function MotionProvider({ intensity, children }: { intensity: number; chi
     fromHistory.current = false;
     const l = lenis.current;
     if (!l) return; // native scroll: the browser and Next.js restore it themselves
-    ScrollTrigger.refresh();
-    l.resize(); // Lenis caches the page height; without this it clamps to the previous page's
-    l.scrollTo(target, { immediate: true, force: true });
-    ScrollTrigger.update();
-    // Smoothed (scrubbed) animations would otherwise ease in from their start: jump them to the end.
-    // (getTween() is a quickTo-style function here; its tween hangs off `.tween`.)
-    ScrollTrigger.getAll().forEach((st) => {
-      const scrub = st.getTween() as unknown as { tween?: gsap.core.Tween; progress?: (p: number) => void } | undefined;
-      (scrub?.tween ?? scrub)?.progress?.(1);
-    });
+    const restore = () => {
+      ScrollTrigger.refresh();
+      l.resize(); // Lenis caches the page height; without this it clamps to the previous page's
+      l.scrollTo(target, { immediate: true, force: true });
+      ScrollTrigger.update();
+      // Smoothed (scrubbed) animations would otherwise ease in from their start: jump them to the end.
+      // (getTween() is a quickTo-style function here; its tween hangs off `.tween`.)
+      ScrollTrigger.getAll().forEach((st) => {
+        const scrub = st.getTween() as unknown as { tween?: gsap.core.Tween; progress?: (p: number) => void } | undefined;
+        (scrub?.tween ?? scrub)?.progress?.(1);
+      });
+    };
+    restore();
+    if (!target) return;
+    // The page may still be arriving (streamed, or compiled on demand in dev): until it is tall
+    // enough, the scroll gets clamped short. Re-apply for up to 3 s until it sticks; stop as soon as
+    // the user scrolls themselves, so this never fights them.
+    let id = 0;
+    let settled = 0;
+    const end = performance.now() + 3000;
+    const stop = () => {
+      cancelAnimationFrame(id);
+      window.removeEventListener("wheel", stop);
+      window.removeEventListener("touchstart", stop);
+      window.removeEventListener("keydown", stop);
+    };
+    const check = () => {
+      if (Math.abs(window.scrollY - target) > 2) {
+        settled = 0;
+        restore();
+      } else settled++;
+      if (settled < 10 && performance.now() < end) id = requestAnimationFrame(check);
+      else stop();
+    };
+    window.addEventListener("wheel", stop, { passive: true });
+    window.addEventListener("touchstart", stop, { passive: true });
+    window.addEventListener("keydown", stop);
+    id = requestAnimationFrame(check);
+    return stop;
   }, [pathname]);
 
   return <MotionContext value={{ intensity }}>{children}</MotionContext>;
