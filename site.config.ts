@@ -99,8 +99,6 @@ export const siteConfig: SiteConfig = {
         arches: [
           { src: "/media/store/storefront-dusk.jpg", alt: "The Dénvie storefront at dusk, its window dressed for the holidays" },
           { src: "/media/lookbook/red-coat.jpg", alt: "Red double-breasted coat, styled in the shop" },
-          { src: "/media/store/storefront-daylight.jpg", alt: "Plaid dress outside the Denvie LB shop in Bsarma" },
-          { src: "/media/lookbook/leather-shearling-jacket.jpg", alt: "Black leather jacket with a shearling collar" },
           { src: "/media/lookbook/grey-check-coat.jpg", alt: "Grey check coat in the boutique" },
           { src: "/media/lookbook/brown-blazer.jpg", alt: "Brown double-breasted blazer" },
         ],

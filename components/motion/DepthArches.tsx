@@ -12,7 +12,8 @@ type Props = {
   arches: Img[];
   /** Looping film in the last, centred arch (plays normally, never scrubbed). */
   film: { src: string; poster: string; label: string };
-  /** Scroll length while pinned, in % of viewport height (scaled by motion intensity). */
+  /** Scroll length while pinned, in % of viewport height (scaled by motion intensity).
+   *  Default: about 37% per arch, so fewer arches also means a shorter scroll. */
   length?: number;
   className?: string;
   /** Front 2D layer. Elements with data-depth-fade fade out as the walk starts. */
@@ -40,7 +41,7 @@ const fog = (z: number, film = false) => {
  *   only ever shrink with distance, so they stay sharp.
  * - Desktop mouse: the scene tilts slightly toward the pointer (rotation on a wrapper, also compositor-only).
  */
-export function DepthArches({ arches, film, length = 260, className = "", children }: Props) {
+export function DepthArches({ arches, film, length, className = "", children }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const depths = [...arches.map((_, i) => FIRST - i * GAP), FIRST - arches.length * GAP];
   const filmZ = depths[depths.length - 1];
@@ -73,7 +74,7 @@ export function DepthArches({ arches, film, length = 260, className = "", childr
     gsap
       .timeline({
         defaults: { ease: "none" },
-        scrollTrigger: { trigger: el, start: "top top", end: `+=${length * intensity}%`, pin: true, pinSpacing: true, scrub: true, anticipatePin: 1 },
+        scrollTrigger: { trigger: el, start: "top top", end: `+=${(length ?? 37 * (arches.length + 1)) * intensity}%`, pin: true, pinSpacing: true, scrub: true, anticipatePin: 1 },
       })
       .to(state, { walk: -filmZ + STOP, duration: 1, onUpdate: render }, 0)
       .to("[data-depth-fade]", { autoAlpha: 0, y: -30, duration: 0.14 }, 0);
