@@ -50,7 +50,8 @@ export function ProductCard({ product, price, categoryName, onQuickView, sizes =
         <div>
           {categoryName && <p className="eyebrow text-muted">{categoryName}</p>}
           <h3 className="text-h3 font-semibold">
-            <Link href={`/shop/${product.slug}`} className="underline-offset-4 hover:text-wine hover:underline">
+            {/* Stretched link: its ::after covers the whole card, so the photo is clickable too. */}
+            <Link href={`/shop/${product.slug}`} className="underline-offset-4 group-hover:text-wine group-hover:underline after:absolute after:inset-0">
               {product.name}
             </Link>
           </h3>
