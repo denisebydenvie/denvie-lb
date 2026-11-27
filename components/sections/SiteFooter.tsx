@@ -1,25 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
-import { SplitReveal } from "@/components/motion/SplitReveal";
 import type { Image as Img, SiteSettings } from "@/lib/types";
 
 export type SiteFooterProps = {
   logo: Img;
-  closingLine: string;
   nav: { label: string; href: string }[];
   settings: SiteSettings;
   smallPrint: string;
 };
 
-export function SiteFooter({ logo, closingLine, nav, settings, smallPrint }: SiteFooterProps) {
+export function SiteFooter({ logo, nav, settings, smallPrint }: SiteFooterProps) {
   return (
-    <footer className="on-dark bg-velvet pt-(--space-section) pb-10 text-cream">
+    // id="visit": the "Visit" menu link and "Visit us" product buttons land here (address + map).
+    <footer id="visit" className="on-dark scroll-mt-16 bg-velvet pt-16 pb-10 text-cream">
       <div className="container-page flex flex-col gap-16">
-        <SplitReveal as="p" className="max-w-4xl font-display text-h1">
-          {closingLine}
-        </SplitReveal>
-
-        <div className="grid gap-10 border-t border-line-light pt-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <Image src={logo.src} alt={logo.alt} width={180} height={55} className="h-12 w-auto" />
           <nav aria-label="Footer">
             <ul className="flex flex-col gap-2">
@@ -39,7 +34,7 @@ export function SiteFooter({ logo, closingLine, nav, settings, smallPrint }: Sit
               </span>
             ))}
           </address>
-          <ul className="flex flex-col gap-2" aria-label="Social media">
+          <ul className="flex flex-col gap-2" aria-label="Find us">
             {settings.socials.map((s) => (
               <li key={s.url}>
                 <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-small font-semibold underline-offset-4 hover:text-peach hover:underline">
@@ -47,6 +42,11 @@ export function SiteFooter({ logo, closingLine, nav, settings, smallPrint }: Sit
                 </a>
               </li>
             ))}
+            <li>
+              <a href={settings.address.mapsUrl} target="_blank" rel="noopener noreferrer" className="text-small font-semibold underline-offset-4 hover:text-peach hover:underline">
+                Location <span aria-hidden>↗</span>
+              </a>
+            </li>
           </ul>
         </div>
 

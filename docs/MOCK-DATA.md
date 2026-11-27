@@ -52,7 +52,6 @@ Legend:
 | Email | **Unknown**: hidden on the site until the client gives one (`content/settings.ts`) |
 | Tagline | **Mock** draft |
 | Brand description, story beats | **Mock** draft copy based on real captions |
-| Footer closing line, fabric-section line, cut-out word line | **Mock** draft (`site.config.ts`) |
 
 ## Media (`client-assets/`)
 

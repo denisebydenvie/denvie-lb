@@ -44,7 +44,7 @@ export type SiteConfig = {
   enquiry: EnquiryConfig;
   /** intensity: 0 = static site, 1 = full motion (scales parallax, scrub lengths, offsets). */
   motion: { intensity: number };
-  footer: { closingLine: string; smallPrint: string };
+  footer: { smallPrint: string };
   sections: SectionConfig[];
 };
 
@@ -79,11 +79,10 @@ export const siteConfig: SiteConfig = {
       none: "",
       restock: "Ask about restock",
     },
-    visitHref: "/#visit",
+    visitHref: "/#visit", // the footer (address + map link)
   },
   motion: { intensity: 1 },
   footer: {
-    closingLine: "Come say hi. The kettle's on and the mirrors are waiting.", // MOCK
     smallPrint: "© Denvie LB · Bsarma, El Koura, Lebanon",
   },
   sections: [
@@ -160,25 +159,6 @@ export const siteConfig: SiteConfig = {
         intro: "Pick a piece, choose your size and send us a message. We reply fast, and deliver.",
         allLabel: "All",
         emptyText: "Nothing here right now. New pieces land every week.",
-      },
-    },
-    {
-      id: "fabric",
-      type: "fabric",
-      props: {
-        line: "Sparkle tweed, soft knits, real shearling collars. Made to be touched.", // MOCK
-        caption: "Up close",
-        video: { src: "/media/video/fabric-tweed.mp4", poster: "/media/video/fabric-tweed-poster.jpg", label: "Close-up of black sparkle tweed and a red top on hangers" },
-      },
-    },
-    {
-      id: "visit",
-      type: "visit",
-      props: {
-        title: "Come try it on",
-        whatsappLabel: "Message us on WhatsApp",
-        mapLabel: "Open in Google Maps",
-        mapNote: "Bsarma main road",
       },
     },
   ],

@@ -35,7 +35,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <SiteFooter
           logo={{ src: brand.logo.onDark, alt: brand.logo.alt }}
-          closingLine={siteConfig.footer.closingLine}
           nav={siteConfig.nav}
           settings={settings}
           smallPrint={siteConfig.footer.smallPrint}

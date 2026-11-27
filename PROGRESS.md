@@ -530,6 +530,11 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
   scrubbed tweens are jumped to the end. Browser Back / iOS swipe-back still return instantly:
   React deliberately skips view transitions for popstate (the browser animates those itself).
 
+- Removed the fabric close-up ("Made to be touched") and Visit ("Come try it on") sections and
+  the footer closing line. The footer has `id="visit"` (menu "Visit" and "Visit us" product
+  buttons land there) and a "Location" Google Maps link under WhatsApp. Opening hours now appear
+  nowhere on the site (they lived in the Visit section).
+
 **Next step:** Stage 5, Payload CMS + Neon + UploadThing. Read their current docs first.
 
 ## Stage 5: Payload CMS backend
