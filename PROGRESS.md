@@ -512,6 +512,11 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
   Instagram search for hanger photos: 375 posts scraped (~$0.72); 343 Reels, 32 photo posts that
   are mostly supplier catalogue shots (not usable), so the rail uses the existing product photos.
 
+- The cut-out moved into the hero: "Denvie LB" is filled with the dusk window photo via
+  `background-clip: text` under a velvet tint (bright decals can't break the letters; wine text if
+  the image fails). The separate cut-out section was removed from the config; the generic
+  `CutoutWord` component stays in the starter. Fill: `public/media/hero/title-fill.jpg` (1800px).
+
 **Next step:** Stage 5, Payload CMS + Neon + UploadThing. Read their current docs first.
 
 ## Stage 5: Payload CMS backend

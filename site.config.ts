@@ -95,6 +95,7 @@ export const siteConfig: SiteConfig = {
         titleLines: ["Denvie", "LB"],
         tagline: "Pieces you'll love, from our little shop in Koura.", // MOCK
         cta: { label: "Shop the collection", href: "/#shop" },
+        titleFill: "/media/hero/title-fill.jpg", // the dusk storefront window (holiday decor: swap after the season)
         // Real photos and footage from the shop's Instagram (client must confirm rights, see MANIFEST).
         arches: [
           { src: "/media/store/storefront-dusk.jpg", alt: "The Dénvie storefront at dusk, its window dressed for the holidays" },
@@ -168,15 +169,6 @@ export const siteConfig: SiteConfig = {
         line: "Sparkle tweed, soft knits, real shearling collars. Made to be touched.", // MOCK
         caption: "Up close",
         video: { src: "/media/video/fabric-tweed.mp4", poster: "/media/video/fabric-tweed-poster.jpg", label: "Close-up of black sparkle tweed and a red top on hangers" },
-      },
-    },
-    {
-      id: "word",
-      type: "cutout",
-      props: {
-        word: "Denvie",
-        image: img("/media/store/storefront-dusk-wide.jpg", "The Denvie storefront at dusk"),
-        line: "One little shop on the Bsarma main road.", // MOCK
       },
     },
     {
