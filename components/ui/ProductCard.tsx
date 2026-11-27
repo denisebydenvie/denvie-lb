@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, ViewTransition } from "react";
+import { useEffect, useState, ViewTransition } from "react";
 import { availabilityLabel } from "@/lib/format";
 import type { Product } from "@/lib/types";
 
@@ -16,14 +16,27 @@ type Props = {
   fill?: boolean;
   /** Extra classes for the photo frame (e.g. a shadow when hung on a rail). */
   mediaClassName?: string;
+  /** Which list this card is in (e.g. "rail", "shop"), so Back flies the photo to the right copy. */
+  flight?: string;
 };
 
+// The card the photo flew out of. Module state survives client navigations, so on Back the same
+// card names its photo again and the product photo flies home into it.
+let lastFlight = "";
+
 /** Product tile: hover swaps to the second photo; optional quick-view button. */
-export function ProductCard({ product, price, categoryName, onQuickView, sizes = "(min-width: 1024px) 25vw, 50vw", fill, mediaClassName = "" }: Props) {
+export function ProductCard({ product, price, categoryName, onQuickView, sizes = "(min-width: 1024px) 25vw, 50vw", fill, mediaClassName = "", flight = "" }: Props) {
   const [main, alt] = product.photos;
   // Named only once clicked: the same product can be on the rail and in the shop grid at once,
   // and two elements with one name would cancel the photo's flight to the product page.
-  const [flying, setFlying] = useState(false);
+  const key = `${flight}:${product.slug}`;
+  const [flying, setFlying] = useState(() => lastFlight === key);
+  // Once home, drop the name so another copy of this product can fly next time.
+  useEffect(() => {
+    if (!flying) return;
+    const t = setTimeout(() => setFlying(false), 1500);
+    return () => clearTimeout(t);
+  }, [flying]);
   const out = product.availability === "out_of_stock";
   return (
     <article className="group relative flex h-full flex-col gap-3">
@@ -59,7 +72,10 @@ export function ProductCard({ product, price, categoryName, onQuickView, sizes =
           {categoryName && <p className="eyebrow text-muted">{categoryName}</p>}
           <h3 className="text-h3 font-semibold">
             {/* Stretched link: its ::after covers the whole card, so the photo is clickable too. */}
-            <Link href={`/shop/${product.slug}`} onClick={() => setFlying(true)} className="underline-offset-4 group-hover:text-wine group-hover:underline after:absolute after:inset-0">
+            <Link href={`/shop/${product.slug}`} onClick={() => {
+                lastFlight = key;
+                setFlying(true);
+              }} className="underline-offset-4 group-hover:text-wine group-hover:underline after:absolute after:inset-0">
               {product.name}
             </Link>
           </h3>

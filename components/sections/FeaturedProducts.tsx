@@ -48,6 +48,7 @@ export function FeaturedProducts({ eyebrow, title, cta, products }: FeaturedProd
             <div data-sway className="relative origin-[50%_6px] pt-12 will-change-transform">
               <Hanger />
               <ProductCard
+                flight="rail"
                 product={product}
                 price={price}
                 categoryName={categoryName}

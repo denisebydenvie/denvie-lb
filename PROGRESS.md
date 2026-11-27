@@ -523,6 +523,13 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
   same product can be on the rail and in the grid; duplicate names cancel a view transition).
   Off under reduced motion. Browsers without the API just navigate normally.
 
+- Fly-back: the product page has a "← Back" link (`data-back`): it returns to the saved scroll
+  position and the photo flies back into the card it came from (module-level `lastFlight` in
+  `ProductCard` remembers rail vs shop copy). Scroll is now restored in a layout effect
+  (`MotionProvider`) so the transition's "after" snapshot is taken at the right position, and
+  scrubbed tweens are jumped to the end. Browser Back / iOS swipe-back still return instantly:
+  React deliberately skips view transitions for popstate (the browser animates those itself).
+
 **Next step:** Stage 5, Payload CMS + Neon + UploadThing. Read their current docs first.
 
 ## Stage 5: Payload CMS backend

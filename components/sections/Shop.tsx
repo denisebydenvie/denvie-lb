@@ -98,6 +98,7 @@ export function Shop({ eyebrow, title, intro, allLabel, emptyText, products, cat
                 {(() => {
                   const card = (
                     <ProductCard
+                      flight="shop"
                       product={p}
                       price={formatPrice(p, commerce.currency)}
                       categoryName={nameOf(p.category)}

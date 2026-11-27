@@ -24,6 +24,10 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
 
   return (
     <div className="container-page flex flex-col gap-8 py-10 md:py-16">
+      {/* Back to where you were; the photo flies back into its card (browser Back skips the animation). */}
+      <Link href="/" data-back scroll={false} className="self-start text-small font-semibold text-wine underline-offset-4 hover:underline">
+        <span aria-hidden>←</span> Back
+      </Link>
       <nav aria-label="Breadcrumb" className="text-small text-muted">
         <ol className="flex flex-wrap gap-2">
           <li>

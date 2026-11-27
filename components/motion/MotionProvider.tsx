@@ -7,7 +7,7 @@ import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { usePathname } from "next/navigation";
-import { createContext, useContext, useEffect, useRef, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
@@ -38,7 +38,14 @@ export function MotionProvider({ intensity, children }: { intensity: number; chi
     // Save the position when navigation *starts* (link click, Back/Forward), before the next page
     // renders and the browser clamps the scroll to its height.
     const save = () => positions.current.set(prevPath.current, window.scrollY);
-    const onClick = (e: MouseEvent) => (e.target as Element | null)?.closest?.('a[href^="/"]') && save();
+    const onClick = (e: MouseEvent) => {
+      const link = (e.target as Element | null)?.closest?.('a[href^="/"]');
+      if (!link) return;
+      save();
+      // An in-page "Back" link (data-back) returns to the saved position like the browser's Back.
+      // Unlike browser Back, it's a normal navigation, so React plays the page transition with it.
+      if (link.hasAttribute("data-back")) fromHistory.current = true;
+    };
     const onPop = () => {
       save();
       fromHistory.current = true;
@@ -70,20 +77,27 @@ export function MotionProvider({ intensity, children }: { intensity: number; chi
     };
   }, [intensity]);
 
-  useEffect(() => {
+  // A layout effect, so the scroll is restored inside the same commit as the new page. The browser
+  // takes the "after" snapshot of a page transition right after it, and a photo flying back to its
+  // card must land where the card really is. The page's pins are made in child layout effects,
+  // which run before this one, so they can be measured here.
+  useLayoutEffect(() => {
     if (prevPath.current === pathname) return;
     prevPath.current = pathname;
     const target = fromHistory.current ? (positions.current.get(pathname) ?? 0) : 0;
     fromHistory.current = false;
     const l = lenis.current;
     if (!l) return; // native scroll: the browser and Next.js restore it themselves
-    // Wait a frame so the new page's ScrollTriggers (pins add height) exist, then measure and jump.
-    const id = requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
-      l.resize(); // Lenis caches the page height; without this it clamps to the previous page's
-      l.scrollTo(target, { immediate: true, force: true });
+    ScrollTrigger.refresh();
+    l.resize(); // Lenis caches the page height; without this it clamps to the previous page's
+    l.scrollTo(target, { immediate: true, force: true });
+    ScrollTrigger.update();
+    // Smoothed (scrubbed) animations would otherwise ease in from their start: jump them to the end.
+    // (getTween() is a quickTo-style function here; its tween hangs off `.tween`.)
+    ScrollTrigger.getAll().forEach((st) => {
+      const scrub = st.getTween() as unknown as { tween?: gsap.core.Tween; progress?: (p: number) => void } | undefined;
+      (scrub?.tween ?? scrub)?.progress?.(1);
     });
-    return () => cancelAnimationFrame(id);
   }, [pathname]);
 
   return <MotionContext value={{ intensity }}>{children}</MotionContext>;
