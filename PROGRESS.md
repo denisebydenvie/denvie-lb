@@ -498,6 +498,13 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
 - Mobile menu: renders beside the header (it collapsed on iOS inside the transformed header),
   curtain + staggered link animation; closing it no longer hides the header.
 
+- Cut-out "Denvie" letters (`components/sections/CutoutWord.tsx`, section `cutout` before Visit):
+  the word is real text, black on a paper box with `mix-blend-mode: lighten` over a photo, so
+  the photo only shows inside the letters. The photo drifts via `Parallax` (transform only):
+  phone at 4x CPU, 16 ms paint, 0 slow frames. Photo: `public/media/store/storefront-dusk-wide.jpg`,
+  a 2880px crop of the 3072px dusk storefront (holiday window: swap it after the season).
+  Idea borrowed from a template reel (SmartDuke "HALE"); built from scratch, no code copied.
+
 **Next step:** Stage 5, Payload CMS + Neon + UploadThing. Read their current docs first.
 
 ## Stage 5: Payload CMS backend

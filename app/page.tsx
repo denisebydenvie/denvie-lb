@@ -1,3 +1,4 @@
+import { CutoutWord } from "@/components/sections/CutoutWord";
 import { FabricMoment } from "@/components/sections/FabricMoment";
 import { FeaturedProducts } from "@/components/sections/FeaturedProducts";
 import { Hero } from "@/components/sections/Hero";
@@ -39,6 +40,8 @@ export default async function Home() {
         return <Lookbook {...section.props} />;
       case "newsletter":
         return <Newsletter {...section.props} />;
+      case "cutout":
+        return <CutoutWord {...section.props} />;
       case "visit":
         return <Visit {...section.props} settings={settings} />;
     }

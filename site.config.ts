@@ -3,6 +3,7 @@
 // read through lib/data. Copy marked MOCK is placeholder text (docs/MOCK-DATA.md).
 import type { FabricMomentProps } from "@/components/sections/FabricMoment";
 import type { FeaturedProductsProps } from "@/components/sections/FeaturedProducts";
+import type { CutoutWordProps } from "@/components/sections/CutoutWord";
 import type { HeroProps } from "@/components/sections/Hero";
 import type { LookbookProps } from "@/components/sections/Lookbook";
 import type { MarqueeProps } from "@/components/sections/Marquee";
@@ -22,6 +23,7 @@ export type SectionConfig = { id: string; enabled?: boolean } & (
   | { type: "fabric"; props: FabricMomentProps }
   | { type: "lookbook"; props: LookbookProps }
   | { type: "newsletter"; props: NewsletterProps }
+  | { type: "cutout"; props: CutoutWordProps }
   | { type: "visit"; props: Omit<VisitProps, "settings"> }
 );
 
@@ -166,6 +168,15 @@ export const siteConfig: SiteConfig = {
         line: "Sparkle tweed, soft knits, real shearling collars. Made to be touched.", // MOCK
         caption: "Up close",
         video: { src: "/media/video/fabric-tweed.mp4", poster: "/media/video/fabric-tweed-poster.jpg", label: "Close-up of black sparkle tweed and a red top on hangers" },
+      },
+    },
+    {
+      id: "word",
+      type: "cutout",
+      props: {
+        word: "Denvie",
+        image: img("/media/store/storefront-dusk-wide.jpg", "The Denvie storefront at dusk"),
+        line: "One little shop on the Bsarma main road.", // MOCK
       },
     },
     {
