@@ -505,6 +505,13 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
   a 2880px crop of the 3072px dusk storefront (holiday window: swap it after the season).
   Idea borrowed from a template reel (SmartDuke "HALE"); built from scratch, no code copied.
 
+- Clothing rail for "This season's favourites" (stand-in until Denise shoots pieces on hangers):
+  brass rail + SVG hanger per piece (`FeaturedProducts`), pieces sway with the rail's speed and
+  spring back (`HorizontalScroll`: `[data-sway]` children, rotation only, ticks only while on
+  screen via IntersectionObserver). Desktop 2x: 0 slow frames, 96 ms paint; phone 4x CPU: 0.
+  Instagram search for hanger photos: 375 posts scraped (~$0.72); 343 Reels, 32 photo posts that
+  are mostly supplier catalogue shots (not usable), so the rail uses the existing product photos.
+
 **Next step:** Stage 5, Payload CMS + Neon + UploadThing. Read their current docs first.
 
 ## Stage 5: Payload CMS backend

@@ -11,15 +11,17 @@ type Props = {
   sizes?: string;
   /** Fill the grid cell height (for large tiles that span two rows). */
   fill?: boolean;
+  /** Extra classes for the photo frame (e.g. a shadow when hung on a rail). */
+  mediaClassName?: string;
 };
 
 /** Product tile: hover swaps to the second photo; optional quick-view button. */
-export function ProductCard({ product, price, categoryName, onQuickView, sizes = "(min-width: 1024px) 25vw, 50vw", fill }: Props) {
+export function ProductCard({ product, price, categoryName, onQuickView, sizes = "(min-width: 1024px) 25vw, 50vw", fill, mediaClassName = "" }: Props) {
   const [main, alt] = product.photos;
   const out = product.availability === "out_of_stock";
   return (
     <article className="group relative flex h-full flex-col gap-3">
-      <div className={`relative overflow-hidden bg-peach ${fill ? "min-h-72 flex-1" : "aspect-[3/4]"}`}>
+      <div className={`relative overflow-hidden bg-peach ${fill ? "min-h-72 flex-1" : "aspect-[3/4]"} ${mediaClassName}`}>
         {main && (
           <Image src={main.src} alt={main.alt} fill sizes={sizes} quality={85} className="object-cover transition-transform duration-(--dur-image) ease-out motion-safe:group-hover:scale-[1.03]" />
         )}

@@ -29,6 +29,46 @@ export function HorizontalScroll({ header, children, label, className = "" }: { 
     { query: "(min-width: 768px)" },
   );
 
+  // Children marked [data-sway] swing like clothes on a rail when the track moves (all widths:
+  // pinned scroll on md+, native swipe below), and spring back when it stops. Rotation only.
+  useMotion(root, (intensity) => {
+    const el = root.current!;
+    const track = el.querySelector<HTMLElement>("[data-track]")!;
+    const items = gsap.utils.toArray<HTMLElement>("[data-sway]", el);
+    if (!items.length) return;
+    const swing = items.map((it) => gsap.quickTo(it, "rotation", { duration: 1.6, ease: "elastic.out(1, 0.3)" }));
+    const pos = () => ("pinned" in el.dataset ? window.scrollY : track.scrollLeft);
+    let last = pos();
+    let current = 0;
+    const tick = () => {
+      const p = pos();
+      // Moving the rail left makes the bottoms trail right (counter-clockwise).
+      const target = gsap.utils.clamp(-6, 6, -(p - last) * 0.3 * intensity);
+      last = p;
+      if (Math.abs(target - current) < 0.25) return;
+      current = target;
+      swing.forEach((to) => to(target));
+    };
+    // Tick only while on screen. An observer (not a ScrollTrigger) because it sees the real position
+    // during the pin and reports straight away when the section is already visible.
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        last = pos();
+        gsap.ticker.add(tick);
+      } else {
+        gsap.ticker.remove(tick);
+        current = 0;
+        swing.forEach((to) => to(0));
+      }
+    });
+    io.observe(el);
+    return () => {
+      gsap.ticker.remove(tick);
+      io.disconnect();
+      gsap.set(items, { rotation: 0 });
+    };
+  });
+
   return (
     <div ref={root} className={`group/h flex flex-col justify-center overflow-x-clip group-data-pinned/h:min-h-svh ${className}`}>
       {header}
