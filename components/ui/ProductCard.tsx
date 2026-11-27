@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState, ViewTransition } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, ViewTransition } from "react";
 import { availabilityLabel } from "@/lib/format";
 import type { Product } from "@/lib/types";
 
@@ -23,6 +23,17 @@ type Props = {
 // The card the photo flew out of. Module state survives client navigations, so on Back the same
 // card names its photo again and the product photo flies home into it.
 let lastFlight = "";
+// How far the card's sideways-scrolling row (e.g. the favourites rail on phones) was swiped.
+let lastFlightLeft = 0;
+
+/** The nearest ancestor that scrolls sideways by itself, if any. */
+function rowOf(el: Element | null) {
+  for (let n = el?.parentElement; n; n = n.parentElement) {
+    const x = getComputedStyle(n).overflowX;
+    if ((x === "auto" || x === "scroll") && n.scrollWidth > n.clientWidth) return n;
+  }
+  return null;
+}
 
 /** Product tile: hover swaps to the second photo; optional quick-view button. */
 export function ProductCard({ product, price, categoryName, onQuickView, sizes = "(min-width: 1024px) 25vw, 50vw", fill, mediaClassName = "", flight = "" }: Props) {
@@ -31,6 +42,13 @@ export function ProductCard({ product, price, categoryName, onQuickView, sizes =
   // and two elements with one name would cancel the photo's flight to the product page.
   const key = `${flight}:${product.slug}`;
   const [flying, setFlying] = useState(() => lastFlight === key);
+  const card = useRef<HTMLElement>(null);
+  // Coming back: put the row where it was swiped to, before the page transition's snapshot.
+  useLayoutEffect(() => {
+    const row = flying ? rowOf(card.current) : null;
+    if (row) row.scrollLeft = lastFlightLeft;
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the card mounts
+  }, []);
   // Once home, drop the name so another copy of this product can fly next time.
   useEffect(() => {
     if (!flying) return;
@@ -39,7 +57,7 @@ export function ProductCard({ product, price, categoryName, onQuickView, sizes =
   }, [flying]);
   const out = product.availability === "out_of_stock";
   return (
-    <article className="group relative flex h-full flex-col gap-3">
+    <article ref={card} className="group relative flex h-full flex-col gap-3">
       <ViewTransition name={flying ? `product-${product.slug}` : undefined} share="morph" default="none">
         <div className={`relative overflow-hidden bg-peach ${fill ? "min-h-72 flex-1" : "aspect-[3/4]"} ${mediaClassName}`}>
           {main && (
@@ -74,6 +92,7 @@ export function ProductCard({ product, price, categoryName, onQuickView, sizes =
             {/* Stretched link: its ::after covers the whole card, so the photo is clickable too. */}
             <Link href={`/shop/${product.slug}`} onClick={() => {
                 lastFlight = key;
+                lastFlightLeft = rowOf(card.current)?.scrollLeft ?? 0;
                 setFlying(true);
               }} className="underline-offset-4 group-hover:text-wine group-hover:underline after:absolute after:inset-0">
               {product.name}
