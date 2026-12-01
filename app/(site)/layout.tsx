@@ -4,8 +4,8 @@ import { SiteFooter } from "@/components/sections/SiteFooter";
 import { SiteHeader } from "@/components/sections/SiteHeader";
 import { getSiteSettings } from "@/lib/data";
 import { siteConfig } from "@/site.config";
-import { bodyFont, displayFont } from "./fonts";
-import "./globals.css";
+import { bodyFont, displayFont } from "../fonts";
+import "../globals.css";
 
 const { brand } = siteConfig;
 

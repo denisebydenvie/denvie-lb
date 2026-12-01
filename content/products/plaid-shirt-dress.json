@@ -1,0 +1,32 @@
+{
+  "name": "Plaid Shirt Dress",
+  "order": 10,
+  "category": "dresses",
+  "description": "A belted shirt dress in a crisp black-and-white check, with long sleeves and a soft flared skirt. Our 'one million look'. Wear it with loafers by day and heels by night.",
+  "price": 39,
+  "priceDisplay": "show",
+  "photos": [
+    "/media/products/plaid-shirt-dress/photos/0.jpg",
+    "/media/products/plaid-shirt-dress/photos/1.jpg"
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L"
+  ],
+  "colors": [
+    "Black & white check"
+  ],
+  "materials": "Woven cotton blend",
+  "availability": "in_stock",
+  "featured": true,
+  "enquiryAction": "instagram",
+  "mock": [
+    "price",
+    "sizes",
+    "availability",
+    "inferred: materials",
+    "inferred: description",
+    "enquiryAction set to instagram to demo a per-product override"
+  ]
+}

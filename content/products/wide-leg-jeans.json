@@ -1,0 +1,31 @@
+{
+  "name": "Wide-Leg Jeans",
+  "order": 90,
+  "category": "trousers-denim",
+  "description": "High-waisted wide-leg jeans with a relaxed, floor-skimming line. From our new denim collection, in sizes from XS to XL.",
+  "price": 32,
+  "priceDisplay": "show",
+  "photos": [
+    "/media/products/wide-leg-jeans/photos/0.jpg",
+    "/media/products/wide-leg-jeans/photos/1.jpg"
+  ],
+  "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "colors": [
+    "Light grey wash",
+    "Black"
+  ],
+  "materials": "Denim",
+  "availability": "in_stock",
+  "featured": false,
+  "enquiryAction": "default",
+  "mock": [
+    "price",
+    "availability"
+  ]
+}

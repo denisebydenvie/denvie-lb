@@ -1,4 +1,4 @@
-// Local content. Read ONLY through lib/data. From Stage 5 this moves to the CMS.
+// Migration source only (scripts/migrate-content.mts). The site reads content/*.json through lib/data.
 import type { Category } from "@/lib/types";
 
 export const categories: Category[] = [

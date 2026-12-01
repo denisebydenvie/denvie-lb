@@ -9,7 +9,7 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
 | 2 | Design direction (docs/DESIGN-DIRECTION.md) | approved |
 | 3 | Scaffold and pages (static, local content) | approved |
 | 4 | Scroll motion (Lenis, GSAP, pinned sections, hero sequence) | done (awaiting review) |
-| 5 | Keystatic CMS (swap lib/data to Keystatic; admin at /keystatic) | not started |
+| 5 | Keystatic CMS (swap lib/data to Keystatic; admin at /keystatic) | done (awaiting review) |
 | 6 | Accessibility, performance and polish | not started |
 ---
 
@@ -538,25 +538,85 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
 **Next step:** Stage 5, Keystatic CMS. Read the current Keystatic docs first.
 
 ## Stage 5: Keystatic CMS
-**Status:** not started
+**Status:** done (awaiting review)
 **CLIENT-PROMPT sections:** Product catalog management, Rules
 
 Decided 2026-12-01 (replaces Payload + Neon + UploadThing): free, one account (GitHub),
 no database or image service, changes versioned. Changes go live after a rebuild (~2-3 min).
 
-- `@keystatic/core` + `@keystatic/next` (checked: React 19 and Next >= 14 supported).
-  Admin route `/keystatic`; local storage mode in dev, GitHub mode in production.
-- Collections: products, categories; singleton: site settings. Content files under
-  `content/`, photos under `public/media/products/`.
-- Swap `lib/data` to Keystatic's reader API; same signatures and `lib/types`, so the
-  sections don't change.
-- One-time, re-runnable migration from `content/*.ts`; keep `mock` flags.
-- GitHub Action to compress new photos on push. `.env.example` with Keystatic's GitHub
-  app variables (no values). `CLIENT-GUIDE.md`.
-- Before starting: the repo should move to a GitHub account or org Denise owns (developer
-  invited), and the Keystatic GitHub app is created during setup. Secrets only in the
-  host's environment settings, never in the repo or chat.
-- Netlify: each save triggers a build, which counts against the plan's build allowance.
+**Built**
+- `@keystatic/core` 0.6.10 + `@keystatic/next` 5.0.5 (keystatic.com is blocked here, so I read
+  the docs source on GitHub and the package code). `sharp` is now a direct dependency (it was
+  already installed through Next).
+- `keystatic.config.ts`:
+  - **Products** (`content/products/<slug>.json`): name + web address, position, category
+    (relationship), description, price, price display, photos, sizes, colours, material,
+    stock, featured, enquiry action, custom message, "To confirm" notes (the `mock` flags).
+  - **Categories** (`content/categories/<slug>.json`): name, position.
+  - **Shop details** singleton (`content/settings.json`): contact, Instagram, address + map
+    position, time zone, opening hours (days as checkboxes), social links, "To confirm".
+  - Photos: `public/media/products/<slug>/photos/<n>.<ext>` (Keystatic's own naming).
+  - Storage: local in `next dev`; GitHub (`denisebydenvie/denvie-lb`) everywhere else, since
+    local mode has no login. `NEXT_PUBLIC_KEYSTATIC_STORAGE=github` switches dev to GitHub mode,
+    which is needed once to create the GitHub app (Keystatic only allows that in dev).
+- Admin: `app/keystatic` (own root layout, no site chrome, `noindex`) and
+  `app/api/keystatic/[...params]`. The handler is created on first request, so the site still
+  builds without the secrets; only `/api/keystatic` returns 500 until they're set.
+- The site moved into the `app/(site)` route group (no code changes) so the admin has its own
+  root layout.
+- `lib/data`: Keystatic reader, same signatures and `lib/types`. `'use cache'` with
+  `cacheLife({ revalidate: Infinity, expire: Infinity })`: pages stay fully static, because
+  content only changes through a commit + rebuild. Photo width/height are read with sharp
+  (the shop's large tile still needs them). Alt text is generated as before
+  ("<name>, front view" / "alternate view"), so there's no alt field to fill in.
+- `scripts/migrate-content.mts` (`node scripts/migrate-content.mts`): reads the Stage 3 data,
+  now in `scripts/seed/*.ts`, writes the JSON and moves photos to Keystatic's paths. It only
+  writes what's missing, so re-running never overwrites edits. Its output is byte-identical
+  to what Keystatic writes on save.
+- `.github/workflows/compress-photos.yml` + `scripts/compress-photos.mjs`: on a push touching
+  product photos, shrinks any photo over 2400px or 1 MB (or with EXIF rotation) to 2400px,
+  quality 82, same file name and format, and commits it back. Files that are already small
+  are never re-encoded. A 3072×4096 1.5 MB test photo became 0.5 MB.
+- `.env.example` (Keystatic's 4 variables + the dev switch, no values), `CLIENT-GUIDE.md`
+  (client how-to + developer one-time setup), `next.config.ts` `allowedDevOrigins:
+  ["127.0.0.1"]` (Keystatic's GitHub mode redirects there in dev).
+
+**Checks**
+- `tsc`, `eslint` and `next build` pass. All site routes are still static (○).
+- Before/after, both production builds side by side, at 1440 and 390 with reduced motion,
+  home + all 9 product pages: identical visible text, image list (alt, size, loaded), links
+  (only the port differs) and page heights, and **0 differing pixels** on all 20 full-page
+  screenshots. With motion on: same pins (3 desktop / 2 phone), product click works, no
+  console errors.
+- Admin (local mode, Playwright): opens, lists products, edits and saves a product, a category
+  and the shop details (the diff is just the edited line), uploads a 1.5 MB photo
+  (saved as `photos/2.jpg`). Dev pages show edits on refresh. Test edits were reverted.
+- GitHub mode in dev reaches "Log in with GitHub" with no errors. The real login, GitHub saves
+  and the Action were **not** run (no GitHub app exists yet, and the Action only runs on
+  GitHub).
+
+**Decisions**
+- Products got a **Position** field (10, 20, 30…). Keystatic lists entries by slug, and the shop
+  order matters (the first item gets the large tile).
+- The Action commits the compressed photo, which triggers a second build on the host for photo
+  saves. Adding `[skip netlify]` to its commit message would avoid that, at the cost of the
+  live site keeping the large original until the next save.
+- `scripts/seed/*.ts` stays as the migration source; the site no longer reads it.
+
+**Known issues**
+- **Setup needed before the client can log in** (CLIENT-GUIDE.md, "For the developer"): repo
+  ownership, create the GitHub app, add the callback URL, copy 4 variables to the host.
+- The original photo stays in Git history even after the Action shrinks it (the repo still
+  grows by the upload size). Fine at this catalog size.
+- The category dropdown and photo list show slugs/file names (`dresses`, `photos/0.jpg`), not
+  names or thumbnails: Keystatic limitations.
+- Stage 4 is still marked "done (awaiting review)".
+
+**Hardcoded, could become configurable:** the repo name and admin brand name in
+`keystatic.config.ts`; the 2400px / 1 MB / quality 82 limits in `compress-photos.mjs`; the
+generated alt-text wording in `lib/data`.
+
+**Next step:** your review of Stage 5, then the one-time GitHub setup. After that, Stage 6.
 
 ## Stage 6: Accessibility, performance and polish
 **Status:** not started

@@ -1,8 +1,8 @@
 # Mock and placeholder data to replace
 
 Everything here is temporary. Replace it with real data from the client, mostly through
-`/admin` once the CMS exists (Stage 5). Per-field markers also live in
-`content/products.ts` and `content/settings.ts` (`mock` arrays). Mock copy in
+`/keystatic` (Stage 5). Per-field markers also live in each product's and the shop details'
+"To confirm" list (`mock` in `content/products/*.json` and `content/settings.json`). Mock copy in
 `site.config.ts` is marked `// MOCK`.
 
 Legend:
@@ -10,7 +10,7 @@ Legend:
 - **Inferred:** a guess from photos or captions.
 - **Mock:** invented placeholder.
 
-## Products (`content/products.ts`): 9 starter items
+## Products (`content/products/*.json`): 9 starter items
 
 | Product | Real | Inferred | Mock |
 |---|---|---|---|
@@ -37,7 +37,7 @@ Legend:
 - **Categories:** the seven categories are derived from the Instagram content and need
   the client's confirmation.
 
-## Site content (`content/settings.ts` + `site.config.ts`)
+## Site content (`content/settings.json` + `site.config.ts`)
 
 | Field | Status |
 |---|---|
@@ -49,7 +49,7 @@ Legend:
 | Counter "2 years" | Inferred (caption "two years", founding year not confirmed) |
 | Hours 10:00–19:00 | Real (bio). **Days are mock** (Mon–Sat open, Sunday closed) |
 | Delivery "across Lebanon" | Mock (bio only says "Delivery available") |
-| Email | **Unknown**: hidden on the site until the client gives one (`content/settings.ts`) |
+| Email | **Unknown**: hidden on the site until the client gives one (`content/settings.json`) |
 | Tagline | **Mock** draft |
 | Brand description, story beats | **Mock** draft copy based on real captions |
 
@@ -62,7 +62,7 @@ Legend:
 | Hero / OG still | `photos/store/storefront-daylight-4-landscape-crop.jpg`, 3072×1728 sign crop from a 3072×4096 photo | Real (Instagram photo) |
 | Non-seasonal storefront | `photos/store/storefront-daylight-1..4-*.jpg`, 3072×4096 daylight carousel | Real (Instagram photo) |
 | Fabric close-ups | Video: `fabric-black-tweed`, `fabric-blue-tweed`, `fabric-black-satin`, `fabric-shearling`. Stills: tweed, satin, shearling lining, coat buttons | Real, but 720p handheld |
-| Product photos (2 angles each) | `products/<slug>/1.jpg, 2.jpg` | Real, but most are 720×1280 Reel frames with a person. Plaid dress is 3072×4096 |
+| Product photos (2 angles each) | `products/<slug>/photos/0.jpg, 1.jpg` | Real, but most are 720×1280 Reel frames with a person. Plaid dress is 3072×4096 |
 
 ## Still needs the client (can't be extracted or mocked)
 - **Rights and consent** for the Instagram media, and for every person shown,
