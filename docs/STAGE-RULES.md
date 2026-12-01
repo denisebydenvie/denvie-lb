@@ -9,8 +9,8 @@ This project is built in stages, each in a fresh session. These rules apply to e
 
 ## During a stage
 - Do only the requested stage. Never start the next one.
-- Read the current docs for a library before using it: Payload, Neon, UploadThing,
-  GSAP, Lenis, Next.js, Tailwind, and anything else. Don't rely on memory.
+- Read the current docs for a library before using it: Keystatic, GSAP, Lenis,
+  Next.js, Tailwind, and anything else. Don't rely on memory.
 - Follow ponytail's approach: the simplest working solution, reuse existing code and
   libraries, no unnecessary abstractions, small components, flat structure.
 - Respect the "Keep it extractable" section of `docs/CLIENT-PROMPT.md`:

@@ -1,5 +1,5 @@
 // Brand-specific module: VIP list sign-up. Front-end only for now.
-// Replace the body of this ONE function to connect a real provider (or a Payload collection).
+// Replace the body of this ONE function to connect a real provider (the VIP section is currently removed from the page).
 
 export type SubscribeResult = { ok: true } | { ok: false; error: string };
 

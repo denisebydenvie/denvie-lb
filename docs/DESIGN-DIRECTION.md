@@ -136,7 +136,7 @@ SiteSettings global (Stage 4), seeded from the brief.
 - `motion`: intensity (0–1), hero mode ("sequence" | "video" | "image"),
   hero layout ("framed" | "fullbleed")
 
-**CMS SiteSettings (client-editable)**
+**CMS site settings (client-editable in Keystatic)**
 - `contact`: whatsapp (E.164 format), phone, email
 - `address`: lines, geo { lat, lng }, plus code, mapsUrl
 - `hours`: list of { days, open, close }
@@ -165,4 +165,4 @@ Everything else has a stand-in, listed in `docs/MOCK-DATA.md`. These can't be mo
 1. **Rights and consent** for the Instagram media and for every person shown (models in
    the red dress, satin dress and jeans photos).
 2. **Confirmation of the mock values** before launch: prices, sizes, stock, opening days,
-   email and copy. The client can edit all of these in `/admin`.
+   email and copy. The client can edit all of these in `/keystatic`.

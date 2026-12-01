@@ -1,5 +1,5 @@
 // The ONLY way the app reads content. Pages call these, then pass plain props to components.
-// Stage 5 swaps the source below from local /content files to Payload; the signatures stay.
+// Stage 5 swaps the source below from local /content files to Keystatic; the signatures stay.
 import { categories } from "@/content/categories";
 import { products } from "@/content/products";
 import { settings } from "@/content/settings";

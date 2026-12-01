@@ -13,7 +13,7 @@ in El Koura, Lebanon. It should be easy to extract later into a reusable multi-c
 - `brand-brief.md`: derived brand, palette, fonts, tone, catalog, open questions (Stage 1)
 - `client-assets/` + `client-assets/MANIFEST.md`: downloaded assets and rights status (Stage 1)
 - `docs/DESIGN-DIRECTION.md`: tokens, section layouts, motion, config shape, enquiry flow (Stage 2)
-- `CLIENT-GUIDE.md`: plain-language CMS guide for the client (Stage 5)
+- `CLIENT-GUIDE.md`: plain-language Keystatic guide for the client (Stage 5)
 - `.env.example`: required environment variables, with no values
 
 ## Code map (Stage 3)
@@ -27,8 +27,9 @@ in El Koura, Lebanon. It should be easy to extract later into a reusable multi-c
 - Next.js 16 docs are bundled in `node_modules/next/dist/docs/`; see `AGENTS.md`.
 
 ## Stack
-Next.js (App Router, TS) · Tailwind · GSAP + ScrollTrigger · Lenis · Payload CMS v3 ·
-Neon Postgres (pooled) · UploadThing. Read current docs before using any of them.
+Next.js (App Router, TS) · Tailwind · GSAP + ScrollTrigger · Lenis · Keystatic (Git-based
+CMS, admin at `/keystatic`, content and photos stored in the repo). Read current docs before
+using any of them. (Keystatic replaced Payload + Neon + UploadThing on 2026-12-01.)
 
 ## Non-negotiables
 - Do one stage per session. Never start the next stage.

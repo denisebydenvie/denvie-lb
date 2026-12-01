@@ -9,7 +9,7 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
 | 2 | Design direction (docs/DESIGN-DIRECTION.md) | approved |
 | 3 | Scaffold and pages (static, local content) | approved |
 | 4 | Scroll motion (Lenis, GSAP, pinned sections, hero sequence) | done (awaiting review) |
-| 5 | Payload CMS + Neon + UploadThing (swap lib/data to the CMS) | not started |
+| 5 | Keystatic CMS (swap lib/data to Keystatic; admin at /keystatic) | not started |
 | 6 | Accessibility, performance and polish | not started |
 ---
 
@@ -174,7 +174,7 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
   pinned yet.
 - Product photos are 720p Reel frames (see `docs/MOCK-DATA.md`).
 - Media is duplicated: `client-assets/` holds the originals and `public/media` the
-  served copies. Stage 5 moves the served copies to UploadThing.
+  served copies. (Stage 5 now keeps photos in the repo, managed through Keystatic.)
 - Hero copy and story copy are mock.
 
 **Next step:** Stage 4, scroll motion. Read the current GSAP and Lenis docs first.
@@ -535,19 +535,28 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
   buttons land there) and a "Location" Google Maps link under WhatsApp. Opening hours now appear
   nowhere on the site (they lived in the Visit section).
 
-**Next step:** Stage 5, Payload CMS + Neon + UploadThing. Read their current docs first.
+**Next step:** Stage 5, Keystatic CMS. Read the current Keystatic docs first.
 
-## Stage 5: Payload CMS backend
+## Stage 5: Keystatic CMS
 **Status:** not started
 **CLIENT-PROMPT sections:** Product catalog management, Rules
 
-- Payload v3 in the Next.js app, Neon Postgres (pooled connection) via `@payloadcms/db-postgres`.
-- `@payloadcms/storage-uploadthing`, with the UploadThing domain in `next.config`.
-- Collections: Product, Category, Media; global SiteSettings; restricted editor role.
-- Swap `lib/data` to Payload (`use cache` + `cacheTag`). afterChange hooks call
-  `revalidateTag`.
-- Idempotent seed from `content/*.ts` + `client-assets/`; flag products with `mock`
-  fields. `CLIENT-GUIDE.md`.
+Decided 2026-12-01 (replaces Payload + Neon + UploadThing): free, one account (GitHub),
+no database or image service, changes versioned. Changes go live after a rebuild (~2-3 min).
+
+- `@keystatic/core` + `@keystatic/next` (checked: React 19 and Next >= 14 supported).
+  Admin route `/keystatic`; local storage mode in dev, GitHub mode in production.
+- Collections: products, categories; singleton: site settings. Content files under
+  `content/`, photos under `public/media/products/`.
+- Swap `lib/data` to Keystatic's reader API; same signatures and `lib/types`, so the
+  sections don't change.
+- One-time, re-runnable migration from `content/*.ts`; keep `mock` flags.
+- GitHub Action to compress new photos on push. `.env.example` with Keystatic's GitHub
+  app variables (no values). `CLIENT-GUIDE.md`.
+- Before starting: the repo should move to a GitHub account or org Denise owns (developer
+  invited), and the Keystatic GitHub app is created during setup. Secrets only in the
+  host's environment settings, never in the repo or chat.
+- Netlify: each save triggers a build, which counts against the plan's build allowance.
 
 ## Stage 6: Accessibility, performance and polish
 **Status:** not started
@@ -560,9 +569,8 @@ Status values: `not started` · `in progress` · `done (awaiting review)` · `ap
 ## Hardcoded values that should become configurable
 - **Language:** English only (`siteConfig.locale`). It should become a real option in
   the multi-client starter.
-- **UI strings inside components:** "Quick view", "Close", "Material:", "Address",
-  "Opening hours", "Contact", "Open now / Closed now", "Joining…", "Show photo N",
-  "View full details", the availability labels (`lib/format.ts`) and the hint texts in
+- **UI strings inside components:** "Back", "Material:", "Opening hours", "Location",
+  "Show photo N", the availability labels (`lib/format.ts`) and the hint texts in
   ProductDetails. They're generic, but they should move to a `ui` strings block in the
   config for other languages and clients.
 - **Phone number format:** the regex in `Visit.tsx` assumes Lebanese numbers.

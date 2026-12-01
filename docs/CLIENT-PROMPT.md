@@ -77,32 +77,46 @@ confirmation.
 - Use images and video from ./client-assets/. Where an asset is missing or too
   low-resolution for its slot (especially the hero), use a clearly marked
   placeholder and list it for replacement.
-- Before using Payload, Neon, UploadThing, GSAP, or Lenis, read their current docs
+- Before using Keystatic, GSAP, or Lenis, read their current docs
   rather than relying on memory, since APIs change between versions.
  
 ## Product catalog management
-- Use Payload CMS (v3, inside the Next.js app) with Neon Postgres via
-  @payloadcms/db-postgres (use the pooled connection string).
-- Use @payloadcms/storage-uploadthing for media uploads. Store the UploadThing
-  token in an environment variable only.
-- Use Next.js <Image> for all CMS images, with the UploadThing domain
-  configured in next.config.
-- Define collections: Product (name, description, price, category, photos,
-  sizes, colors, materials, availability/stock status, featured flag),
-  Category (name, order), Media, and a SiteSettings global (hours, contact,
-  social links).
-- Write a seed script that loads the catalog extracted during discovery and
-  uploads the downloaded photos from ./client-assets/ to the media collection.
-  Flag uncertain prices or sizes for the client to confirm. It must be safe to
-  re-run without creating duplicates.
-- Use on-demand revalidation (afterChange hooks) so published changes appear
-  within seconds.
-- Create a restricted editor role for the client so they can manage product
-  content but not system settings or users.
-- Create CLIENT-GUIDE.md explaining, in plain language, how to log in,
-  add or edit a product, upload a photo, and mark an item out of stock.
-- Provide a .env.example listing every required variable with no real values.
- 
+> **Updated 2026-12-01:** Keystatic (a Git-based CMS) replaces the original plan of
+> Payload CMS v3 + Neon Postgres + UploadThing. Why: free forever, one account (GitHub)
+> instead of three, no database or image service to run, and every change is versioned and
+> reversible. Trade-off accepted: a saved change goes live after a site rebuild (~2-3 min),
+> not instantly. Payload can still be swapped in later behind `lib/data` if the client
+> outgrows this.
+
+- Use Keystatic (`@keystatic/core` + `@keystatic/next`) inside the Next.js app, with the
+  admin UI at `/keystatic`. Use GitHub storage mode in production (the client logs in
+  with GitHub) and local storage mode in development.
+- Content is stored as files in the repo (e.g. `content/`), and photos are committed to
+  the repo (e.g. `public/media/products/`). No database, no external image service.
+- Use Next.js <Image> for all content images (served resized by the image optimizer).
+- Define collections: Product (name, description, price, price display, category,
+  photos, sizes, colors, materials, availability/stock status, featured flag, enquiry
+  action), Category (name, order), and a Site settings singleton (hours, contact,
+  address, social links).
+- Read content only through `lib/data` (Keystatic's reader API), keeping its function
+  signatures, so no section component changes.
+- Migrate the current catalog (`content/*.ts` and the photos in `public/media/`) into
+  Keystatic's files with a one-time script that is safe to re-run. Keep the flags for
+  uncertain prices or sizes for the client to confirm.
+- Publishing: each save in `/keystatic` commits to the repo, which triggers a rebuild on
+  the host. No revalidation hooks are needed.
+- Keep the repo small: compress photos added through the admin (e.g. a free GitHub
+  Action that optimizes new images on push), since phone photos are 3-5 MB each.
+- Ownership and access: the repo should live under a GitHub account or organization the
+  client owns, with the developer as a member. Saving requires write access to the
+  repo, so there is no separate restricted editor role: Keystatic's UI only edits
+  content, and Git history makes every change reversible.
+- Create CLIENT-GUIDE.md explaining, in plain language, how to log in, add or edit a
+  product, upload a photo, mark an item out of stock, and how long a change takes to
+  appear.
+- Provide a .env.example listing every required variable (Keystatic's GitHub app
+  variables) with no real values.
+
 ## Keep it extractable
 - Put all brand values (colors, fonts, radii, motion intensity) in CSS
   variables / a single tokens file, never hardcoded in components.
