@@ -1,0 +1,30 @@
+{
+  "name": "Leaf Print Sweatshirt Set",
+  "order": 60,
+  "category": "sets",
+  "description": "A relaxed cotton sweatshirt with a gold-tone leaf print, paired with matching joggers. Available in big sizes.",
+  "price": 35,
+  "priceDisplay": "show",
+  "photos": [
+    "/media/products/leaf-print-sweatshirt-set/photos/0.jpg",
+    "/media/products/leaf-print-sweatshirt-set/photos/1.jpg"
+  ],
+  "sizes": [
+    "XL",
+    "2XL",
+    "3XL"
+  ],
+  "colors": [
+    "Black / gold"
+  ],
+  "materials": "Cotton",
+  "availability": "out_of_stock",
+  "featured": false,
+  "enquiryAction": "default",
+  "mock": [
+    "sizes (the sticker only says 'Big size')",
+    "availability",
+    "inferred: price (the caption says '35$' but may refer to another item in the Reel)",
+    "availability set to out_of_stock to demo the restock enquiry"
+  ]
+}

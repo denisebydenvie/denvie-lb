@@ -1,4 +1,4 @@
-// Local content. Read ONLY through lib/data. From Stage 5 this becomes the CMS SiteSettings global.
+// Migration source only (scripts/migrate-content.mts). The site reads content/*.json through lib/data.
 import type { SiteSettings } from "@/lib/types";
 
 export const settings: SiteSettings = {

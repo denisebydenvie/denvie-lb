@@ -1,0 +1,30 @@
+{
+  "name": "Faux Leather Jacket with Shearling Collar",
+  "order": 80,
+  "category": "coats-jackets",
+  "description": "A black faux-leather jacket with a cosy cream shearling collar and lining. Easy to throw on over denim.",
+  "price": 65,
+  "priceDisplay": "show",
+  "photos": [
+    "/media/products/shearling-collar-leather-jacket/photos/0.jpg",
+    "/media/products/shearling-collar-leather-jacket/photos/1.jpg"
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L"
+  ],
+  "colors": [
+    "Black / cream"
+  ],
+  "materials": "Faux leather, faux shearling",
+  "availability": "in_stock",
+  "featured": true,
+  "enquiryAction": "default",
+  "mock": [
+    "price",
+    "sizes",
+    "availability",
+    "inferred: materials (could be real leather or shearling)"
+  ]
+}

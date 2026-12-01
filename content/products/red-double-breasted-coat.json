@@ -1,0 +1,30 @@
+{
+  "name": "Red Double-Breasted Coat",
+  "order": 70,
+  "category": "coats-jackets",
+  "description": "A statement red coat with gold buttons and a sharp double-breasted cut. The piece that brightens every winter outfit.",
+  "price": 69,
+  "priceDisplay": "show",
+  "photos": [
+    "/media/products/red-double-breasted-coat/photos/0.jpg",
+    "/media/products/red-double-breasted-coat/photos/1.jpg"
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L"
+  ],
+  "colors": [
+    "Red"
+  ],
+  "materials": "Wool blend",
+  "availability": "in_stock",
+  "featured": true,
+  "enquiryAction": "default",
+  "mock": [
+    "price",
+    "sizes",
+    "availability",
+    "materials"
+  ]
+}

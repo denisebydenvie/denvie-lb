@@ -1,4 +1,4 @@
-// Local content. Read ONLY through lib/data. From Stage 5 this moves to the CMS.
+// Migration source only (scripts/migrate-content.mts). The site reads content/*.json through lib/data.
 // `mock` lists placeholder fields (see docs/MOCK-DATA.md). Source: Instagram @denvie_lb.
 import type { Product } from "@/lib/types";
 

@@ -13,13 +13,18 @@ in El Koura, Lebanon. It should be easy to extract later into a reusable multi-c
 - `brand-brief.md`: derived brand, palette, fonts, tone, catalog, open questions (Stage 1)
 - `client-assets/` + `client-assets/MANIFEST.md`: downloaded assets and rights status (Stage 1)
 - `docs/DESIGN-DIRECTION.md`: tokens, section layouts, motion, config shape, enquiry flow (Stage 2)
-- `CLIENT-GUIDE.md`: plain-language Keystatic guide for the client (Stage 5)
+- `CLIENT-GUIDE.md`: plain-language Keystatic guide for the client, plus one-time setup (Stage 5)
 - `.env.example`: required environment variables, with no values
 
 ## Code map (Stage 3)
 - `app/tokens.css`: ALL brand values (Tailwind `@theme`). `app/fonts.ts`: brand fonts.
 - `site.config.ts`: typed client config (brand, nav, enquiry, motion, ordered sections + copy).
-- `content/*.ts`: local content. Read ONLY via `lib/data` (an ESLint rule enforces this).
+- `keystatic.config.ts`: CMS schema (products, categories, `settings` singleton). Admin at `/keystatic`
+  (`app/keystatic`, API `app/api/keystatic`); the site lives in the `app/(site)` route group.
+- `content/**/*.json`: Keystatic's files. Read ONLY via `lib/data` (Keystatic reader; an ESLint rule
+  enforces this). Photos in `public/media/products/<slug>/photos/<n>.<ext>`.
+- `scripts/migrate-content.mts` (+ `scripts/seed/`): re-runnable Stage 3 → Keystatic migration.
+  `scripts/compress-photos.mjs` runs in `.github/workflows/compress-photos.yml`.
 - `components/sections/*`: generic, prop-driven sections. `components/ui/*`: shared pieces.
 - `lib/enquiry.ts` (no-checkout enquiry), `lib/newsletter.ts` (stub, brand module).
 - `components/motion/*`: GSAP/Lenis components (Stage 4). Always go through `useMotion()`, which

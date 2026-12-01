@@ -1,0 +1,32 @@
+{
+  "name": "Zip Hoodie Tracksuit Set",
+  "order": 50,
+  "category": "sets",
+  "description": "A comfortable zip hoodie and jogger set with contrast side stripes. Easy weekend dressing, from small to extra large.",
+  "price": 35,
+  "priceDisplay": "show",
+  "photos": [
+    "/media/products/zip-hoodie-tracksuit-set/photos/0.jpg",
+    "/media/products/zip-hoodie-tracksuit-set/photos/1.jpg"
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "colors": [
+    "Charcoal",
+    "Black",
+    "Burgundy"
+  ],
+  "materials": "Cotton-blend fleece",
+  "availability": "in_stock",
+  "featured": false,
+  "enquiryAction": "default",
+  "mock": [
+    "availability",
+    "inferred: materials",
+    "inferred: colors"
+  ]
+}

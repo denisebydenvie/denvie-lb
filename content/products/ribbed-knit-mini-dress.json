@@ -1,0 +1,33 @@
+{
+  "name": "Ribbed Knit Mini Dress",
+  "order": 20,
+  "category": "dresses",
+  "description": "A figure-hugging ribbed knit mini dress with a high neck and long sleeves. Available in three colours.",
+  "price": 29,
+  "priceDisplay": "show",
+  "photos": [
+    "/media/products/ribbed-knit-mini-dress/photos/0.jpg",
+    "/media/products/ribbed-knit-mini-dress/photos/1.jpg"
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L"
+  ],
+  "colors": [
+    "Red",
+    "Black",
+    "Brown"
+  ],
+  "materials": "Stretch ribbed knit",
+  "availability": "in_stock",
+  "featured": false,
+  "enquiryAction": "default",
+  "mock": [
+    "price",
+    "sizes",
+    "availability",
+    "colors (only Red is seen; 'three colours' is from the caption, Black and Brown are guesses)",
+    "inferred: materials"
+  ]
+}
