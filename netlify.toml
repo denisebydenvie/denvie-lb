@@ -1,0 +1,5 @@
+# Production publishes once a day (.github/workflows/publish.yml), not on every save in /keystatic,
+# to stay within Netlify's monthly deploy credits. Exit 0 = skip this build, 1 = build.
+# Builds started by the build hook (INCOMING_HOOK_TITLE set) and deploy previews always run.
+[build]
+  ignore = '[ "$CONTEXT" = "production" ] && [ -z "$INCOMING_HOOK_TITLE" ]'

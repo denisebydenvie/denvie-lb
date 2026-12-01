@@ -4,8 +4,10 @@ You change products, prices, photos and your shop details yourself, on the websi
 editing page. No coding needed, and nothing can break the design.
 
 ## How it works, in one minute
-- Every time you press **Save**, the website rebuilds itself with your change.
-- **Your change appears on the site after about 2–3 minutes.** Refresh the page after that.
+- Press **Save** as often as you like: your changes are stored straight away.
+- **The website updates once a day, at 20:00 (Beirut time)**, with everything you saved that
+  day. Check the site after 20:05.
+- **Need a change live right now?** Use "Publish now" (section 7).
 - Every change is kept in history, so any mistake can be undone. Just tell your developer
   what you changed and when.
 
@@ -72,8 +74,18 @@ Instagram username, social links and opening hours. Press **Save**.
   closed day.
 - Email: it stays hidden on the site until you add one.
 
+## 7. Publish now (for urgent changes)
+1. Go to **github.com/denisebydenvie/denvie-lb** (logged in), and open the **Actions** tab.
+   In the GitHub phone app: open the repository, then **Actions**.
+2. Choose **Publish site** on the left, then **Run workflow** → **Run workflow**.
+3. Your changes are live about 3 minutes later.
+
+Please only use it when it really can't wait: each publish uses part of the website's monthly
+allowance, which the evening publish keeps low.
+
 ## If something looks wrong
-- **Your change isn't showing:** wait 3 minutes, then refresh the page.
+- **Your change isn't showing:** it will appear after 20:00. If it can't wait, use "Publish now"
+  (section 7), wait 3 minutes, then refresh the page.
 - **Save fails or you're logged out:** log in again at `/keystatic`.
 - Anything else: message your developer with a screenshot. Every change can be undone.
 
@@ -96,6 +108,11 @@ and the host's environment settings.
 5. Copy the four variables (and `SITE_URL`) into the host's environment settings, then redeploy.
 6. If the repository moved, update `repo` in `keystatic.config.ts`.
 7. Without these variables the site still builds and works; only `/keystatic` fails.
+8. Daily publishing: production only builds from the build hook (`netlify.toml`), triggered at
+   20:00 Beirut by `.github/workflows/publish.yml`. In Netlify, create a build hook for `main`
+   (Site configuration → Build & deploy → Build hooks) and save its URL as the GitHub repository
+   secret `NETLIFY_BUILD_HOOK` (Settings → Secrets and variables → Actions). Developer merges
+   also wait for 20:00: use **Actions → Publish site → Run workflow** to publish them sooner.
 
 Day to day, `npm run dev` uses local mode: `/keystatic` edits the files on your disk, no login.
 Re-run the Stage 3 import with `node scripts/migrate-content.mts` (it only adds what's missing).

@@ -1,0 +1,30 @@
+# Publishes the live site once a day at 20:00 Beirut time, only if something changed since the
+# last daily run. "Run workflow" (Actions tab, or the GitHub app) publishes right away.
+# Needs the repository secret NETLIFY_BUILD_HOOK (Netlify: Site configuration > Build hooks).
+name: Publish site
+
+on:
+  schedule:
+    # Lebanon is UTC+2 in winter and UTC+3 in summer: run at both, keep the one that is 20:xx.
+    - cron: "7 17,18 * * *"
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish if needed
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "Missing secret NETLIFY_BUILD_HOOK"; exit 1; fi
+          if [ "$EVENT" = "schedule" ]; then
+            [ "$(TZ=Asia/Beirut date +%H)" = "20" ] || { echo "Not 20:00 in Beirut, skipping"; exit 0; }
+            since=$(date -u -d '26 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+            changes=$(gh api "repos/${{ github.repository }}/commits?sha=main&since=$since&per_page=1" --jq length)
+            [ "$changes" -gt 0 ] || { echo "No changes since yesterday, skipping"; exit 0; }
+          fi
+          curl -fsS -X POST -d '{}' "$HOOK"
+          echo "Publish started: live in about 3 minutes"
