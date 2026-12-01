@@ -50,8 +50,9 @@ Good to know:
 3. Press **Save**.
 
 Tips:
-- Use **portrait** photos (taller than wide) and good light. Photos from your phone are fine:
-  they are made smaller automatically a minute after you save.
+- Use **portrait** photos (taller than wide) and good light. Upload photos straight from your
+  phone: they are made smaller automatically the moment you pick them, so there's no need to
+  resize anything yourself.
 - Keep the clothes in the centre of the photo: the shop crops the edges a little.
 
 ## 5. Mark an item out of stock
