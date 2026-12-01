@@ -25,7 +25,7 @@ export default config({
       slugField: "name",
       path: "content/products/*",
       format: { data: "json" },
-      columns: ["name", "category", "price", "availability"],
+      columns: ["name", "price", "availability"],
       schema: {
         name: fields.slug({ name: { label: "Name" }, slug: { label: "Web address", description: "Used in the product link. Changing it breaks old shared links." } }),
         order: fields.integer({ label: "Position", description: "Lower numbers show first in the shop.", defaultValue: 100 }),
