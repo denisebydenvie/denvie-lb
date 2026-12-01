@@ -629,6 +629,20 @@ no database or image service, changes versioned. Changes go live after a rebuild
   page. Importing the 250 products from her phone needs a plan (bulk photo hand-over + a
   spreadsheet, or entering them in the admin).
 
+**Follow-up: daily publishing (decided with you)**
+- Netlify Personal allows about 60 production deploys a month, and every save was a deploy. Now
+  production builds only from a Netlify build hook (`netlify.toml` `ignore` skips all other
+  production builds; deploy previews still build). `.github/workflows/publish.yml` calls the hook
+  at **20:00 Beirut** (cron at 17:07 and 18:07 UTC, keeps the run that is 20:xx in Beirut, for
+  summer and winter time) when `main` has commits from the last 26 hours. **Run workflow** publishes
+  right away. About 30 deploys a month at most, however many edits.
+- Setup: build hook URL as the repository secret `NETLIFY_BUILD_HOOK` (CLIENT-GUIDE.md, step 8).
+- Not verified here (Netlify docs are blocked): that skipped builds use no credits. Check
+  Netlify → Usage after the first day. A missed GitHub schedule run (rare) is caught by the next
+  day's run only if there is a newer change; otherwise use Run workflow.
+- If you move to Vercel: replace `netlify.toml` with Vercel's "Ignored Build Step" and point the
+  secret at a Vercel deploy hook.
+
 **Hardcoded, could become configurable:** the repo name and admin brand name in
 `keystatic.config.ts`; the 2400px / 1 MB / quality 82 limits in `compress-photos.mjs`; the
 generated alt-text wording in `lib/data`.
