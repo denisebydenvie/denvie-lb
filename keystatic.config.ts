@@ -1,5 +1,6 @@
 // Keystatic schema: the client edits these at /keystatic. The site reads them only through lib/data.
 import { collection, config, fields, singleton } from "@keystatic/core";
+import { createElement } from "react";
 
 // Local files in dev (no login). Production always uses GitHub: local mode has no auth.
 // Set NEXT_PUBLIC_KEYSTATIC_STORAGE=github in dev only to create or test the GitHub app.
@@ -12,14 +13,18 @@ const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", 
 
 export default config({
   storage: local ? { kind: "local" } : { kind: "github", repo: "denisebydenvie/denvie-lb" },
-  ui: { brand: { name: "Denvie LB" } },
+  ui: {
+    // Square logo (served from app/icon.svg); it has its own background, so it suits light and dark mode.
+    brand: { name: "Denvie LB", mark: () => createElement("img", { src: "/icon.svg", alt: "", width: 24, height: 24 }) },
+    navigation: { Shop: ["products", "categories"], Settings: ["settings"] },
+  },
   collections: {
     products: collection({
       label: "Products",
       slugField: "name",
       path: "content/products/*",
       format: { data: "json" },
-      columns: ["category", "price", "availability"],
+      columns: ["name", "category", "price", "availability"],
       schema: {
         name: fields.slug({ name: { label: "Name" }, slug: { label: "Web address", description: "Used in the product link. Changing it breaks old shared links." } }),
         order: fields.integer({ label: "Position", description: "Lower numbers show first in the shop.", defaultValue: 100 }),
@@ -72,7 +77,7 @@ export default config({
       slugField: "name",
       path: "content/categories/*",
       format: { data: "json" },
-      columns: ["order"],
+      columns: ["name", "order"],
       schema: {
         name: fields.slug({ name: { label: "Name" } }),
         order: fields.integer({ label: "Position", description: "Lower numbers show first.", defaultValue: 100 }),
