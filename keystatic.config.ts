@@ -1,6 +1,7 @@
 // Keystatic schema: the client edits these at /keystatic. The site reads them only through lib/data.
 import { collection, config, fields, singleton } from "@keystatic/core";
 import { createElement } from "react";
+import { photoField } from "@/lib/photo-field";
 
 // Local files in dev (no login). Production always uses GitHub: local mode has no auth.
 // Set NEXT_PUBLIC_KEYSTATIC_STORAGE=github in dev only to create or test the GitHub app.
@@ -40,7 +41,7 @@ export default config({
           defaultValue: "show",
         }),
         photos: fields.array(
-          fields.image({ label: "Photo", directory: "public/media/products", publicPath: "/media/products/", validation: { isRequired: true } }),
+          photoField({ label: "Photo", directory: "public/media/products", publicPath: "/media/products/", validation: { isRequired: true } }),
           { label: "Photos", description: "First = main photo, second = shown on hover.", itemLabel: (p) => p.value?.filename ?? "Photo" },
         ),
         sizes: list("Sizes", "Size"),

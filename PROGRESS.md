@@ -612,6 +612,23 @@ no database or image service, changes versioned. Changes go live after a rebuild
   names or thumbnails: Keystatic limitations.
 - Stage 4 is still marked "done (awaiting review)".
 
+**Follow-up: catalogue size, hosting and photos (decided with you, 2026-12-01)**
+- Denise has about **250 products** (photos on her phone). A 2–3 minute delay after saving is
+  fine; budget free or up to $30/month. Decision: **keep Keystatic, move hosting to Vercel Pro
+  (about $20/month)**. Netlify's deploy credits run out with frequent saves; Vercel Hobby isn't
+  allowed for a shop and its image allowance is too small. Payload + a database is the upgrade
+  path past about 500 products or if changes must be instant.
+- Admin polish: Denvie logo, "Shop"/"Settings" menu headings, name column in the lists.
+- **Photos shrink in the browser** (`lib/photo-field.ts`): when Denise picks a photo, the admin
+  resizes it to at most 2400px JPEG q82 (EXIF rotation applied) before it's saved, so phone
+  originals never reach Git. Photos already small (≤2400px and ≤1 MB) are kept as is. Tested in
+  the admin: 1.5 MB 3072×4096 → 0.63 MB 1800×2400; a rotated photo came out upright. HEIC files
+  that the browser can't decode (Chrome) are kept, and the GitHub Action still shrinks them.
+- **For Stage 6:** with 250 products the home page can't list the whole shop. Move the full
+  shop to its own `/shop` page with "Load more", and keep favourites + a selection on the home
+  page. Importing the 250 products from her phone needs a plan (bulk photo hand-over + a
+  spreadsheet, or entering them in the admin).
+
 **Hardcoded, could become configurable:** the repo name and admin brand name in
 `keystatic.config.ts`; the 2400px / 1 MB / quality 82 limits in `compress-photos.mjs`; the
 generated alt-text wording in `lib/data`.
